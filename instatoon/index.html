@@ -83,7 +83,7 @@
     <header>
       <div>
         <h1>🎨 인스타툰 자동 생성기</h1>
-        <div class="sub">거친 B급 10종 ↔ 통실 귀염 16종 · 배경 그림 & 대본 자동 조판</div>
+        <div class="sub">거친 B급 10종 ↔ 통실 귀염 16종 ↔ 통실 남자 16종 ↔ 귀염 새포즈 16종 · 배경 그림 & 대본 자동 조판</div>
       </div>
       <a href="../" class="btn" style="text-decoration:none;">← 릴스·쇼츠 레이더</a>
     </header>
@@ -93,6 +93,8 @@
         <span style="font-size:13px; font-weight:800;">캐릭터 세트:</span>
         <button class="btn active-set" id="setRawBtn">🤪 거친 B급 10종</button>
         <button class="btn" id="setCuteBtn">🧸 통실 귀염 16종</button>
+        <button class="btn" id="setBoyBtn">👦 통실 남자 16종</button>
+        <button class="btn" id="setPlusBtn">✨ 귀염 새포즈 16종</button>
         <input type="file" id="globalBgInput" accept="image/*" style="display:none;" />
         <button class="btn" id="globalBgBtn" style="margin-left:auto;">🖼️ 공통 배경 이미지 넣기</button>
         <button class="btn" id="clearGlobalBgBtn" style="display:none;">배경 빼기</button>
@@ -160,11 +162,53 @@
           { id: "15_shy", label: "커피", kw: ["아아", "커피", "다행", "여유"] },
           { id: "16_cheer", label: "만세", kw: ["성공", "해결", "완성", "기억"] }
         ]
+      },
+      boy: {
+        dir: "./chars_boy",
+        poses: [
+          { id: "01_wave", label: "인사", kw: ["안녕", "시작", "반가", "소개"] },
+          { id: "02_point", label: "폰·코", kw: ["폰", "인스타", "검색", "릴스", "댓글"] },
+          { id: "03_deadpan", label: "정색", kw: ["솔직히", "근데", "팩트", "현실"] },
+          { id: "04_sweat", label: "당황", kw: ["어쩔", "큰일", "당황", "실수", "헉"] },
+          { id: "05_shock", label: "좁쌀", kw: ["좁쌀", "피부", "트러블", "손!!", "충격"] },
+          { id: "06_wink", label: "윙크", kw: ["꿀팁", "추천", "완벽", "괜찮"] },
+          { id: "07_cry", label: "오열", kw: ["ㅜ", "ㅠ", "눈물", "슬퍼", "돈", "값", "망"] },
+          { id: "08_angry", label: "버럭", kw: ["화", "짜증", "열받", "최악"] },
+          { id: "09_think", label: "고민", kw: ["줄 알았", "왜", "고민", "궁금", "음"] },
+          { id: "10_thumbsup", label: "강추", kw: ["강추", "최고", "무조건", "좋아", "잡히"] },
+          { id: "11_nope", label: "비추X", kw: ["절대", "안 돼", "금지", "끊", "비추", "안 됨"] },
+          { id: "12_love", label: "하트", kw: ["사랑", "최애", "반함", "인생템", "정착"] },
+          { id: "13_faint", label: "기절", kw: ["기절", "피곤", "지침", "쓰러"] },
+          { id: "14_phone", label: "크림", kw: ["크림", "세럼", "바르", "보습"] },
+          { id: "15_shy", label: "커피", kw: ["아아", "커피", "다행", "여유"] },
+          { id: "16_cheer", label: "만세", kw: ["성공", "해결", "완성", "기억"] }
+        ]
+      },
+      plus: {
+        dir: "./chars_plus",
+        poses: [
+          { id: "01_sleepy", label: "졸림", kw: ["졸려", "하품", "피곤", "자고"] },
+          { id: "02_hungry", label: "배고픔", kw: ["배고", "꼬르륵", "먹고"] },
+          { id: "03_wallet", label: "텅장", kw: ["돈", "텅장", "지갑", "값"] },
+          { id: "04_stretch", label: "기지개", kw: ["스트레칭", "운동", "아침", "기지개"] },
+          { id: "05_cook", label: "요리", kw: ["요리", "밥", "만들"] },
+          { id: "06_clean", label: "청소", kw: ["청소", "정리"] },
+          { id: "07_rain", label: "비", kw: ["비", "우산", "날씨"] },
+          { id: "08_sick", label: "감기", kw: ["감기", "아파", "마스크", "병원"] },
+          { id: "09_shopping", label: "쇼핑", kw: ["쇼핑", "샀", "구매"] },
+          { id: "10_gift", label: "선물", kw: ["선물", "감동", "받았"] },
+          { id: "11_baby", label: "아기", kw: ["아기", "육아", "안고"] },
+          { id: "12_sneeze", label: "재채기", kw: ["재채기", "에취", "알레르기"] },
+          { id: "13_mirror", label: "빗질", kw: ["머리", "빗", "거울", "준비"] },
+          { id: "14_clap", label: "박수", kw: ["박수", "축하", "잘했"] },
+          { id: "15_selfie", label: "셀카", kw: ["셀카", "사진", "촬영"] },
+          { id: "16_read", label: "독서", kw: ["책", "읽", "공부"] }
+        ]
       }
     };
 
     let currentSet = "raw";
-    const poseCache = { raw: {}, cute: {} };
+    const poseCache = { raw: {}, cute: {}, boy: {}, plus: {} };
     Object.keys(SETS).forEach(key => {
       SETS[key].poses.forEach(p => {
         const img = new Image();
@@ -405,12 +449,16 @@
       currentSet = nextSet;
       document.getElementById("setRawBtn").classList.toggle("active-set", nextSet === "raw");
       document.getElementById("setCuteBtn").classList.toggle("active-set", nextSet === "cute");
+      document.getElementById("setBoyBtn").classList.toggle("active-set", nextSet === "boy");
+      document.getElementById("setPlusBtn").classList.toggle("active-set", nextSet === "plus");
       cuts.forEach((c, idx) => { c.pose = pickPose(c.speech, idx); });
       renderAll();
     }
 
     document.getElementById("setRawBtn").onclick = () => switchSet("raw");
     document.getElementById("setCuteBtn").onclick = () => switchSet("cute");
+    document.getElementById("setBoyBtn").onclick = () => switchSet("boy");
+    document.getElementById("setPlusBtn").onclick = () => switchSet("plus");
     document.getElementById("globalBgBtn").onclick = () => document.getElementById("globalBgInput").click();
     document.getElementById("globalBgInput").onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
