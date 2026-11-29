@@ -111,7 +111,7 @@
     display:flex;
     gap:7px;
     overflow-x:auto;
-    padding:2px 2px 12px;
+    padding:2px 22px 12px 2px;
     margin:0 -2px;
     scrollbar-width:none;
     -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 20px),transparent 100%);
@@ -793,11 +793,14 @@
   }
 
   function todoMarkup(t) {
+    var go = t.link
+      ? '<a class="go" href="' + esc(safeUrl(t.link.url)) + '" target="_blank" rel="noopener">' + esc(t.link.label) + " →</a>"
+      : "";
     return '<div class="todo" style="cursor:default">' +
       '<div class="row1"><h4>' + esc(t.title) + '</h4><span class="' + ddayClass(t.due, t.tone) + '">' +
       esc(dday(t.due, t.tone)) + "</span></div>" +
-      '<p class="meta">' + esc(t.meta || "") + "</p>" +
-      (t.link ? '<span class="go">' + esc(t.link.label) + " →</span>" : "") +
+      '<p class="meta" style="margin-bottom:0">' + esc(t.meta || "") + "</p>" +
+      go +
       "</div>";
   }
 
