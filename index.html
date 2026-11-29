@@ -4,300 +4,594 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MORI RADAR · 릴스·쇼츠 아웃라이어</title>
+  <meta name="description" content="병원·의원과 육아·살림 계정의 릴스·쇼츠 아웃라이어 40편. 후킹멘트·원본 대본·각색안까지 한 번에." />
   <style>
     :root {
-      --bg: #f6f6f3;
-      --surface: #ffffff;
-      --surface-soft: #f1f0eb;
-      --text: #18181b;
+      --teal-900: #0f5257;
+      --teal-700: #0d7377;
+      --teal-600: #0f766e;
+      --teal-050: #e6f4f1;
+      --ink: #111827;
+      --ink-soft: #374151;
       --muted: #6b7280;
-      --border: #e5e4df;
-      --insta: #e1306c;
-      --youtube: #dc2626;
-      --ok-bg: #ecfdf5;
-      --ok-text: #047857;
-      --warn-bg: #fffbeb;
-      --warn-text: #b45309;
-      --radius: 18px;
+      --line: #e4e7e7;
+      --line-soft: #eef0f0;
+      --bg: #ffffff;
+      --bg-soft: #f7f8f8;
+      --tag-gray: #f1f5f9;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 14px 64px;
+      padding: 40px 22px 84px;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+    /* ---------- 헤더 ---------- */
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      color: var(--teal-700);
+      margin-bottom: 10px;
     }
 
     h1 {
-      margin: 2px 0 0;
-      font-size: 22px;
+      margin: 0 0 14px;
+      font-size: 34px;
+      line-height: 1.24;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
 
-    .updated {
-      font-size: 12px;
+    .lede {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 900px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
       color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
+      margin-bottom: 18px;
+      max-width: 980px;
     }
 
+    .legend-pill {
+      display: inline-block;
+      background: var(--teal-700);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .header-rule {
+      height: 2px;
+      background: var(--teal-900);
+      margin: 0 0 22px;
+    }
+
+    /* ---------- 탭 & 필터 ---------- */
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
-      flex: 1;
-      max-width: 240px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 11px 14px;
-      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-soft);
+      padding: 9px 16px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
     }
 
-    .tab-btn.active {
-      background: #18181b;
-      color: #fff;
-      border-color: #18181b;
+    .tab-btn .cnt {
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 4px;
+      font-size: 12.5px;
     }
+
+    .tab-btn:hover { border-color: var(--teal-700); color: var(--teal-900); }
+
+    .tab-btn.active {
+      background: var(--teal-900);
+      border-color: var(--teal-900);
+      color: #fff;
+    }
+    .tab-btn.active .cnt { color: rgba(255,255,255,.72); }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
       align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 14px;
-      margin-bottom: 16px;
+      gap: 6px;
+      padding: 10px 0 16px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 22px;
     }
 
     .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 6px 11px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-soft);
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
     }
 
+    .chip:hover { border-color: var(--teal-700); color: var(--teal-900); }
+
     .chip.active {
-      background: #18181b;
-      color: #fff;
-      border-color: #18181b;
+      background: var(--teal-050);
+      border-color: var(--teal-700);
+      color: var(--teal-600);
+      font-weight: 700;
     }
 
     .search-box {
       margin-left: auto;
       flex: 1;
-      min-width: 180px;
-      max-width: 260px;
+      min-width: 190px;
+      max-width: 280px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 7px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
       font-size: 13px;
-      background: var(--bg);
+      color: var(--ink);
+      background: var(--bg-soft);
       outline: none;
+      transition: border-color .15s, background .15s;
     }
 
+    .search-box input:focus { border-color: var(--teal-700); background: #fff; }
+
+    .result-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -10px 0 14px;
+    }
+
+    /* ---------- 그리드 ---------- */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px 18px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: none;
+      text-align: left;
+      font: inherit;
+      color: inherit;
     }
 
-    /* 9:16 Video Frame */
-    .media-box {
+    .card:focus-visible { outline: 2px solid var(--teal-700); outline-offset: 4px; border-radius: 14px; }
+
+    .thumb {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 13;
-      background: #111;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius);
       overflow: hidden;
+      background: #e9edec;
+      transition: transform .18s ease, box-shadow .18s ease;
     }
 
-    .media-box iframe {
+    .card:hover .thumb {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 82, 87, .14);
+    }
+
+    .thumb img {
       width: 100%;
       height: 100%;
-      border: 0;
-    }
-
-    .media-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
-      color: #fff;
-      background: linear-gradient(160deg, #1f1f24 0%, #312538 100%);
-      text-decoration: none;
-    }
-
-    .media-placeholder .play-pill {
-      align-self: center;
-      background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      flex: 1;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      object-fit: cover;
+      display: block;
     }
 
     .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--teal-700);
+      color: #fff;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
+      letter-spacing: -0.01em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(2px);
     }
 
-    .badge.insta { background: #fdf2f8; color: var(--insta); }
-    .badge.youtube { background: #fef2f2; color: var(--youtube); }
-    .badge.outlier { background: #18181b; color: #fff; }
-    .badge.solo-ok { background: var(--ok-bg); color: var(--ok-text); }
-    .badge.solo-edit { background: var(--warn-bg); color: var(--warn-text); }
-    .badge.muted { background: var(--surface-soft); color: var(--muted); }
+    .plat {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, .93);
+      color: var(--teal-900);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+
+    .thumb-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 22px 9px 7px;
+      background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0));
+      color: #fff;
+    }
+
+    .thumb-foot .v { font-size: 12px; font-weight: 700; letter-spacing: -0.01em; }
+    .thumb-foot .d { font-size: 10.5px; font-weight: 500; opacity: .88; }
+
+    /* 썸네일을 못 가져온 항목용 9:16 프리뷰 카드 */
+    .thumb.preview {
+      background: linear-gradient(150deg, #fde7f1 0%, #f6d2e6 46%, #e5c9f2 100%);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .preview-inner {
+      padding: 18px 14px 22px;
+      color: #6d2350;
+      width: 100%;
+    }
+
+    .preview-handle {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: rgba(109, 35, 80, .62);
+      margin-bottom: 8px;
+    }
+
+    .preview-hook {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.42;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .card-body { display: flex; flex-direction: column; gap: 5px; }
 
     .card-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 14.5px;
+      line-height: 1.38;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+    }
+
+    .card-meta {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 5px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .tag.fmt { background: var(--tag-gray); color: #475569; }
+    .tag.solo { background: var(--teal-050); color: var(--teal-600); }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 56px 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* ---------- 모달 ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background: rgba(17, 24, 39, .58);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      width: 100%;
+      max-width: 940px;
+      max-height: min(88vh, 820px);
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    }
+
+    .modal-media {
+      background: #0b1113;
+      position: relative;
+      min-height: 0;
+    }
+
+    .modal-media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .media-blocked {
+      height: 100%;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 26px;
+      text-align: center;
+      color: #e5e7eb;
+      font-size: 12.5px;
+      line-height: 1.6;
+      background: linear-gradient(160deg, #10262a 0%, #0b1113 100%);
+    }
+
+    .media-blocked .ph {
+      font-size: 15px;
       font-weight: 800;
+      color: #fff;
       letter-spacing: -0.01em;
     }
 
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .media-blocked .open-btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--teal-700);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
-    .sec-box {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
+    .modal-body {
+      padding: 26px 28px 28px;
+      overflow-y: auto;
+      min-height: 0;
     }
 
-    .sec-box.adapt {
-      background: #f0f7ff;
-      border: 1px solid #dbeafe;
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
     }
 
-    .sec-label {
-      font-size: 11px;
+    .m-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-700);
+      margin-bottom: 7px;
+    }
+
+    .m-title {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.35;
       font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .m-meta {
+      margin: 0 0 10px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 4px;
     }
 
-    .sec-box.adapt .sec-label {
-      color: #1d4ed8;
+    .m-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; }
+
+    .m-sec { margin-bottom: 16px; }
+
+    .m-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .sec-text {
+    .m-sec h4 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--teal-900);
+    }
+
+    .m-sec p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-soft);
       white-space: pre-line;
-      font-size: 13px;
-      line-height: 1.55;
+      word-break: keep-all;
+      background: var(--bg-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
     }
 
-    .open-link {
+    .m-sec.adapt p {
+      background: #f2fafa;
+      border: 1px solid #d8ece8;
+    }
+
+    .m-sec.adapt h4 { color: var(--teal-600); }
+
+    .copy-btn {
+      border: 1px solid var(--teal-700);
+      background: #fff;
+      color: var(--teal-600);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn.done { background: var(--teal-700); color: #fff; border-color: var(--teal-700); }
+
+    .m-open {
       display: block;
       text-align: center;
-      padding: 10px;
+      margin-top: 20px;
+      padding: 12px;
       border-radius: 10px;
-      background: #18181b;
+      background: var(--teal-900);
       color: #fff;
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
-      margin-top: auto;
     }
 
-    @media (max-width: 640px) {
+    .m-open:hover { background: var(--teal-700); }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .wrap { padding: 26px 16px 64px; }
+      h1 { font-size: 26px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+      .modal { padding: 0; align-items: stretch; }
+      .modal-panel {
+        grid-template-columns: 1fr;
+        max-width: none;
+        max-height: 100vh;
+        border-radius: 0;
+        grid-template-rows: minmax(0, 42vh) minmax(0, 1fr);
+      }
+      .modal-body { padding: 20px 18px 26px; }
+      .search-box { margin-left: 0; max-width: 100%; min-width: 100%; }
+    }
+
+    @media (max-width: 430px) {
       .grid { grid-template-columns: 1fr; }
-      .search-box { max-width: 100%; min-width: 100%; margin-left: 0; }
+      .card-title { font-size: 15px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <div class="brand-tag">MORI · MUSE RADAR (원장·전문가 출연 · 조회수 5만+)</div>
-        <h1>릴스 · 쇼츠 대박 영상 레이더</h1>
+      <div class="eyebrow" id="eyebrow">병원·의원 &amp; 육아·생활 아웃라이어 · 총 40편</div>
+      <h1>릴스 · 쇼츠 대박 영상 레이더</h1>
+      <p class="lede">
+        병원·의원과 육아·살림 계정에 최근 올라온 릴스·쇼츠 가운데, 그 계정 평소보다 조회수가 크게 나온 영상만 모았습니다.
+        썸네일을 누르면 원본 영상과 함께 <b>후킹멘트 · 원본 대본 · 각색안</b>까지 한 번에 볼 수 있습니다.
+      </p>
+      <div class="legend">
+        <span class="legend-pill" id="legendPill">조회수 5만+ ×40</span>
+        <span>조회수 5만 회 이상 · 최근 14일 수집분 · ▶는 조회수, 오른쪽은 올린 날짜 · 숫자는 2026-11-29 기준 · 일부 인스타 영상은 로그인해야 열립니다.</span>
       </div>
-      <div class="updated">🩺 피부·미용 조회수 5만+ · 🍼 육아·생활 조회수 5만+ (5만 미만 제외)</div>
+      <div class="header-rule"></div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" data-cat="beauty">🩺 피부 · 미용 · 다이어트</button>
-      <button class="tab-btn" data-cat="parenting">🍼 육아 · 생활</button>
+      <button class="tab-btn active" data-cat="beauty">🩺 피부 · 미용 · 다이어트 <span class="cnt" id="cntBeauty"></span></button>
+      <button class="tab-btn" data-cat="parenting">🍼 육아 · 생활 <span class="cnt" id="cntParenting"></span></button>
     </div>
 
     <div class="controls">
@@ -306,797 +600,854 @@
       <button class="chip" data-platform="youtube">유튜브 쇼츠</button>
       <button class="chip" id="soloToggle">혼자 촬영 가능만</button>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="키워드·후킹 검색..." />
+        <input type="search" id="searchInput" placeholder="키워드 · 후킹 · 대본 검색" autocomplete="off" />
       </div>
     </div>
-    <div style="font-size:12px; color:var(--muted); margin:-6px 0 14px 4px;">
-      2026-11-29 기준 · 조회수 5만 이상 검증분 40건 · 🩺 피부·미용 18건 + 🍼 육아·생활 22건 · 유튜브 쇼츠 31건 + 인스타 릴스 9건(최근 14일·조회수 실측) · 미리보기 클릭하면 그 자리에서 재생돼요.
-    </div>
 
+    <div class="result-line" id="resultLine"></div>
     <div class="grid" id="cardGrid"></div>
   </div>
 
+  <div class="modal" id="modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal-close" id="mClose" aria-label="닫기">✕</button>
+      <div class="modal-media" id="mMedia"></div>
+      <div class="modal-body">
+        <div class="m-eyebrow" id="mEyebrow"></div>
+        <h2 class="m-title" id="mTitle"></h2>
+        <p class="m-meta" id="mMeta"></p>
+        <div class="m-tags" id="mTags"></div>
+
+        <section class="m-sec">
+          <div class="m-sec-head"><h4>⚡ 후킹멘트 (0~3초)</h4></div>
+          <p id="mHook"></p>
+        </section>
+
+        <section class="m-sec">
+          <div class="m-sec-head"><h4>📝 원본 대본</h4></div>
+          <p id="mOriginal"></p>
+        </section>
+
+        <section class="m-sec adapt">
+          <div class="m-sec-head">
+            <h4>🎬 아주 비슷하게 각색 (희주 님 버전)</h4>
+            <button class="copy-btn" id="mCopy" type="button">복사</button>
+          </div>
+          <p id="mAdapt"></p>
+        </section>
+
+        <a class="m-open" id="mLink" href="#" target="_blank" rel="noopener">원본 릴스/쇼츠 열기 ↗</a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // youtubeId가 있으면 페이지 안에서 바로 영상 재생, 인스타 릴스는 공식 임베드로 재생 (실패 시 아래 '원본 열기' 링크)
     const ITEMS = [
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/DgSFuFjtN1-/embed/",
-        "url": "https://www.instagram.com/reel/DgSFuFjtN1-/",
-        "title": "제 얼굴은 물론 제 환자분이라면 인모드는 ❌..",
-        "account": "문지은 대표원장 | 피부과",
-        "followers": "팔로워 4.6만",
-        "views": "7.1만회",
-        "date": "2026-11-28",
-        "badge": "조회수 7만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "제 얼굴에도, 제 환자분한테도 인모드는 안 합니다. 왜인지 아세요?",
-        "original": "캡션: \"제 얼굴은 물론 제 환자분이라면 인모드는 ❌..\" (#인모드 #리프팅레이저 #피부과 #시술) · 2026-11-28 게시 · 프로필 릴스 탭 조회수 7.1만(2026-11-29 실측).\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 [미확인]입니다.",
-        "adapt": "인모드, 저는 제 얼굴에도 안 하고 환자분들한테도 먼저 권하지 않습니다.\n이유는 딱 하나예요. 목적이 안 맞는 얼굴이 많아서입니다.\n인모드는 피부 겉을 데워 탄력을 올리는 장비예요. 그래서 볼륨이 빠지고 꺼진 얼굴에 하면 더 꺼져 보일 수 있습니다. 피부가 얇고 열에 예민한 분도 부담이 되고요.\n반대로 피부가 두껍고 처짐이 고민인 분한테는 괜찮은 선택이에요.\n그러니까 장비 이름부터 검색하지 마시고, 내 얼굴에 지방이 얼마나 있고 피부가 얼마나 두꺼운지부터 확인하세요. 상담에서 이 두 가지만 물어보셔도 절반은 걸러집니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "S31uxUSIILY",
-        "title": "할머니의 육아 꿀팁 18가지 #육아꿀팁 #할머니육아 #육아노하우",
-        "account": "Lomas",
-        "followers": "구독자 15.8만",
-        "views": "49.0만회",
-        "date": "2026-11-27",
-        "url": "https://www.youtube.com/shorts/S31uxUSIILY",
-        "badge": "조회수 49만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 자막·시연 편집",
-        "hook": "할머니가 애 키우면서 터득한 방법인데, 하나도 안 예쁘지만 다 먹힙니다.",
-        "original": "할머니가 오랜 세월 아이를 키우며 터득한 생활 속 육아 비법. 방법은 조금 투박하지만 놀라울 만큼 효과가 좋다. ① 아기가 옷을 자꾸 더럽히면 옷에 부드러운 청소용 천을 꿰매 달아, 기어다니며 바닥까지 닦게 한다. ② 신발을 자꾸 벗어 던지면 스타킹 한 켤레로 신발과 발을 함께 감싼다. ③ 이유식을 피하면 짤주머니에 담아 끝부분에 구멍을 내 한 번씩 짜서 먹인다. ④ 좌우 신발을 헷갈리면 신발에 캐릭터 스티커를 붙여준다. ⑤ 여름 기저귀 짓무름에는 엠보싱 물티슈를 두 번 접어 옆을 잘라 1회용 팬티로 쓴다. ⑥ 이불을 걷어차면 긴 패딩에 아기를 넣고 지퍼를 올린다. ⑦ 약이 쓴데 안 먹으려 하면 눈치채지 못하게 자연스럽게 먹이는 요령을 쓴다. ⑧ 침대 시트를 길게 말아 베개 커버에 넣으면 생후 10개월까지 쓸 아늑한 아기 침대가 된다. ⑨ 신발 살 때 빨대를 넣어 손가락 하나 여유를 확인하면 딱 맞는 사이즈를 고른다. ⑩ 에코백을 반 접어 입구를 비스듬히 자르면 걸음마 보조 도구가 된다. ⑪ 외식할 때 아기 의자가 없으면 반소매 티셔츠로 아기와 의자를 함께 감싼다. ⑫ 일자 앞머리를 자를 땐 머리카락에 테이프를 붙여 자른다. ⑬ 샌들이 발가락에 닿으면 앞쪽 끈을 잘라 반 년 더 신긴다. ⑭ 밤에 뒤척이면 빈 페트병을 매달아 발로 차며 에너지를 빼게 한다.\n(자동자막 14번째 항목까지 확인. 제목은 18가지지만 이후 구간은 자막이 없어 [미확인])",
-        "adapt": "할머니가 애 키우면서 터득한 방법인데, 하나도 안 예쁘지만 진짜 먹힙니다.\n이유식 안 먹고 숟가락만 보면 고개 돌리는 아기, 짤주머니에 넣고 끝만 잘라서 짜주세요. 한 입 크기로 딱 나옵니다.\n좌우 신발 헷갈리는 애는 신발에 캐릭터 스티커 붙여주면 끝. 그림 보고 신어요.\n겨울에 이불 걷어차는 애는 긴 패딩에 넣고 지퍼 올려 재우면 됩니다. 어른이 편해져요.\n신발 살 때는 빨대 넣어서 손가락 하나 들어갈 정도면 딱 맞아요.\n예쁜 육아용품보다 손에 있는 거 하나 쓰는 게 낫습니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "XHdFzgJ38mE",
-        "title": "평생 써먹는 1년 내내 아삭한 김장 김치 보관 꿀팁 9가지",
-        "account": "살림왕 석서방",
-        "followers": "구독자 6.92만",
-        "views": "26.2만회",
-        "date": "2026-11-27",
-        "url": "https://www.youtube.com/shorts/XHdFzgJ38mE",
-        "badge": "조회수 26만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "김장 김치, 한 달만 지나면 물러지죠? 1년 내내 아삭하게 보관하는 법 아홉 가지입니다.",
-        "original": "잘 먹어두면 김장김치 한 달 만에 다 무릅니다. 1년 내내 아삭한 김치 보관 꿀팁 아홉 가지. ① 배추김치는 절단면 속부분이 아래를 향하게 차곡차곡 엎어 담아야 촉촉하다. ② 김치통을 끝까지 채우지 않고 70~80%만 담아야 발효 국물이 넘치지 않고 제 맛이 오래 간다. ③ 담을 때 주먹이나 누름판으로 꾹꾹 눌러 국물에 잠기게 하면 공기와 닿지 않아 산패가 막힌다. ④ 삶아 말린 달걀 껍데기를 팩에 넣어 통 구석에 두면 칼슘이 신맛을 늦춰 봄까지 아삭함이 살아난다. ⑤ 김치 위에 소금 뿌린 우거지나 위생랩을 빈틈없이 밀착해 덮으면 하얀 골마지와 무름이 차단된다. ⑥ 담그자마자 냉장고에 넣지 말고 서늘한 곳에 반나절~하루 두면 유산균이 자라 톡 쏘는 감칠맛이 산다. ⑦ 김치냉장고는 강 모드 대신 영하 1도 보관 모드로 맞춰야 얼거나 쉬지 않는다. ⑧ 오래 먹을 통은 밀봉해 두고 일주일 먹을 만큼만 덜어 먹으면 온도 변화가 없어 맛이 변하지 않는다. ⑨ 물기 없는 마른 전용 집게로 꺼내고 다시 꾹 눌러 랩을 덮어야 곰팡이 없이 끝까지 싱싱하다.\n(말미에 쿠팡 김치통 구매 안내 구간 있음 — 각색 시 제외)",
-        "adapt": "김장 김치, 한 달만 지나면 물러져서 버리죠? 아홉 가지만 지키면 1년 갑니다.\n담을 때 절단면이 아래로 가게 엎어 담으세요. 국물이 속까지 배어요.\n통은 끝까지 채우지 말고 70~80%만. 발효되면서 넘치면 그때부터 물러집니다.\n그리고 담자마자 냉장고 넣지 마세요. 서늘한 곳에 반나절~하루 두면 유산균이 살아서 맛이 잡혀요.\n김치냉장고는 강 모드 말고 영하 1도 보관 모드로.\n꺼낼 때는 마른 집게로, 덜어낸 뒤엔 꾹 눌러 랩 덮으세요. 곰팡이는 공기에서 옵니다.\n올해 김장은 이 순서만 기억하세요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "gJaw-gJ1Zdc",
-        "thumbnail": "https://i.ytimg.com/vi/gJaw-gJ1Zdc/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지 #재활용 #살림팁 #생활꿀팁",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.7만",
-        "views": "25.8만회",
-        "date": "2026-11-27",
-        "url": "https://www.youtube.com/shorts/gJaw-gJ1Zdc",
-        "badge": "조회수 25만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "샤워봉에 낀 묵은 물때, 닦아도 안 지워지죠? 치약이랑 호일만 있으면 됩니다.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 샤워봉에 낀 묵은 물때는 치약을 살짝 짜 바르고 호일을 넓게 펴 감싼 뒤 쓱쓱 문지르면 새것처럼 광이 난다. ② 변기 뒤편 틈새는 양파망을 길게 잘라 펴고 주방세제를 묻혀 문질러 찌든 때를 닦는다. ③ 욕실 바닥에 두는 샴푸·린스는 무타공 선반에 올려 물때와 걸리적거림을 줄인다. ④ 냉장고 퀴퀴한 냄새는 물과 식초 3:1을 섞어 뿌리고 닦으면 살균과 탈취가 동시에 된다. ⑤ 프라이팬 손잡이 나사가 풀리면 나사 부분에 호일을 한 겹 감아 다시 조이면 빈틈이 메워져 단단히 고정된다. ⑥ 실리콘 때는 스티커 제거제를 뿌리고 3분 두었다 수세미로 닦는다. ⑦ 가방 속 텀블러가 쓰러지면 지퍼 고리에 고무줄을 걸어 텀블러를 끼운다. ⑧ 수건장 아래 자석 훅을 붙여 튜브형 제품과 구두주걱을 건다. ⑨ 수도꼭지 세균은 식초 한 스푼과 따뜻한 물에 30분 담갔다 칫솔로 닦는다. ⑩ 세면대 물이 안 빠지면 샤워기 헤드를 빼 호스를 배수구에 밀착하고 온수를 최대 수압으로 틀어 뚫는다.\n(③·⑧번은 제품 광고 구간 — 각색 시 제외)",
-        "adapt": "샤워봉에 낀 하얀 물때, 수세미로 문질러도 안 지워지죠? 치약 살짝 짜고 호일로 감싸서 쓱 문질러 보세요. 새것처럼 광 납니다.\n변기 뒤쪽 틈새는 양파망 잘라서 펴고 주방세제 묻혀 넣어보세요. 손 안 들어가는 곳이 다 닦여요.\n냉장고 냄새는 물에 식초 3:1로 섞어 뿌리고 닦으면 끝. 살균까지 됩니다.\n프라이팬 손잡이 풀리면 나사에 호일 한 겹 감아서 다시 조이세요. 안 풀려요.\n가방에 텀블러 자꾸 쓰러지면 지퍼 고리에 고무줄 걸어서 끼워두고요.\n세면대 물 안 빠질 땐 샤워기 헤드 빼서 호스를 배수구에 밀착, 온수 최대로 틀면 시원하게 뚫립니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "aPZFhwJrVxc",
-        "title": "평생 써먹는 살림 꿀팁 9가지 총정리 3탄",
-        "account": "살림왕 석서방",
-        "followers": "구독자 6.92만",
-        "views": "16.0만회",
-        "date": "2026-11-27",
-        "url": "https://www.youtube.com/shorts/aPZFhwJrVxc",
-        "badge": "조회수 16만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "꽁꽁 언 고기, 물에 담가 두면 육즙 다 빠집니다. 냄비 두 개면 10분 만에 해동돼요.",
-        "original": "살림 꿀팁 아홉 가지, 모르면 돈과 시간 다 버립니다. ① 꽁꽁 언 고기를 스테인리스 냄비 두 개 사이에 끼워두면 열전도율로 육즙 손실 없이 10분 만에 해동된다. ② 양상추 뿌리 심지에 이쑤시개 세 개를 꽂아두면 생장점이 멈춰 한 달 내내 아삭하다. ③ 전기포트 바닥 하얀 물때는 구연산 한 스푼 넣고 끓여 비우면 솔질 없이 반짝인다. ④ 물러지기 쉬운 비누 바닥에 다 쓴 병뚜껑을 꾹 박아두면 물기와 띄워져 끝까지 단단하게 쓴다. ⑤ 커피 찌꺼기를 전자레인지에 1분 말려 냉장고에 두면 반찬 악취를 빨아들인다. ⑥ 시든 상추를 찬물과 온수 반반 섞은 물에 2분 담그면 기공이 열려 갓 딴 것처럼 살아난다. ⑦ 스위치와 벽지 주변 까만 손때는 지우개로 살살 문지르면 벽지 손상 없이 기름때만 밀려난다. ⑧ 고기 냄새 밴 겨울 코트에 물을 살짝 뿌리고 드라이기를 쐬면 수증기가 악취 입자를 안고 날아간다. ⑨ 마른 욕실 타일 줄눈에 흰 양초를 칠해두면 파라핀 코팅막이 물기를 튕겨 곰팡이가 안 생긴다.\n(말미에 쿠팡 곰팡이 제거제 구매 안내 구간 있음 — 각색 시 제외)",
-        "adapt": "꽁꽁 언 고기, 물에 담가 두시죠? 그거 육즙 다 빠집니다. 스테인리스 냄비 두 개 사이에 끼워두세요. 열전도 때문에 10분이면 해동돼요.\n양상추는 뿌리 심지에 이쑤시개 세 개 꽂아두면 한 달 내내 아삭해요.\n전기포트 하얀 물때는 구연산 한 스푼 넣고 끓여서 비우면 솔질 안 해도 반짝입니다.\n비누 밑에 병뚜껑 박아두면 물러지지 않아요. 커피 찌꺼기 말려서 냉장고에 두면 반찬 냄새도 잡히고요.\n벽지에 낀 까만 손때는 지우개로 살살. 안 벗겨지고 기름때만 지워집니다.\n타일 줄눈에 양초 칠해두면 곰팡이 안 생겨요. 올겨울 욕실은 이걸로 끝내세요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "vjNQ-Tn1tqM",
-        "thumbnail": "https://i.ytimg.com/vi/vjNQ-Tn1tqM/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지 #재활용",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.6만",
-        "views": "16.5만회",
-        "date": "2026-11-26",
-        "url": "https://www.youtube.com/shorts/vjNQ-Tn1tqM",
-        "badge": "조회수 16만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "배달 은박 보냉백, 그냥 버리셨나요? 잘라서 양념통 밑에 깔면 청소가 사라집니다.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 배달 온 은박 보냉백은 깨끗한 부분을 잘라 양념통 밑에 깔면 소스가 흘러도 청소가 편하고, 접으면 과일 보관함이나 냉동 식품 가방으로 쓸 수 있다. ② 코드가 헷갈릴 때 빨대를 잘라 이름을 적어 꽂으면 한눈에 구분된다. ③ 캔 타입 고체 차량용 방향제는 흘릴 걱정이 없고 뚜껑 안쪽 레버로 향 세기를 조절한다. ④ 안 쓰는 장바구니 양쪽 옆면을 잘라 펼치고 바닥과 손잡이를 남긴 채 접은 박스를 넣으면 한 손으로 들고 나갈 수 있다. ⑤ 액자를 걸 고리가 없으면 캔 뚜껑을 액자 뒤에 붙이면 고리가 생긴다. ⑥ 캔 뚜껑을 옷걸이에 걸고 그 위에 다른 옷걸이를 걸면 3단 옷걸이가 된다. ⑦ 계란 삶는 전용 기구에 물을 붓고 뚜껑 덮어 계란을 올리면 반숙부터 완숙까지 실패 없이 된다. ⑧ 귤 껍질을 물에 담가 전자레인지에 3분 돌리면 수증기가 찌든 때를 불려 냄새와 얼룩이 제거된다. ⑨ 다 쓴 각티슈 상자 윗부분을 수납장 높이에 맞춰 잘라 생리대를 세워 담으면 흐트러지지 않는다. ⑩ 쇼핑백 손잡이를 안쪽으로 넣고 원하는 높이만큼 접어 클립으로 두 개를 연결하면 가위 보관함이 된다. ③·⑦번은 제품 광고 구간이다.",
-        "adapt": "배달 은박 보냉백 그냥 버리시죠? 깨끗한 데 잘라서 양념통 밑에 깔아보세요. 소스 흘러도 청소가 훨씬 편해요. 접으면 냉동 식품 가방으로도 씁니다.\n충전기 코드 헷갈리면 빨대 잘라 이름 써서 꽂아두세요. 한눈에 구분돼요.\n액자 걸 고리가 없으면 캔 뚜껑을 액자 뒤에 붙이면 됩니다. 캔 뚜껑을 옷걸이에 걸면 3단 옷걸이가 되고요.\n귤 껍질은 버리지 말고 물에 담가 전자레인지 3분 돌린 뒤 그 물로 닦아보세요. 찌든 때랑 냄새가 같이 빠집니다.\n각티슈 상자 잘라서 화장실에 세워두면 생리대 정리도 끝. 버리는 것 없이 다 써먹는 게 살림이에요.",
-        "embedBlocked": true
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/DgM7mF_tvgP/embed/",
-        "url": "https://www.instagram.com/reel/DgM7mF_tvgP/",
-        "title": "올영 세일 때 이 3개는 꼭 구매해보기",
-        "account": "문지은 대표원장 | 피부과",
-        "followers": "팔로워 4.5만",
-        "views": "12.1만회",
-        "date": "2026-11-26",
-        "badge": "조회수 12만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 제품 설명",
-        "hook": "올영 세일 때 뭐 살지 고민되면, 저는 딱 세 개만 사라고 합니다. 나머지는 세일해도 안 사요.",
-        "original": "캡션: \"올영 세일 때 이 3개는 꼭 구매해보기🛍️\" (#올영템 #추천 #올리브영 #의사 #일상) · 영상 길이 33.3초.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "올리브영 세일한다고 뭐부터 담으세요? 저는 세 개만 삽니다.\n첫째, 클렌저예요. 세일할 때 제일 많이 쌓이는 게 클렌저인데, 성분 좋은 약산성 하나면 충분해요. 두세 개씩 쟁이면 결국 유통기한만 봅니다.\n둘째, 장벽 크림이에요. 시술이나 각질 관리 후에 피부가 예민해질 때 결국 힘이 되는 건 보습 장벽이에요. 세일 폭이 큰 브랜드가 아니라, 내 피부에 맞는 제형인지를 보세요.\n셋째, 선크림이에요. 1년 내내 쓰는 건 선크림뿐이에요. 세일할 때 넉넉히, 대신 발림성 확인하고 사세요. 안 발라지면 남는 겁니다.\n이 셋만 기준 세워두면 세일 때 안 흔들립니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "YOssLsfGcMg",
-        "title": "소금 이것 섞어보세요! 세제값 아끼는 방법 #세제 #살림꿀팁",
-        "account": "건강희",
-        "followers": "구독자 6.64만",
-        "views": "6.4만회",
-        "date": "2026-11-24",
-        "url": "https://www.youtube.com/shorts/YOssLsfGcMg",
-        "badge": "조회수 6만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 자막·시연 편집",
-        "hook": "묵은때 닦으려고 세제 이것저것 사셨죠? 소금에 이것만 섞으면 팔 안 아프게 벗겨집니다.",
-        "original": "소금은 요리할 때만 쓰지 않는다, 쓸 때가 따로 있다. 묵은때를 닦느라 세제를 이것저것 사서 쓰는데, 살림 고수들은 그게 세제만 낭비하고 뼈 빠지게 고생만 하는 거라고 한다. 소금에 이것을 섞으면 팔 아프게 닦지 않아도 묵은때가 벗겨진다. 소금 두 큰술, 섬유유연제 한 컵, 물 300ml를 섞어 묵은때에 뿌려 헹구면 된다.\n(원본은 '화면을 두 번 누르면 정답 공개' 구성 — 각색 시 이 장치 없이 바로 공개)",
-        "adapt": "묵은때 닦는다고 세제 이것저것 사 모으셨죠? 그거 돈 아깝습니다.\n소금 두 큰술에 섬유유연제 한 컵, 물 300 넣고 섞어주세요. 이걸 묵은때에 뿌리고 잠깐 두었다 헹구면 팔 아프게 안 닦아도 벗겨집니다.\n섬유유연제 계면활성제가 때를 풀어주고, 소금 알갱이가 살짝 갈아주는 역할을 해요.\n화장실 타일, 주방 상판, 창틀 곰팡이까지 다 됩니다.\n세제 살 돈으로 유연제 하나 쓰는 게 낫습니다. 해보고 안 되면 그땐 락스 쓰세요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "avct8mxb1nY",
-        "title": "평생 써먹는 살림 꿀팁 9가지 총정리 2탄",
-        "account": "살림왕 석서방",
-        "followers": "구독자 6.45만",
-        "views": "13.0만회 (구독자 대비 2.0배)",
-        "date": "2026-11-23",
-        "url": "https://www.youtube.com/shorts/avct8mxb1nY",
-        "badge": "조회수 10만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "삼겹살 굽고 난 팬에 물부터 붓지 마세요. 밀가루 두 스푼이면 끝납니다.",
-        "original": "살림 꿀팁 아홉 가지, 모르면 돈과 시간 다 버립니다. 첫째, 삼겹살 구운 팬에 밀가루 두 스푼을 뿌려 뭉쳐내면 전분이 기름때를 싹 빨아들여 배수구 막힘 없이 뽀드득해져요. 둘째, 때 탄 운동화 고무 미창에 하얀 치약을 발라 마른 천으로 문지르면 물 세탁 없이도 새것처럼 돼요. 셋째, 청소기로 안 빨리는 소파와 러그 위 머리카락은 고무장갑 끼고 쓸어내면 마찰·정전기로 털이 자석처럼 한데 모여요. 넷째, 손 베이기 쉬운 믹서기에 세제 한 방울과 얼음 다섯 알을 넣고 갈면 얼음이 칼날에 붙은 때를 벗겨내요. 다섯째, 김치 냄새 밴 반찬통에 설탕 두 스푼 탄 물을 채워 반나절 두면 당분이 악취를 빨아들여 락스 없이도 말끔해져요. 여섯째, 꿈쩍 안 하는 유리병 뚜껑을 뜨거운 행주로 1분 감싸 돌리면 금속 뚜껑이 살짝 늘어나 3초 만에 열려요. 일곱째, 금방 싹 나는 감자 상자 가운데에 사과 하나를 넣어두면 에틸렌 가스가 싹을 막아 두 배 더 오래 단단해요. 여덟째, 김 먹고 버리던 하얀 방습제를 운동화와 서랍에 넣어두면 실리카겔이 습기와 냄새를 잡아줘요. 아홉째, 기름 밴 전자레인지에 먹다 남은 소주를 뿌리고 마른 행주로 닦으면 알코올이 기름막과 음식 냄새를 함께 날려줘요.",
-        "adapt": "삼겹살 굽고 난 팬, 물로 씻으면 기름이 배수구로 다 넘어가요. 밀가루 두 스푼 뿌려서 뭉쳐내면 기름을 다 빨아들여서 뽀드득해집니다.\n운동화 미창 때는 하얀 치약 발라 마른 천으로 문지르면 물 세탁 없이 새것 돼요. 소파랑 러그 머리카락은 고무장갑 끼고 쓸어보세요. 정전기 때문에 자석처럼 다 붙어요.\n믹서기 칼날은 세제 한 방울에 얼음 다섯 알 넣고 갈면 끝. 김치 냄새 밴 반찬통은 설탕 두 스푼 탄 물 채워서 반나절 두세요.\n유리병 뚜껑 안 열리면 뜨거운 행주 1분 감싸 돌리면 3초 만에 열립니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "C5RZYr2Bigc",
-        "thumbnail": "https://i.ytimg.com/vi/C5RZYr2Bigc/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지 #살림팁 #꿀팁 #생활꿀팁",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.7만",
-        "views": "7.3만회",
-        "date": "2026-11-23",
-        "url": "https://www.youtube.com/shorts/C5RZYr2Bigc",
-        "badge": "조회수 7만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "볶지 않아도 계란볶음밥 됩니다. 전자레인지 2분 30초면 끝이에요.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 계란 두 개, 밥, 스팸, 야채에 참치액 반 스푼을 넣어 섞고 랩 씌워 구멍을 뚫어 2분 30초 돌리면 볶지 않은 계란볶음밥이 된다. ② 물 200ml에 계란을 넣고 접시로 덮어 전자레인지 50초면 술안주가 된다. ③ 주방 하부장 깊숙한 곳은 2~3단 레일 슬라이딩 수납함으로 정리하면 안쪽 물건까지 꺼내기 쉽다. ④ 물티슈 대신 물자국이 덜 남는 티슈로 수전·휴지걸이를 닦으면 한 번에 끝난다. ⑤ 셔츠 다릴 때 수건을 깔고 뒤집어 다리면 단추 사이도 빠르고 깔끔하다. ⑥ 물 비린내가 나면 키친타월에 식초를 묻혀 닦고 5분 뒤 헹군다. ⑦ 생선 만진 손 비린내는 치약으로 문질러 헹구면 사라진다. ⑧ 소매가 흘러내리면 고무줄을 단추에 걸고 구멍에 통과시켜 다시 단추에 건다. ⑨ 김치는 반으로 썰어 꼭지를 제거하고 줄기·잎을 엇갈리게 포개 같은 크기로 썰어 옆으로 세워 담으면 아이 이파리 편식이 줄어든다. ⑩ 얼어붙은 가래떡은 잠길 만큼 물을 붓고 끓어오르면 바로 건져 찬물에 헹구면 쫀득해진다.\n(③·④번은 제품 언급 구간 — 각색 시 제외)",
-        "adapt": "볶지 않아도 계란볶음밥 됩니다. 계란 두 개, 밥, 스팸, 야채에 참치액 반 스푼 넣고 섞어서 랩 씌우고 구멍 뚫어 2분 30초만 돌리세요. 진짜 볶은 맛 납니다.\n계란찜은 물 200에 계란 넣고 접시 덮어 50초. 술안주 끝.\n셔츠 다릴 때 단추 사이 힘들면 수건 깔고 뒤집어서 다리세요. 훨씬 빨라요.\n생선 만진 손은 치약으로 문질러 헹구면 비린내가 사라집니다. 물 비린내는 키친타월에 식초 묻혀 닦고 5분 뒤 헹구고요.\n가래떡 얼어 있으면 전자레인지 말고 끓는 물에 데쳐서 찬물 헹구세요. 떡집 떡처럼 쫀득해져요."
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/DgCqGwghKOi/embed/",
-        "url": "https://www.instagram.com/reel/DgCqGwghKOi/",
-        "title": "요즘 가장 핫한 온다 vs 올타이트",
-        "account": "문지은 대표원장 | 피부과",
-        "followers": "팔로워 4.5만",
-        "views": "114.1만회",
-        "date": "2026-11-22",
-        "badge": "조회수 114만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 비교 설명",
-        "hook": "온다랑 올타이트 뭐가 낫냐고 물으시는데, 이건 '뭐가 더 좋다' 문제가 아닙니다. 목적이 다르면 고르는 기준도 완전히 달라져요.",
-        "original": "캡션: \"요즘 가장 핫한 온다 vs 올타이트\" (#온다 #올타이트 #리프팅레이저 #시술 #추천) · 영상 길이 14초, 리포스트 1,176회.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "온다랑 올타이트, 뭐가 좋냐고 물어보시는 분들 많으시죠. 결론부터 말씀드리면 '더 좋은 시술'은 없어요. 내 얼굴에 맞는 시술이 따로 있을 뿐입니다.\n먼저 목적을 보세요. 얼굴에 살이 많고 붓기나 윤곽이 고민이면 온다 쪽, 피부 겉이 처지고 잔주름이 고민이면 올타이트 쪽으로 방향이 갈립니다.\n두 번째는 통증과 다운타임이에요. 같은 리프팅 장비라도 세기와 회복 기간이 달라서, 다음 날 중요한 일정이 있다면 이걸 먼저 확인하셔야 합니다.\n세 번째는 유지 기간이에요. 몇 달 주기로 다시 받아야 하는지, 그 간격이 내 생활 패턴에 맞는지까지 보고 정하세요.\n이름만 비교하지 말고 이 세 가지를 순서대로 확인하면, 돈 덜 쓰고 결과는 더 오래 갑니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/DgDSHoXy41n/embed/",
-        "url": "https://www.instagram.com/reel/DgDSHoXy41n/",
-        "title": "인테리어 고수들이 쓰는 침구세트 5가지",
-        "account": "유니크홈 | 미미언니",
-        "followers": "팔로워 6.8만",
-        "views": "9.2만회",
-        "date": "2026-11-22",
-        "badge": "조회수 9만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 제품 화면 정리",
-        "hook": "침대에서 하루 절반을 보내는데, 이불만 바꿔도 방이 달라집니다. 인테리어 고수들이 쓰는 침구 다섯 가지만 추렸어요.",
-        "original": "캡션: \"[저장+공유] 인테리어 고수들이 쓰는 침구세트 5가지! 하루에서 가장 오래 머무는 곳은 침실인데 침구 하나만 바꿔도 방 분위기가 달라지더라구요! 꼭 한번 써보고 싶은 침구류 top5 저장해두고 하나씩 둘러보세요🤎 브랜드+바로가기 사이트 정리본 필요하시분?🙋‍♀️\" (#침구 #침구세트 #고유 #침실 #이불)\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션까지만 기록했습니다. 음성 대본과 소개된 5개 제품명은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "침실은 하루 중 제일 오래 머무는 공간인데, 인테리어는 늘 거실부터 하잖아요. 근데 이불 하나만 바꿔도 방 분위기가 확 달라집니다.\n첫 번째 기준은 소재예요. 사계절용인지, 계절별로 나눌 건지 정하면 나머지는 쉬워져요.\n두 번째는 톤이에요. 벽지나 커튼이 무난하면 침구로 포인트를 주고, 이미 화려하면 침구는 무채색으로 눌러주세요.\n세 번째는 관리예요. 세탁이 힘든 소재는 예뻐도 오래 못 갑니다. 집에 세탁기 용량부터 확인하세요.\n다섯 개를 다 살 필요는 없어요. 지금 내 방에서 제일 눈에 거슬리는 것 하나부터 바꾸면 됩니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/DgClBp9NPp4/embed/",
-        "url": "https://www.instagram.com/reel/DgClBp9NPp4/",
-        "title": "원장이 솔직하게 알려주는 스킨부스터 유지 기간",
-        "account": "마이미의원 | 피부과",
-        "followers": "팔로워 1.1만",
-        "views": "7만회",
-        "date": "2026-11-22",
-        "badge": "조회수 7만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "스킨부스터 유지 기간, 솔직하게 말씀드릴게요. 제품 이름보다 먼저 봐야 하는 게 있습니다.",
-        "original": "캡션: \"(저장) 원장이 솔직하게 알려주는 스킨부스터 유지기간❕\" (#콜라겐 #피부시술 #쥬베룩 #리투오 #리쥬란) · 화면 텍스트: \"솔직하게 알려주는 스킨부스터 유지 기간\" → 제품명(리투오) 자막.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "스킨부스터 유지 기간, 솔직하게 말씀드릴게요. 제품 이름보다 먼저 봐야 하는 게 있습니다.\n첫째, 어떤 계열이냐예요. 물광 계열은 3~4주, 콜라겐 자극 계열은 2~3개월로 애초에 다릅니다. 같은 '스킨부스터'로 묶어서 비교하면 안 됩니다.\n둘째, 몇 번 나눠 넣었냐예요. 한 번에 많이 넣는 것보다 2~3주 간격으로 나눠 넣는 쪽이 유지가 깁니다.\n셋째, 내 피부 상태예요. 건조하고 얇은 피부는 같은 시술도 더 빨리 빠집니다.\n넷째, 생활이에요. 자외선·흡연·수면 부족은 유지 기간을 그대로 깎습니다.\n유지 기간은 제품이 아니라 이 네 가지가 결정합니다. 이름만 보고 고르지 마세요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "V5KfAcHpBh0",
-        "thumbnail": "https://i.ytimg.com/vi/V5KfAcHpBh0/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.6만",
-        "views": "5.1만회",
-        "date": "2026-11-22",
-        "url": "https://www.youtube.com/shorts/V5KfAcHpBh0",
-        "badge": "조회수 5만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "겨울에 창문 활짝 열고 환기하셨죠? 반만 열면 온도 유지하면서 환기됩니다.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 겨울 환기는 방충망 있는 외창을 반쯤 열고 내창을 닫은 뒤, 반대쪽 방충망 없는 내창을 반쯤 여는 '창문 반반 법칙'으로 하면 온도를 유지하면서 환기된다. ② 남은 케이크는 밀폐 용기 뚜껑 위에 올리고 몸통을 뒤집어 덮어 냉장 보관하면 크림이 뭉개지지 않는다. ③ 고기 해동은 종이호일 위에 가지런히 놓고 돌돌 말아 잘라 냉동하면 필요한 만큼 빼 쓴다. ④ 흰 운동화 찌든 때는 치약을 칫솔에 짜서 문지르면 연마 성분이 때를 녹인다. ⑤ 니트는 반으로 접고 옷걸이를 가슴보다 약간 아래에 놓고 몸통과 팔을 끼우면 어깨가 늘어나지 않는다. ⑥ 냉동 밥은 유리 밥 용기에 담으면 보관부터 전자레인지까지 촉촉하게 된다. ⑦ 베이킹 소다를 양말에 넣어 신발 안에 12시간 두면 습기와 발 냄새가 사라진다. ⑧ 싱크대 하부장 문 안쪽에 후크를 붙이면 비닐봉지를 깔끔하게 분리할 수 있다. ⑨ 까놓은 귤은 냉동 보관했다가 자연 해동하면 싱싱한 맛이 남고 갈아 마시면 비타민을 챙길 수 있다. ⑩ 귤 껍질은 물에 담가 전자레인지에 3분 돌린 뒤 그 물로 닦으면 냄새와 얼룩이 제거된다. ⑥번은 제품 광고 구간이다.",
-        "adapt": "겨울에 창문 활짝 열고 환기하시죠? 그럼 집이 얼음장 돼요.\n방충망 있는 바깥창 반쯤 열고 안창 닫으세요. 그다음 반대쪽, 방충망 없는 안창을 반쯤 여는 겁니다. 이렇게 반반만 열면 온도는 유지되고 공기는 바뀝니다.\n흰 운동화 때는 치약이 답이에요. 칫솔에 짜서 문지르면 연마 성분이 때를 녹입니다. 냄새나는 신발은 베이킹소다를 양말에 넣어 12시간 두세요.\n남은 케이크는 용기 뚜껑 위에 올리고 몸통을 뒤집어 덮어 보관하면 크림 안 뭉개져요. 고기는 종이호일로 말아 잘라 냉동하면 한 조각씩 꺼내 쓰기 좋고요.\n사소한 게 매일 쓰는 겁니다.",
-        "embedBlocked": true
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "MUU2VptHGW4",
-        "thumbnail": "https://i.ytimg.com/vi/MUU2VptHGW4/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.6만",
-        "views": "19.0만회 (구독자 대비 0.4배)",
-        "date": "2026-11-21",
-        "url": "https://www.youtube.com/shorts/MUU2VptHGW4",
-        "badge": "조회수 10만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "딸기 팩째로 냉장고에 넣으면 사흘 만에 물러요. 키친타월 한 장이면 다릅니다.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. 첫 번째, 딸기 팩째로 냉장고에 넣으시나요? 딸기 위에 키친타월 한 장 덮고 뚜껑을 닫아 팩을 뒤집어 보세요. 키친타월이 물기를 잡아줘서 딸기가 훨씬 오래 싱싱해요. 두 번째, 김치 장갑 벗다가 손에 양념 묻으셨나요? 한쪽 장갑을 손목부터 뒤집어 손끝에 걸쳐 주세요. 그 상태로 반대쪽 장갑도 함께 뒤집어 벗으면 손에 양념이 안 묻어요. 세 번째, 쿠팡 로켓프레시 박스 아직도 세 군데 다 뜯고 계신가요? 이 옆면 한 곳만 뜯으면 내용물도 쉽게 꺼낼 수 있어요. 네 번째, 열쇠고리 끼우다 손톱 다친 적 있죠? 빨대를 잘라 틈에 끼우면 손 안 다치고 한 번에 쏙 들어갑니다. 다섯 번째, 접착제가 손에 묻었을 때 억지로 떼면 살점이 떨어질 수 있어요. 식용유를 바르고 소금을 뿌려 살살 문질러 주면 접착제만 떨어집니다. 여섯 번째, 귤 박스 보통 위에서 뜯으시죠? 박스를 뒤집어 바닥부터 열어 보세요. 맨 밑에 깔린 귤이 바로 보여 무르거나 상한 귤부터 골라낼 수 있어요. 아홉 번째, 고무 패킹 뺄 때 모서리 부분을 티스푼으로 빼면 찢어지지 않고 한 번에 뺄 수 있어요. 열 번째, 식용유 뚜껑 마개를 떼고 나서 식용유를 따를 때 너무 많이 나올 때가 있죠? 떼어낸 마개를 다시 병 입구 구멍에 꽂아주면 큰 입구를 막아줘서 낭비 없이 알맞게 쓸 수 있어요. (7·8번은 제품 광고 구간이라 제외)",
-        "adapt": "딸기 팩째로 냉장고 넣으시죠? 위에 키친타월 한 장 덮고 뚜껑 닫아서 뒤집어 보세요. 물기 잡혀서 훨씬 오래 갑니다.\n김치 장갑 벗을 때 손에 양념 묻으면, 한쪽을 손목부터 뒤집어 손끝에 걸고 반대쪽도 같이 벗기면 안 묻어요. 로켓프레시 박스는 세 군데 뜯지 마세요. 옆면 한 곳만 뜯으면 내용물 다 꺼낼 수 있어요.\n열쇠고리 끼울 때 손톱 다치면 빨대 잘라서 끼우세요. 접착제 묻으면 식용유 바르고 소금 뿌려 문지르면 돼요.\n귤 박스는 뒤집어서 바닥부터 뜯으면 상한 귤부터 골라낼 수 있습니다.",
-        "embedBlocked": true
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "aHISfg70LPA",
-        "title": "99% 모르는 세탁소 사장님의 패딩 꿀팁",
-        "account": "재밌는 꼼수, 살림",
-        "followers": "구독자 10.4만",
-        "views": "301.1만회",
-        "date": "2026-11-20",
-        "url": "https://www.youtube.com/shorts/aHISfg70LPA",
-        "badge": "구독자 대비 29.0배",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손만 출연",
-        "hook": "왜 이제 알았지? 20년 세탁소 사장님이 알려준 패딩 꿀팁.",
-        "original": "왜 이제야 알았을까. 20년 경력 세탁소 사장님의 패딩 꿀팁이다. 패딩 지퍼를 다 잠그고 소매 안쪽에 드라이기로 찬바람을 넣은 다음, 집에 있는 막대기로 골고루 두드리면 금방 다시 푹신해진다. 보관할 때는 걸이에 걸고 소매를 안으로 접은 뒤 밑단을 들어 올려 지퍼 고리를 걸이에 걸어두면 깔끔하다. 화장품이 묻는 자리에 붙여두면 이제 화장품 자국 걱정이 없다. 니트나 티셔츠 택이 거슬릴 때 그 위에 붙여 입으면 편하다. 기장이 애매한 재킷은 뒤집어서 지퍼를 반만 올리고 벨트로 고정하면 그대로 크롭 재킷처럼 입을 수 있다.",
-        "adapt": "패딩 세탁 맡기기 아까우시죠. 집에서 하세요.\n지퍼 다 잠그고 소매에 드라이기 찬바람 넣어서 퉁퉁 불린 다음에, 빨래 막대기로 골고루 두드려 주면 솜이 다시 살아나요. 보관은 걸이에 걸고 소매 접어서 밑단 들어 올려 지퍼 고리를 걸이에 걸어두세요. 옷장 자리 반으로 줄어요.\n화장품 묻는 자리엔 붙이는 패치 한 장. 니트 택 거슬리면 그것도 위에 붙여 입으면 돼요.\n기장 애매한 재킷은 안 뒤집고 지퍼 반만 올려 벨트로 묶으면 크롭 재킷 됩니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/Df9fNWRvL0b/embed/",
-        "url": "https://www.instagram.com/reel/Df9fNWRvL0b/",
-        "title": "양악없이 '시술'로 비대칭 개선하는 2가지 방법",
-        "account": "문지은 대표원장 | 피부과",
-        "followers": "팔로워 4.5만",
-        "views": "10.5만회",
-        "date": "2026-11-20",
-        "badge": "조회수 10만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 설명",
-        "hook": "얼굴 비대칭 때문에 양악까지 생각하셨다면 잠깐만요. 대부분은 시술 두 가지로 정리가 됩니다.",
-        "original": "캡션: \"양악없이 '시술'로 비대칭 개선하는 2가지 방법\" · 영상 길이 27.7초.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "얼굴 비대칭 상담 오시면 '양악수술까지 해야 되냐'부터 물으세요. 그런데 실제로는 대부분 시술 두 가지로 정리가 됩니다.\n먼저 비대칭이 어디서 오는지 봐야 해요. 근육이 한쪽만 발달한 건지, 지방이 몰려 있는 건지, 뼈 자체가 다른 건지에 따라 답이 완전히 달라집니다.\n근육이 원인이면 보톡스로 힘을 빼주는 쪽, 지방이 원인이면 그 부위 지방을 정리하는 쪽이에요. 이 두 가지로 해결되는 분들이 생각보다 많습니다.\n다만 씹는 습관이나 자세가 그대로면 다시 돌아와요. 시술은 원인을 지우는 게 아니라 교정을 도와주는 거니까, 생활 습관까지 같이 봐야 유지가 됩니다.\n양악은 뼈를 다루는 마지막 선택이에요. 그 전에 두 가지부터 확인해 보세요."
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/Df7LJtZtHV8/embed/",
-        "url": "https://www.instagram.com/reel/Df7LJtZtHV8/",
-        "title": "임산부가 절대 쓰면 안 되는 화장품 4가지",
-        "account": "마이미의원 | 피부과",
-        "followers": "팔로워 1.1만",
-        "views": "10.9만회",
-        "date": "2026-11-19",
-        "badge": "조회수 10만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "임신했는데 아직도 그 크림 바르고 계세요? 평소엔 좋은 성분이었던 게 임신 중엔 이야기가 완전히 달라집니다.",
-        "original": "캡션: \"임신했는데 아직도 그 크림 바르고 계세요? 😨 / 임산부분들이 가장 많이 하는 실수가 있어요. '원래 쓰던 건데 괜찮겠지?' / 주름 크림, 기미 크림, 여드름 토너, 그리고 매일 바르는 선크림까지. 평소엔 '좋은 성분'이었던 게 임신 중엔 이야기가 완전히 달라져요. / 특히 마지막 4번은 지금 이 글 보는 분 대부분이 오늘 아침에도 바른 제품에 들어 있어요.(영상 끝까지 보시면 나와요) / ✔️ 지금 쓰는 화장품 뒷면, 전성분 딱 한 번만 확인해 보세요 ✔️ 이미 발랐다고 너무 걱정 마시고, 담당 산부인과 선생님과 상의하세요\" + 댓글에 '정리본 DM' 유도 CTA (#임산부화장품 #임신중화장품 #레티놀) · 화면 텍스트: \"임산부 절대 쓰면 안 되는 화장품\" → \"딱 네가지!\" → 1~4번 목록 자막.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "임신했는데 아직도 그 크림 그대로 바르고 계세요? 저도 이거 매일 봅니다.\n가장 흔한 실수가 '원래 쓰던 건데 괜찮겠지'예요. 평소엔 좋은 성분이 임신 중엔 완전히 달라집니다.\n주름 크림의 레티놀, 기미 크림의 하이드로퀴논, 여드름 토너의 고농도 살리실산이나 벤조일퍼옥사이드, 그리고 매일 바르는 선크림의 일부 자외선 차단 성분까지요.\n마지막 네 번째는 특히 조심하세요. 매일 아침 바르는 제품에 들어 있는 경우가 많습니다.\n지금 쓰는 화장품 뒷면 전성분을 딱 한 번만 확인해 보시고, 이미 발랐어도 너무 놀라지 말고 담당 산부인과 선생님과 상의하세요. 성분은 제품마다 달라서 이름만 보고 판단하면 안 됩니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "ceFL4EIUXEc",
-        "thumbnail": "https://i.ytimg.com/vi/ceFL4EIUXEc/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.6만",
-        "views": "5.9만회",
-        "date": "2026-11-19",
-        "url": "https://www.youtube.com/shorts/ceFL4EIUXEc",
-        "badge": "조회수 5만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "김장김치가 너무 짜서 난감하셨죠? 무를 섞으면 삼투압으로 짠맛이 빠집니다.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 너무 짠 김장김치는 무를 석박지 크기로 잘라 고춧가루 두 큰술과 버무려 김치 중간에 넣으면 삼투압으로 무가 짠맛을 흡수한다. 단 김치가 익지 않은 상태일 때만 된다. ② 김치를 꺼내다 전화가 오면 장갑 손목을 잡아당겨 세게 불면 쉽게 벗겨진다. ③ 김치통 냄새는 키친타월에 식초를 묻혀 안쪽을 문지르고 뚜껑을 닫아 두 시간 둔 뒤 헹궈 말리면 잡힌다. ④ 천연 살균 소독제는 가스레인지·인덕션·후드 같은 기름기 많은 곳과 식기류에 쓴다. ⑤ 배달 봉지 매듭이 안 풀리면 한쪽 손잡이를 돌돌 말아 단단해지면 매듭 사이로 밀어 넣는다. ⑥ 부추가 자꾸 꺾이면 마른 수건을 부추 높이에 맞춰 돌돌 말아 넣어 받쳐준다. ⑦ 캔 뚜껑에 고무줄을 감아 전선을 감은 뒤 고정하면 선이 깔끔해진다. ⑧ 인덕션이 불은 붙는데 손을 떼면 꺼지면 열감지 센서에 낀 기름때를 수세미로 닦는다. ⑨ 스웨터는 세로로 반 접어 겨드랑이 쪽에 옷걸이 고리를 놓고 몸통과 소매를 넘겨 걸면 늘어나지 않는다. ⑩ 긴 코트는 밑단 양쪽을 안으로 접어 다른 옷걸이 가로봉에 걸고 소매를 접어 밑단을 올리면 짧게 걸린다. ④번은 제품 광고 구간이다.",
-        "adapt": "김장김치가 너무 짜서 물에 다 헹구셨죠? 그러면 맛이 다 빠집니다.\n무를 석박지 크기로 잘라 고춧가루 두 큰술에 버무려 김치 중간에 넣어보세요. 삼투압 때문에 무가 짠맛을 빨아들여서 간이 맞아요. 단, 김치가 아직 안 익었을 때만 됩니다.\n김치 장갑 벗을 때 손목 잡아당겨 세게 불면 손에 양념 안 묻어요. 김치통 냄새는 식초 묻힌 키친타월로 닦고 뚜껑 닫아 두 시간 두세요.\n배달 봉지 매듭은 손잡이 돌돌 말아서 밀어 넣으면 풀립니다. 인덕션이 손 떼면 꺼지면 센서에 낀 기름때부터 닦아보세요. 고장이 아닌 경우가 많아요.\n이런 거 하나씩 알아두면 그게 돈입니다.",
-        "embedBlocked": true
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "JmBwku9JhHw",
-        "title": "난방비 폭탄 막는 ‘난방’ 생활 꿀팁 13가지",
-        "account": "살림왕 석서방",
-        "followers": "구독자 6.76만",
-        "views": "21.3만회",
-        "date": "2026-11-18",
-        "url": "https://www.youtube.com/shorts/JmBwku9JhHw",
-        "badge": "조회수 21만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "작년처럼 난방비 폭탄 맞지 마세요. 반나절 외출에 외출 모드 누르는 게 오히려 손해입니다.",
-        "original": "난방비 반으로 줄이는 13가지. ① 반나절 외출엔 외출 모드 대신 평소 온도에서 2~3도만 낮춰 둔다. ② 수도 레버는 사용 직후 오른쪽 끝 냉수로 돌려 보일러 공회전을 막는다. ③ 욕실 환풍기와 주방 후드는 냄새가 빠진 직후 바로 꺼야 온기를 뺏기지 않는다. ④ 창문 가운데 잠금 고리를 끝까지 걸어 두 창짝을 밀착시켜 외풍을 막는다. ⑤ 보일러를 켤 때 가습기를 함께 틀면 수증기가 열을 품어 방이 빨리 데워진다. ⑥ 서큘레이터를 천장 위로 향해 약풍으로 틀면 위쪽 더운 공기가 바닥으로 내려온다. ⑦ 온열 매트 밑에 은박 단열재를 깔고 위에 담요를 덮으면 저온으로도 따뜻하다. ⑧ 방한 커튼은 끝이 바닥에 닿도록 내려야 창가 냉기를 막는다. ⑨ 현관문 틈에 낀 종이가 쑥 빠지면 디자형 문풍지를 붙인다. ⑩ 한 방만 얼음장 같으면 싱크대·분배기 에어핀을 열어 배관 공기를 뺀다. ⑪ 보일러 전원을 끄고 식힌 뒤 하단 난방수 필터를 칫솔로 씻으면 효율이 오른다. ⑫ 분무기에 주방 세제 한 방울 섞어 뽁뽁이를 알루미늄 창틀까지 덮어 붙인다. ⑬ 창문이 겹치는 위아래 틈과 레일 물구멍만 막아도 숨은 바람이 멈춘다. 끝에 방풍막 제품 광고 구간이 붙는다.",
-        "adapt": "작년 난방비 보고 놀라셨죠? 반나절 외출에 외출 모드 누르는 게 오히려 손해예요. 그냥 2~3도만 낮추세요. 다시 데우는 데 더 듭니다.\n수도 레버는 쓴 직후 냉수 끝으로 돌리세요. 보일러가 공회전하는 걸 막아줍니다. 보일러 켤 때 가습기 같이 틀면 방이 훨씬 빨리 데워져요.\n창문 가운데 잠금 고리 끝까지 거세요. 두 창짝이 밀착돼서 외풍이 확 줄어듭니다. 방한 커튼은 바닥에 닿게 내리고요.\n한 방만 유독 추우면 싱크대 아래 에어핀 열어서 배관 공기부터 빼보세요. 보일러 필터는 식힌 뒤 칫솔로 씻으면 효율이 올라갑니다.\n이것만 해도 난방비 확 줄어요."
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/Df4Zu5UNHxz/embed/",
-        "url": "https://www.instagram.com/reel/Df4Zu5UNHxz/",
-        "title": "헷갈리면 돈만 날려요, 시술 두 종류",
-        "account": "문지은 대표원장 | 피부과",
-        "followers": "팔로워 4.5만",
-        "views": "8.2만회",
-        "date": "2026-11-18",
-        "badge": "조회수 8만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 비교 설명",
-        "hook": "울쎄라랑 써마지, 같은 리프팅인데 왜 굳이 나눠서 두 개를 만들었을까요? 헷갈리면 돈만 날립니다.",
-        "original": "캡션: \"헷갈리면 돈만 날려요, 시술 두 종류\" (#울쎄라 #써마지 #리프팅 #피부과) · 영상 길이 52.4초.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "울쎄라랑 써마지, 이름만 다르고 같은 거 아니냐고 하시는데요. 헷갈리면 돈만 날립니다.\n둘 다 얼굴을 조이는 리프팅이지만 도달하는 깊이와 자극하는 조직이 달라요. 얕은 층을 고르게 데우는 쪽이 있고, 더 깊은 층에 점을 찍듯 에너지를 넣는 쪽이 있습니다.\n그래서 고민에 따라 답이 갈려요. 피부 결이나 모공, 잔주름이 신경 쓰이면 얕은 층을 다루는 쪽이, 볼륨이 빠지고 처짐이 고민이면 깊은 층을 다루는 쪽이 맞습니다.\n둘을 같이 하기도 하는데, 그건 간격과 강도를 조절할 수 있을 때 이야기예요. 같은 날 무리하게 겹치면 회복이 오히려 길어집니다.\n내 고민이 어느 층에서 오는지부터 확인하세요. 그게 먼저예요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "1nFO3OBi9jo",
-        "title": "돈 안 써도 만족도 최상! 재활용 살림팁",
-        "account": "헤이두 Hejdoo",
-        "followers": "구독자 23.1만",
-        "views": "10.7만회",
-        "date": "2026-11-17",
-        "url": "https://www.youtube.com/shorts/1nFO3OBi9jo",
-        "badge": "조회수 10만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "살림 편하게 하려고 돈 써야 한다고요? 버릴 뻔한 우유 팩 하나로 서랍이 정리됩니다.",
-        "original": "살림을 편하게 하는 방법, 꼭 돈을 써야 하는 건 아니다. 버릴 뻔한 물건 하나가 생각보다 든든한 살림 템이 될 수 있다. 다 마신 우유 팩은 자꾸 뒤섞이는 서랍 속 길이 조절 칸막이가 되고, 플라스틱 우유통은 수납장 속 밀폐 용기부터 필기구·자잘한 장난감·냉장고 간식 정리까지 맡는다. 흐트러지던 쇼핑백은 납작하게 접어 책처럼 세워 보관하고, 큰 장바구니는 수납함으로 바꿔 접어 둔 가방을 한눈에 보이게 정리한다. 다 쓴 페트병으로 남은 식재료를 보관하고, 자꾸 쏟아지던 조미료도 필요한 만큼 깔끔하게 덜어 쓴다. 버리려던 헌 칫솔과 비닐봉지로 손이 잘 닿지 않던 곳까지 청소한다.\n(말미에 풀 영상 링크 안내 구간 있음 — 각색 시 제외)",
-        "adapt": "살림 편하게 하려면 돈 써야 된다고요? 버릴 뻔한 우유 팩 하나면 됩니다.\n우유 팩 잘 씻어서 펼치고 길이 맞춰 자르면 서랍 칸막이가 돼요. 양말이랑 속옷이 안 섞입니다.\n플라스틱 우유통은 뚜껑째로 수납장에 넣으세요. 밀폐 용기보다 가볍고, 필기구나 아이 장난감 넣기도 딱이에요.\n쇼핑백은 납작하게 접어서 책처럼 세워두면 꺼내기 편하고, 큰 장바구니는 접어서 수납함으로 쓰면 됩니다.\n페트병은 남은 식재료 넣고, 헌 칫솔은 틈새 청소용으로 남겨두세요.\n새로 사는 살림템보다, 버리기 전에 한 번 더 보는 게 진짜 살림이에요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "iC61ukhiZVI",
-        "title": "유통기한 지난 린스, 그냥 버리셨나요? ‘린스’ 활용 꿀팁 12가지 2탄",
-        "account": "살림왕 석서방",
-        "followers": "구독자 6.76만",
-        "views": "57.4만회",
-        "date": "2026-11-16",
-        "url": "https://www.youtube.com/shorts/iC61ukhiZVI",
-        "badge": "조회수 57만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "유통기한 지난 린스, 그냥 버리셨죠? 버린 게 아니라 살림비를 버린 겁니다.",
-        "original": "유통기한 지난 린스를 버리지 말고 활용하는 12가지. ① 막힌 배수구에 린스를 짜고 온수를 부으면 뻥 뚫린다. ② 극세사에 소량 묻혀 냉장고를 닦으면 한 달간 손때가 안 묻는다. ③ 숨 죽은 패딩 모자털에 린스 물 9대1을 뿌려 빗으면 살아난다. ④ 따가운 울 목도리는 린스 물에 30분 담갔다 헹구면 부드러워진다. ⑤ 더러워진 머리빗은 린스 푼 미온수에 담갔다 헹구면 때가 빠진다. ⑥ 물과 린스를 9대1로 섞어 뿌리면 겨울옷 정전기가 사라진다. ⑦ 새 그릇 스티커 자국에 바르고 10분 뒤 닦으면 지워진다. ⑧ 푸석한 가죽 구두·가방을 마른 천으로 문지르면 광택이 돈다. ⑨ 공구와 가위 날에 얇게 발라 닦아두면 붉은 녹이 슬지 않는다. ⑩ 거칠어진 화장 브러시를 린스 물에 헹궈 말리면 부드러워진다. ⑪ 엉킨 목걸이 매듭에 한 방울 올리고 이쑤시개로 건드리면 풀린다. ⑫ 검은 옷 마지막 헹굼 물에 린스를 풀면 물빠짐과 보풀을 막는다. 끝에 이염 방지 시트 제품 광고 구간이 붙는다.",
-        "adapt": "유통기한 지난 린스 버리지 마세요. 살림비를 버리는 겁니다.\n배수구가 막혔을 때 린스 짜고 온수 부으면 뻥 뚫려요. 극세사에 묻혀 냉장고 닦으면 한 달간 손때가 안 묻고요.\n숨 죽은 패딩 모자털은 린스 물 9대1로 뿌려서 빗어보세요. 죽었던 털이 살아납니다. 따가운 울 목도리는 30분 담갔다 헹구면 부드러워져요.\n겨울옷 정전기는 물+린스 9대1로 뿌리면 끝. 검은 옷 마지막 헹굼에 풀면 물빠짐과 보풀도 막아줍니다.\n화장 브러시, 머리빗, 엉킨 목걸이까지 다 됩니다. 버리지 말고 한 통 놔두세요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "c9xXC6n1hK8",
-        "thumbnail": "https://i.ytimg.com/vi/c9xXC6n1hK8/hqdefault.jpg",
-        "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
-        "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
-        "account": "진짜꿀팁 Realtips",
-        "followers": "구독자 44.6만",
-        "views": "35.1만회",
-        "date": "2026-11-16",
-        "url": "https://www.youtube.com/shorts/c9xXC6n1hK8",
-        "badge": "조회수 35만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "롱패딩 걸 때 집게 자국 때문에 고민되죠? 단추 채우고 뒤집어 접으면 옷걸이 하나로 끝납니다.",
-        "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 안 쓰는 장바구니 양쪽 옆면을 잘라 펼치고, 바닥과 손잡이는 남긴 채 접은 박스를 넣으면 한 손으로 들고 나갈 수 있다. ② 롱패딩은 아래 단추를 채운 뒤 뒤집어서 양팔을 접고, 윗단을 위로 접어 단추 틈새로 옷걸이 고리를 빼면 집게 없이 짧게 걸 수 있다. ③ 오래된 콘센트는 개별 스위치와 과열 차단이 되는 국산 제품으로 바꿔 벽에 붙이면 튀어나오지 않는다. ④ 가방 안에 뽁뽁이를 넣어 보관하면 오래 지나도 모양이 유지된다. ⑤ 옷 정전기는 물과 섬유유연제 9대1을 섞어 살짝 뿌리면 줄어든다. ⑥ 린스가 거의 다 떨어졌을 때 뚜껑을 거꾸로 캡으로 바꿔 세워두면 남은 내용물이 모인다. ⑦ 전자레인지용 컵라면 국물에 계란 두 개를 풀어 3분 돌리면 계란찜이 된다. ⑧ 염색약이 피부에 묻으면 크림이나 바세린을 문질러 닦으면 지워진다. ⑨ 여행에서 구겨진 옷은 물을 살짝 묻히고 뜨거운 바람을 쐬거나 샤워 후 욕실에 걸어두면 펴진다. ⑩ 페트병을 사선으로 자르면 모종삽이 되고, 윗부분에 오이를 키친타월로 감싸 꼭지를 위로 넣으면 싱싱하게 보관된다. ③번은 제품 광고 구간이다.",
-        "adapt": "롱패딩 걸 때 집게 자국 남는 거 싫으시죠? 아래 단추 채우고 뒤집어서 양팔 접은 다음, 윗단을 위로 접어 단추 틈으로 옷걸이 고리를 빼보세요. 집게 없이 옷걸이 하나로 짧게 걸립니다.\n안 쓰는 장바구니는 옆면 잘라서 접은 박스 넣으면 한 손 짐 가방이 돼요. 가방은 뽁뽁이 넣어 보관하면 모양 안 망가지고요.\n겨울 정전기는 물+섬유유연제 9대1 뿌리면 줄어요. 린스 다 떨어지면 뚜껑을 거꾸로 캡으로 바꿔 세워두세요. 남은 게 다 모입니다.\n여행 가서 옷 구겨지면 물 살짝 묻혀서 드라이기 뜨거운 바람 쐬면 펴져요. 샤워 후 욕실에 걸어두는 것도 방법이고요.\n이런 게 진짜 살림이에요.",
-        "embedBlocked": true
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "8ZqQ5Ttrh9E",
-        "title": "평생 써먹는 ‘바세린’ 생활 꿀팁 12가지 2탄",
-        "account": "살림왕 석서방",
-        "followers": "구독자 6.76만",
-        "views": "80.9만회",
-        "date": "2026-11-15",
-        "url": "https://www.youtube.com/shorts/8ZqQ5Ttrh9E",
-        "badge": "조회수 80만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "서랍 구석 바세린, 손에만 바르고 계셨죠? 그거 반만 쓰고 있는 겁니다.",
-        "original": "서랍 구석에 있는 바세린을 손에만 바르고 있으면 돈 굳히는 활용법 12가지를 놓치는 것이다. ① 마른 수도꼭지에 문질러 닦으면 물때가 안 생긴다. ② 끈적해진 택배 가위 날에 바르고 닦으면 새 가위처럼 잘 든다. ③ 유리병 스티커 자국에 바르고 5분 뒤 밀면 말끔히 지워진다. ④ 삐걱거리는 방문 경첩에 면봉으로 바르면 소리가 멈춘다. ⑤ 원목 식탁에 생긴 하얀 컵 자국은 발라서 반나절 뒤 닦는다. ⑥ 패딩 목 깃에 묻은 화장품은 바세린으로 녹인 뒤 주방 세제로 헹군다. ⑦ 가죽 구두와 가방에 소량 문지르면 광택과 방수가 살아난다. ⑧ 손목에 바세린을 먼저 바르고 향수를 뿌리면 향이 두 배 오래간다. ⑨ 손톱 옆 거스러미는 뜯지 말고 발라 진정시킨다. ⑩ 입술 각질은 5분간 불린 뒤 면봉으로 살살 굴려 닦는다. ⑪ 거뭇한 팔꿈치와 복숭아뼈는 때 수건 대신 바세린으로 관리한다. ⑫ 손끝에 쌀알만큼 비벼 쓸면 겨울 잠머리와 정전기가 잡힌다. 마지막에 스틱형 바세린 제품 광고 구간이 붙는다.",
-        "adapt": "서랍에 바세린 하나 있는데 손에만 바르고 계시죠? 그거 반만 쓰는 겁니다.\n수도꼭지에 문질러 닦아두면 물때가 안 생겨요. 끈적해진 가위 날에 발라 닦으면 새 가위처럼 잘 들고요. 유리병 스티커 자국은 바르고 5분 뒤 밀면 말끔합니다.\n문 경첩이 삐걱거리면 면봉에 묻혀 바르세요. 원목 식탁 컵 자국은 반나절 두고 닦으면 사라져요.\n겨울엔 이것만 기억하세요. 손목에 먼저 바르고 향수를 뿌리면 향이 두 배 오래가고, 손끝에 쌀알만큼 발라 머리를 쓸면 정전기가 잡힙니다.\n입술 각질은 뜯지 말고 5분 불린 뒤 면봉으로 굴려 닦으세요. 하나로 열두 개를 해먹는 겁니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "3JBmKboT8ZI",
-        "title": "20년 짬밥 동대문 이모가 알려준 진짜 꿀팁",
-        "account": "재밌는 꼼수, 살림",
-        "followers": "구독자 10.4만",
-        "views": "36.4만회",
-        "date": "2026-11-15",
-        "badge": "조회수 36만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 손 실연",
-        "hook": "늘어난 니트, 버리지 마세요. 린스 푼 물에 30분만 담가두면 돌아옵니다.",
-        "original": "20년 동대문 옷가게 사장님의 진짜 꿀팁. 작아진 니트는 미지근한 물에 린스를 풀어 30분 정도 담갔다가 수건으로 물기를 제거하고 결에 맞게 조금씩 여러 번 당기면 버리지 않아도 된다. 코트는 팔을 가지런히 모아 밑단 양쪽을 비스듬히 접어 옷걸이 안으로 그대로 넣고 한 번만 접어 걸면 옷장 공간을 훨씬 넓게 쓸 수 있다. 보풀 제거에 이것저것 써봐도 별로였다면 옷에 대고 쓱쓱 문지르기만 하면 새 옷처럼 깔끔해진다. 니트는 옷걸이 사이로 통과시킨 다음 양쪽 팔을 일자로 접으면 흔들어도 떨어지지 않는다. 이것도 귀찮으면 니트 위에 옷걸이를 올리고 양쪽 팔을 크로스로 접어 걸면 완벽하게 보관된다.",
-        "adapt": "늘어난 니트 버리지 마세요. 되살아납니다.\n미지근한 물에 린스 풀고 30분 담가두세요. 수건으로 물기 빼고 결대로 조금씩 여러 번 당겨주면 원래대로 돌아와요.\n코트는 팔 모아서 밑단 비스듬히 접어 옷걸이 안으로 넣고 한 번만 걸어보세요. 옷장이 두 배로 넓어져요.\n보풀은 그냥 문지르는 것 하나로 끝납니다. 니트는 옷걸이 사이로 통과시켜 팔을 일자로 접으면 흔들어도 안 떨어져요.\n정리보다 관리예요. 새로 사는 돈 아끼는 게 진짜 살림입니다."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "rSqKFpw5Mgw",
-        "title": "아기에게 주도권을 주세요 #자기주도 #이유식",
-        "account": "곽윤철 아이 연구소",
-        "followers": "구독자 12.8만",
-        "views": "12.6만회",
-        "date": "2026-11-15",
-        "url": "https://www.youtube.com/shorts/rSqKFpw5Mgw",
-        "badge": "조회수 12만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 아기 촬영 필요",
-        "hook": "이유식 시간에 눈 감고 싶으시죠? 그 장면이 사실 아이가 '천재'라는 증거입니다.",
-        "original": "아이가 숟가락을 만지고 음식을 집어 옮기는 걸 보고 '천재'라고 말한다. 잘한다는 건 그동안 엄마가 꾸준히 숟가락을 만지게 해줬다는 증거다. 숟가락을 못 만지게 했던 아이들은 손은 움직이지 않고 입만 벌린다. 빨리 먹는다, 늦게 먹는다는 속도는 옛 기준이다. 그 속도를 외부에서 조절하면 안 된다. 타인에게 주도권이 있으면 통제받는 느낌이 들고, 어른도 싫고 아이도 섭섭하다. 아이가 스스로 속도를 정하게 두면 처음보다 느려지지만 그게 정상이다. 한 번은 그대로 주고, 두 번째부터 이유식 형태로 들어가도 된다.",
-        "adapt": "이유식 판 엎고 난리 나는 거 보기 힘드시죠. 그런데 그 장면이 아이가 잘하고 있다는 증거예요.\n숟가락 만지고, 음식 집어 옮기고, 그걸 입으로 가져가는 것. 이게 다 그동안 숟가락을 만지게 해준 결과입니다.\n숟가락을 못 만지게 자란 아이는 손은 가만히 있고 입만 벌려요.\n빨리 먹고 늦게 먹는 속도는 어른 기준입니다. 밖에서 조절하면 아이는 통제받는 느낌을 받아요. 어른도 싫고 아이도 섭섭하죠.\n속도는 아이가 정하게 두세요. 처음엔 느려 보여도 그게 정상이에요. 한 번은 그대로 주고, 두 번째부터 형태를 잡아주면 됩니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "insta",
-        "instaEmbed": "https://www.instagram.com/reel/DfuQljVt-z2/embed/",
-        "url": "https://www.instagram.com/reel/DfuQljVt-z2/",
-        "title": "남몰래 티 안 나게 예뻐지는 시술 TOP4",
-        "account": "마이미의원 | 피부과",
-        "followers": "팔로워 1.1만",
-        "views": "25.7만회",
-        "date": "2026-11-14",
-        "badge": "조회수 25만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "티 안 나게 예뻐지는 시술, 딱 네 가지만 알려드릴게요. 알 만한 사람은 다들 몰래 받고 다니는 것들입니다.",
-        "original": "캡션: \"(저장) 남몰래 티안나게 예뻐지는 시술 TOP4 / 요즘 알만한 사람은 다들 몰래몰래 다 받고 있다는 시술 / 저장해 두시고 피부고민될때 꼭 다시 확인해보세요!\" (#피부과시술 #탄력 #잔주름 #리프팅 #스킨부스터) · 화면 텍스트: \"티 안 나게 예뻐지는 시술 TOP4\" → \"딱 4가지만 알려드릴게요\" → 1~4번 목록 자막 · 좋아요 1,046 · 댓글 25 · 리포스트 89 · 공유 933.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
-        "adapt": "티 안 나게 예뻐지는 시술, 저는 딱 네 가지만 봅니다.\n첫 번째 기준은 '다음 날 일상'이에요. 티가 나는 시술은 대부분 붓기·멍·각질이 남는 시술입니다. 중요한 일정이 있는 주에 할 건지부터 정하세요.\n두 번째는 고민의 위치예요. 색이면 색, 결이면 결, 처짐이면 처짐. 같은 얼굴이라도 고민이 다르면 맞는 시술이 완전히 달라집니다.\n세 번째는 유지 기간이에요. 두 달 만에 돌아오는 걸 비싸게 한 번 하는 것보다, 약하게 여러 번이 결과가 오래 갑니다.\n네 번째는 상담에서 '안 했을 때랑 뭐가 달라지냐'를 꼭 물어보세요. 이걸 물으면 과한 시술이 자연스럽게 걸러집니다.\n이 네 가지만 들고 가도 상담에서 안 흔들려요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "pDpeHorkvwY",
-        "title": "침대 네비게이션 작동 #수면교육 #수면의식 #분리수면",
-        "account": "곽윤철 아이 연구소",
-        "followers": "구독자 13만",
-        "views": "90.3만회",
-        "date": "2026-11-05",
-        "badge": "조회수 90만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 부모와 대화 형식",
-        "hook": "아이 재울 때 방에 데려다주지 마세요. 스스로 길을 찾게 하는 게 수면교육의 시작입니다.",
-        "original": "잠잘 시간이 된 아이를 방에 데리고 들어가지 않는다. 보호자가 먼저 방 쪽으로 가서 커튼을 다 열어 방을 보여주고, 아이는 그냥 둔다. 그러면 아이가 그쪽으로 걸어온다. 자기가 자는 곳에 가는 길을 알게 하는 것이다. 이렇게 하면 걸을 수 있는 아이는 피곤할 때 스스로 방에 들어와 가만히 있는 상황도 생긴다. 나갈 때는 방에 인사하고, 거실 물건에도 잘 놀아줘서 고맙다고 말한 뒤 문을 닫는다. 아이가 보는 앞에서 인사하고 닫아준다.",
-        "adapt": "아이 재울 때 안방까지 업고 들어가시죠? 그거 안 해도 돼요.\n먼저 방으로 가서 커튼을 활짝 열어 보여주세요. 그리고 아이는 그냥 두세요. 그럼 애가 그쪽으로 걸어옵니다. 자는 자리로 가는 길을 스스로 알게 되는 거예요.\n걸음마 때부터 이렇게 해두면, 피곤하면 알아서 방에 들어가 기다려요. 그때 진짜 신기합니다.\n나올 때는 아이 보는 앞에서 문 닫으면서 인사해 주세요. 갑자기 사라지는 게 아니라는 걸 알려주는 거예요.\n재우는 기술보다 길을 알려주는 게 오래 갑니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "SaBuwEzgMGg",
-        "title": "수분크림 계속 바르는데도 건조한 사람들 필수시청!",
-        "account": "박경열의 피부상담소",
-        "followers": "구독자 37.4만",
-        "views": "10.7만회",
-        "date": "2026-10-17",
-        "badge": "조회수 10만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "수분크림 계속 바르는데도 당기면요, 채우는 순서가 틀린 겁니다. 밑빠진 독에 물 붓고 있는 거예요.",
-        "original": "이걸 먼저 안 하면 밑 빠진 독에 물 붓는 것이다. 피부가 건조하다고 하면 대부분 수분을 채울 생각부터 한다. 수분크림을 수시로 덧바르고 미스트를 하루에 열 번 뿌리고 물도 2리터씩 챙겨 마신다. 그런데 조금만 지나면 다시 바싹 당긴다. 겉으로 보면 피부가 좋고 탱글탱글해 보이는데, 물어보면 매일 얼굴이 당기고 찢어질 것 같다고 한다. 이런 경우를 속건조라고 한다. 겉은 촉촉해 보이는데 속은 건조한 이유는, 채우기만 해서는 건조함이 잡히지 않기 때문이다. 핵심은 피부 안의 수분이 빠져나가는 걸 막는 것, 지키는 게 먼저고 채우는 게 그다음이다. 수분을 가두려면 피부 장벽이 튼튼해야 한다. 장벽은 각질 세포와 세포간 지질로 이뤄져 있는데, 벽돌로 된 벽을 생각하면 된다. 각질 세포가 벽돌이고 그 사이를 세포간 지질이 시멘트처럼 채운다. 시멘트가 망가지면 벽돌 사이에 틈이 생기고, 그 틈으로 수분이 바깥으로 빠져나간다. 수분이 빠져나가면 건조해지는 건 물론이고 바깥 이물질이 많이 들어와 피부 안쪽에 염증이 생긴다. 그래서 피부과 의사들이 장벽 복구가 먼저라고 강조하는 것이다.",
-        "adapt": "수분크림 열 번 바르고 미스트 뿌리고 물 2리터 마셔도 얼굴이 당기죠? 그게 속건조예요.\n겉은 촉촉해 보이는데 속은 건조한 거예요. 채우기만 하니까 아무리 부어도 밑 빠진 독이에요.\n순서를 바꾸세요. 지키는 게 먼저, 채우는 게 그다음입니다.\n피부 장벽을 벽돌벽이라고 생각해 보세요. 각질 세포가 벽돌이고, 사이를 채우는 시멘트가 세포간 지질이에요. 이 시멘트가 망가지면 벽돌 사이로 수분이 줄줄 새요. 그 틈으로 이물질까지 들어와서 염증이 생기고요.\n크림만 붓지 말고 장벽부터 세우세요. 그다음에 수분 채우면 안 당깁니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "ljCYchNcoVU",
-        "title": "4,50대 필수 시술 추천 TOP3",
-        "account": "일타의사 박영진",
-        "followers": "구독자 22.8만",
-        "views": "6.1만회",
-        "date": "2026-10-06",
-        "badge": "조회수 6만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "40대 50대 고민은 결국 처짐이에요. 해결 순서는 레이저 리프팅, 콜라겐 부스터, 실리프팅입니다.",
-        "original": "40대, 50대에 가장 고민하는 게 처짐이다. 처짐을 해결하는 첫 번째는 레이저 리프팅이다. 요즘 레이저가 워낙 잘 나와서 통증이 없는 레이저가 많고 다운타임이 거의 없어 일상으로 바로 돌아갈 수 있다. 대신 단점은 나이가 들수록 효과가 떨어진다는 것. 콜라겐을 만드는 공장이 가동을 안 하기 때문이다. 그래서 필요한 게 콜라겐 부스터다. 콜라겐을 만들어주는 역할도 하고 콜라겐 공장을 가동시킨다. 콜라겐 부스터를 하면 효과가 훨씬 증가한다. 여기에 하나 더해서 실리프팅을 하면 하자마자 효과가 확 나고 10년은 젊어질 수 있다. 피부는 기억하려는 습성이 있어서 실리프팅으로 당겨 놓은 상태에서 콜라겐 부스터를 병행하면 그 효과가 더 강해진다. 그래서 노화를 억제하는 효과가 있다.",
-        "adapt": "마흔 넘으면 고민이 딱 하나로 모여요. 처짐이요.\n첫 번째는 레이저 리프팅. 요즘은 아프지도 않고 다운타임도 거의 없어서 바로 일상 복귀돼요. 대신 나이 들수록 효과가 떨어져요. 콜라겐 만드는 공장이 문을 닫아서요.\n그래서 두 번째, 콜라겐 부스터. 공장을 다시 돌리는 겁니다. 레이저만 할 때보다 효과가 확 올라가요.\n세 번째가 실리프팅. 당장 효과가 보이고, 피부가 당겨진 상태를 기억하는 습성이 있어서 콜라겐 부스터랑 같이 하면 효과가 더 오래갑니다.\n셋 중에 뭘 먼저 할지는 처짐 정도 보고 정하세요. 순서만 맞춰도 결과가 달라집니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "euCS5-4R9Rc",
-        "title": "스킨보톡스+리쥬란 부작용 걱정된다면⁉️",
-        "account": "의사언니 정재은",
-        "followers": "구독자 5.83만",
-        "views": "11.4만회",
-        "date": "2026-09-30",
-        "badge": "조회수 11만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 셀프 시술 화면",
-        "hook": "스킨보톡스 자주 맞으면서 내성 걱정된다면, 브랜드부터 바꾸기 전에 주기부터 보세요.",
-        "original": "시술 전에 마취 크림을 꼼꼼히 바르고 시작한다. 오늘은 미간과 스킨보톡스를 같이 한다. 스킨보톡스를 주기적으로 자주 맞는 사람이라면 내성 부담을 조금이라도 낮추려고 수입사를 선택하는 편이다. 스킨보톡스는 보통 3개월 주기로 1년에 세 번 정도 맞으면 적당하고, 적정 주기를 지키는 게 내성 예방의 핵심이다. 리쥬란은 피부 장벽이 약한 편이라 피부가 좋지 않을 때 자주 간격을 두고 맞힌다. 리쥬란을 하는 이유는 피부 재생이 빨라지는 걸 느꼈기 때문이다. 피부염이 있는 사람, 장벽이 약한 사람, 잔주름이 걱정되는 사람이 맞으면 피부가 더 건강하고 튼튼해지는 걸 느낄 수 있다.",
-        "adapt": "스킨보톡스 맞을 때 내성 걱정부터 하시는 분들 많죠. 순서가 있어요.\n자주 맞는 분이면 내성 부담을 낮추려고 다른 수입사로 바꾸는 방법이 있어요. 근데 그전에 주기를 먼저 보세요. 3개월에 한 번, 1년에 세 번이면 적당해요. 이 주기를 안 지키는 게 내성의 진짜 원인이거든요.\n리쥬란은 피부 장벽 약한 분, 피부염 있는 분, 잔주름 고민인 분들한테 잘 맞아요. 재생이 빨라지는 게 느껴집니다.\n시술 전에 마취 크림 꼼꼼히 바르는 것도 잊지 마세요. 아픈 게 무서우면 시술 자체를 피하게 되니까요."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "NmMXW99QZ4I",
-        "title": "리프팅과 같이하면 효과 두 배? 무조건 지방흡입",
-        "account": "강남 신사 안면거상 리프팅 리팅",
-        "followers": "구독자 10.6만",
-        "views": "11.2만회",
-        "date": "2026-09-15",
-        "badge": "조회수 11만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 병원 배경 설명",
-        "hook": "리프팅이랑 같이 하면 효과 두 배 되는 수술, 저는 무조건 지방이라고 봅니다.",
-        "original": "리프팅에서 함께하면 좋은 수술은 무조건 지방이다. 리팅 성형외과의 미니안면거상은 안쪽에 있는 지방을 빼기도 하지만, 안쪽의 연부 조직을 재배치해서 얼굴을 가볍게 만든다. 가벼워진 상태에서 리프팅을 하면 똑같은 힘으로 당겨도 얼굴이 훨씬 더 많이 올라온다. 안면거상과 함께했을 때 가장 좋은 수술은 미니안면거상이다.",
-        "adapt": "리프팅만 열심히 해도 얼굴이 안 올라오는 분들 있죠. 그건 살이 무거워서예요.\n리프팅이랑 같이 하면 효과가 두 배 되는 수술, 저는 무조건 지방이라고 봅니다.\n미니안면거상은 안쪽 지방을 빼는 것도 있지만, 연부 조직을 다시 배치해서 얼굴 자체를 가볍게 만들어요. 무게가 빠지면 같은 힘으로 당겨도 훨씬 더 올라옵니다.\n순서가 중요한 게, 살 먼저 빼고 리프팅을 해야 결과가 남아요. 반대로 하면 들인 돈만큼 못 봅니다.\n내 얼굴에 살이 많은 편인지부터 보세요. 그게 시작입니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "1Zx9VFpCCc0",
-        "title": "얼굴 하얘지는 신비의 약 3가지",
-        "account": "피부는 성현철",
-        "followers": "구독자 26.1만",
-        "views": "130.6만회",
-        "date": "2026-09-12",
-        "badge": "조회수 130만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "얼굴 하얘지는 약, 약국에서 살 수 있는 것부터 병원 처방까지 딱 세 개입니다. 근데 이 셋은 완전히 다릅니다.",
-        "original": "얼굴 하얘지는 바르는 약은 이것만 알면 된다. 첫 번째는 멜라토닝 크림. 약국에서 처방전 없이 살 수 있는 일반의약품이고 색소를 줄여주는 히드로키논 2%가 들어 있어 자극이 아주 적다. 한 튜브에 1만 원 중후반이고, 피부가 민감한 사람이나 색소 치료 입문용으로 딱이다. 두 번째는 멜라노사 크림. 이것도 처방전 없이 약국에서 살 수 있는데 히드로키논이 4%로 멜라토닝보다 두 배 세다. 유명한 도미나 크림과 성분이 같다고 보면 된다. 2만 원 안팎이고 짙은 기미나 잡티에 콕콕 찍어 바르기 좋다. 세 번째는 멜라논 크림. 이건 일종의 강력한 치료로, 히드로키논이 무려 5% 들어가고 이미 생긴 색소를 밖으로 밀어내는 비타민 A 성분과 자극을 줄여주는 성분까지 세 가지가 합쳐져 있다. 다만 전문의약품이라 병원 처방이 있어야 하고, 센 만큼 부작용 위험도 있어 진짜 고질적인 기미 치료 때만 짧게 써야 한다. 정리하면 민감한 피부는 멜라토닝, 짙은 잡티 집중 케어는 멜라노사, 병원 처방받는 강한 효과는 멜라논이다.",
-        "adapt": "얼굴 하얘지는 약, 약국에서 살 수 있는 것부터 병원 처방까지 딱 세 개만 아시면 돼요.\n첫 번째 멜라토닝. 처방전 없이 사고, 히드로키논 2%라 자극이 적어요. 피부 예민한 분이나 색소 치료 처음 시작할 때 딱입니다. 만 원대 중반이면 끝나요.\n두 번째 멜라노사. 히드로키논 4%로 두 배 세요. 도미나 크림이랑 성분이 같아요. 짙은 잡티에 콕콕 찍어 바르세요. 2만 원 안팎입니다.\n세 번째는 멜라논. 5%에 비타민A까지 붙은 전문의약품이라 병원 처방이 필요해요. 센 만큼 부작용 위험도 있으니까 고질적인 기미에만 짧게 쓰세요.\n내 피부가 어디쯤인지부터 보고 고르면 돈 덜 버립니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "cVccyX_qMeM",
-        "title": "안면거상 부작용 무조건 겪습니다",
-        "account": "박경열의 피부상담소",
-        "followers": "구독자 37.4만",
-        "views": "7.6만회",
-        "date": "2026-09-12",
-        "badge": "조회수 7만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "볼륨감 있는 분이 안면거상부터 하면, 저는 무조건 후회한다고 말립니다.",
-        "original": "이런 분들은 진짜 하면 안 된다. 얼굴에 볼륨감이 많은 분들은 개인적으로 거상부터 하면 무조건 후회한다고 생각한다. 볼륨이 많으면 무게감 때문에 잘 올라가지도 않고, 타고 나서도 무게 때문에 더 빨리 내려앉는다. 이런 분들이 거상을 먼저 선택하면 잘못된 선택이 될 가능성이 높다. 안면거상의 대표적인 부작용은 옆라인에 절개 흉터가 크게 생기는 것이다. 거상은 헤어라인부터 귀 앞, 귀 뒤, 목 라인까지 피부를 절개하고 SMAS층을 당겨 봉합한다. 피부를 당겨 봉합하면 원래대로 돌아가려는 힘과 중력 때문에 당기는 힘, 즉 장력이 걸린다. 장력이 세면 셀수록 흉터가 많이 생긴다. 피부가 아직 탱탱할 때 거상해서 흉터가 남는 분들이 생각보다 많다. 실제로 거상한 분들은 머리를 내려 라인을 가리거나 머리에 올리는 경우가 꽤 많고, 화장으로도 안 가려진다. 수술 후에는 피부 아래 박리된 조직이 회복되면서 안쪽에 유착과 섬유화를 만든다. 안쪽이 유착되고 섬유화되어 있으면 다음 재수술이 굉장히 까다로워진다. 유지가 끝나 재수술을 해야 할 때 훨씬 어려운 수술이 된다. 흉터만 따로 치료하는 병원도 있을 정도니 부작용을 반드시 고려해야 한다.",
-        "adapt": "안면거상 상담 오기 전에 이거 하나만 확인하세요. 볼륨감입니다.\n얼굴에 볼륨 많은 분들이 거상부터 하면 저는 말려요. 무게 때문에 잘 올라가지도 않고, 올라가도 빨리 내려앉거든요.\n그리고 대표 부작용이 옆라인 절개 흉터예요. 헤어라인부터 귀 앞, 귀 뒤, 목까지 열고 SMAS층을 당겨서 봉합하니까 장력이 걸릴 수밖에 없어요. 장력이 셀수록 흉터가 커집니다.\n머리로 가리고 다니는 분들 생각보다 많아요. 화장으로도 안 가려져요. 안쪽에 유착까지 생기면 재수술은 더 어려워집니다.\n수술 이름보다 내 얼굴에 맞는 순서가 먼저예요."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "cwDQHPibm7A",
-        "title": "올리브영 세일하면 ‘이거’만 쟁여오세요",
-        "account": "피부는 성현철",
-        "followers": "구독자 26.1만",
-        "views": "9.7만회",
-        "date": "2026-09-01",
-        "badge": "조회수 9만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "올리브영 세일에 이거 안 사면 손해예요. 근데 그냥 바르면 열 명 중 여덟 명은 뒤집어집니다.",
-        "original": "올리브영 세일할 때 이거 안 사면 손해다. 레티놀인데 가격이 말이 안 된다. 피부는 28일마다 새살이 나오는데 나이가 들면 그 속도가 뚝 떨어진다. 죽은 각질이 제때 떨어져 나가지 않고 얼굴에 붙어 있어서 피부가 칙칙해지고 기미도 더 진해 보인다. 레티놀이 이 턴오버 주기를 줄여줘서 잔주름, 모공, 색소 전체적으로 도움을 준다. 아주 좋은 성분인데 치명적인 단점이 있다. 그냥 쓰면 열에 여덟아홉은 뒤집어진다. 처음에는 호두알만큼 조금만 쓰고 천천히 양을 늘려야 한다. 절대 낮에 바르면 안 되고 밤에만 발라야 한다. 제품은 얼굴 전체에 바르는 크림이고, 레티놀을 순하게 잡아 반 정도만 들어가 있다. 얼굴 전체에 얇게 바르라는 뜻이다. 피부가 예민하면 이보다 훨씬 적은 양을 귀 뒤쪽에 며칠 발라 테스트해 보고 괜찮으면 얼굴에 바르는 걸 추천한다.",
-        "adapt": "올리브영 세일할 때 레티놀은 쟁여두세요. 가격이 말이 안 돼요.\n피부는 28일마다 새살이 나오는데, 나이 들면 그 속도가 뚝 떨어져요. 죽은 각질이 붙어 있어서 칙칙하고 기미도 진해 보이고요. 레티놀이 그 주기를 앞당겨줍니다.\n근데 치명적인 단점이 있어요. 그냥 바르면 열 명 중 여덟 명은 뒤집어져요.\n처음엔 호두알만큼만, 천천히 늘리세요. 낮에는 절대 금지, 밤에만 바릅니다. 예민한 피부면 귀 뒤에 며칠 테스트부터 하세요.\n좋은 성분은 셈을 잘못하면 독이 됩니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "XqqRWkk2RGc",
-        "title": "올리브영 필수템 BEST5",
-        "account": "피부는 성현철",
-        "followers": "구독자 26.1만",
-        "views": "75.3만회",
-        "date": "2026-08-30",
-        "badge": "조회수 75만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "올리브영 세일할 때 뭘 사야 하냐는 질문, 저는 이 다섯 개만 사라고 합니다.",
-        "original": "올리브영 세일할 때 사두면 좋은 화장품 다섯 가지. 클렌징은 오일. 메이크업과 노폐물을 녹여서 안고 있다가 물이 닿는 순간 유화되면서 씻겨 내려가기 때문에 씻고 나면 밀끈거리는 게 덜 남는다. 수분 앰플은 히알루론산이 주인공인 제품 두 개를 권한다. 히알루론산도 입자 크기가 다 다른데, 크기를 다섯 가지로 섞어 층층이 채우는 설계와 아주 작은 입자 하나만 순도를 높여 넣은 제품으로 나뉜다. 건성은 작은 입자 쪽이 낫다. 보습제는 층층이 포개진 구조를 살린 크림. 성분만 넣는 게 아니라 쌓이는 순서와 모양까지 맞춘 것이라 장벽이 약하거나 건조한 사람에게 잘 맞는다. 레티놀은 턴오버 주기를 줄여 잔주름, 모공, 색소까지 두루 도움을 준다. 이번엔 레티놀에 마데카소사이드 성분 크림을 묶어 장벽 강화와 진정까지 챙기라고 한다. 선크림은 발림성이 좋은 제품. 성분에 수액 성분이 들어가 건조한 피부가 답답하지 않다.",
-        "adapt": "올리브영 세일 때 뭐 살지 고민되죠. 다섯 개만 기억하세요.\n클렌징은 오일. 메이크업이랑 노폐물을 녹였다가 물 닿으면 씻겨 나가서 밀끈거림이 덜해요.\n수분 앰플은 히알루론산인데, 입자 크기를 다섯 가지 섞은 건 층층이 채우는 용이고, 아주 작은 입자만 순도 높인 건 속까지 채우는 용이에요. 건성이면 작은 입자 쪽으로 가세요.\n보습 크림은 쌓이는 순서까지 설계한 제품, 장벽 약한 분한테 잘 맞아요. 레티놀은 턴오버를 앞당겨서 잔주름·모공·색소에 다 도움이 되고, 같이 넣은 진정 크림이 장벽을 받쳐줍니다.\n선크림은 발림성 보세요. 아무리 좋은 성분도 안 발라지면 끝이에요."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "fzZWXF8kL1g",
-        "title": "색소침착 없애려면 이 3개부터 꼭 바르세요",
-        "account": "박경열의 피부상담소",
-        "followers": "구독자 37.4만",
-        "views": "11.1만회",
-        "date": "2026-08-30",
-        "badge": "조회수 11만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "병원 갈 필요 없어요. 얼굴 하얘지는 성분 딱 세 개, 이 순서대로 바르면 됩니다.",
-        "original": "병원까지 갈 필요 없다. 피부 하얘지는 미백 성분으로 항상 꼽히는 게 비타민 A 레티놀, 비타민 B3 나이아신아마이드, 비타민 C 이렇게 세 가지다. 색소 침착에도 이 셋을 발라주면 확실히 효과가 좋다. 비타민 C는 피부 깊은 곳에서 멜라닌을 만드는 색소 세포, 공장의 스위치를 내리는 역할을 한다. 공장이 멈추면 색소가 덜 생기니 모든 미백의 시작은 비타민 C다. 다음은 비타민 B3 나이아신아마이드. 비타민 C로 공장을 껐어도 이미 만들어진 색소가 있는데, 이게 피부 겉으로 올라오려는 이동을 막아준다. 마지막 레티놀은 각질층에 자리 잡은 색소를 각질 턴오버를 촉진해 바깥으로 빨리 버려지게 한다. 색소 낀 겉피부를 밀어내는 지우개라고 보면 된다.",
-        "adapt": "색소침착 없애겠다고 비싼 앰플 찾기 전에, 성분 세 개만 보세요.\n시작은 비타민C. 피부 깊은 데서 멜라닌 만드는 색소 세포의 스위치를 내려버려요. 공장이 멈추면 색소가 덜 생기죠.\n그다음 나이아신아마이드. 공장은 껐어도 이미 만들어진 색소가 있잖아요. 이게 겉으로 올라오는 걸 막아줘요.\n마지막 레티놀. 각질이 28일 주기로 밀려 나오는데, 그 턴오버를 빨라지게 해서 색소를 빨리 버려줘요. 겉피부를 미는 지우개인 셈이에요.\n이 셋은 같이 발라야 순서가 맞아요. 하나만 쓰면 반쪽입니다."
-      },
-      {
-        "category": "beauty",
-        "platform": "youtube",
-        "youtubeId": "edM-aBRKgwc",
-        "title": "얼룩덜룩한 생얼 환하게 만드는 3가지 원칙",
-        "account": "박경열의 피부상담소",
-        "followers": "구독자 37.4만",
-        "views": "20.4만회",
-        "date": "2026-08-29",
-        "badge": "조회수 20만+",
-        "badgeKind": "outlier",
-        "solo": "ok",
-        "soloLabel": "혼자 촬영 ⭕ 정면 토크",
-        "hook": "색소 침착만 없어도 생얼이 두 배는 깨끗해 보입니다. 치료에 중요한 건 딱 세 가지예요.",
-        "original": "이 세 가지만 지키면 생얼이 두 배는 깨끗해진다. 색소 침착 치료에서 가장 중요한 것도 역시 세 가지다. 첫째, 염증 줄이기. 염증이 지나간 자리에 색소 침착이 생기고 염증이 심할수록 색소가 많이 생긴다. 최대한 염증을 빨리 없애는 게 중요하고, 보습도 꼭 말하고 싶다. 색소 침착 부위는 수시로 보습제를 발라 잘 관리해야 한다. 둘째, 자극 줄이기. 마찰을 줄여야 한다. 각질이 많은 것 같아 필링을 하거나 때타월로 뻑뻑 문지르는 분들이 있는데, 피부는 자극을 받으면 스스로를 지키려고 색소를 더 많이 만든다. 세게 문지르면 장벽도 망가지고 색소 세포를 자극해서 색소 침착이 더 진해지고 넓어진다. 마지막은 자외선 차단. 피부가 재생되는 동안 계속 자외선을 씌우면 멜라닌이 더 많아진다. 나한테 맞는 선크림을 찾아 제대로 된 방법으로 매일 바르는 게 제일 좋다.",
-        "adapt": "얼굴이 얼룩덜룩한 게 고민이면, 치료보다 이 세 가지부터 지키세요.\n첫째, 염증 줄이기. 염증 지나간 자리에 색소가 생겨요. 염증이 심할수록 더 진해지니까 빨리 가라앉히고, 그 부위는 수시로 보습해 주세요.\n둘째, 자극 줄이기. 때타월로 뻑뻑 밀거나 필링 자주 하는 분들 있잖아요. 피부는 자극 받으면 자기를 지키려고 색소를 더 만들어요. 문지를수록 진해지고 넓어집니다.\n셋째, 자외선 차단. 재생되는 동안 계속 쬐면 멜라닌이 더 쌓여요.\n이 셋만 해도 생얼이 달라 보여요. 비싼 시술보다 순서가 먼저예요."
-      },
-      {
-        "category": "parenting",
-        "platform": "youtube",
-        "youtubeId": "2VqXxBmmhyU",
-        "title": "의외로 모르는 아기가 입원하는 이유",
-        "account": "육아는 템빨",
-        "followers": "구독자 2.36만",
-        "views": "59.5만회",
-        "date": "2026-05-08",
-        "badge": "조회수 59만+",
-        "badgeKind": "outlier",
-        "solo": "edit",
-        "soloLabel": "혼자 촬영 🟡 자막형",
-        "hook": "잘 놀던 아기가 갑자기 토하고 설사하면, 밥 잘못 먹은 게 아닐 수 있어요.",
-        "original": "평소처럼 잘 놀던 아이가 갑자기 토하기 시작하고 몇 시간 뒤 설사가 시작돼 병원에서 약을 받고 돌아왔는데, 갑자기 경련을 일으켜 구급차를 타고 대학병원에 입원했다. 원인을 몰라 피검사, 수면검사까지 했는데 결과는 예상 못 한 노로바이러스였다. 생굴을 먹어야 걸리는 줄 알았는데 그게 아니었다. 아이는 몸이 작아서 구토와 설사 몇 번만 반복해도 수분이 순식간에 빠져나가고 전해질 농도가 망가진다. 나트륨, 칼륨이 부족해지면서 경련까지 올 수 있다. 노로바이러스는 사람끼리도 잘 옮고, 면역력이 약한 아기는 어른보다 취약하다. 키즈카페나 어린이집에서도 많이 걸리고, 익히지 않은 채소에 묻어 있다가 먹는 순간 걸리기도 한다. 알코올 소독은 효과가 별로라 손 씻기로 바이러스를 씻어내는 게 중요하다. 이미 걸렸다면 탈수가 오지 않게 유제품은 피하고 조금씩 수분을 보충해주고, 심한 경우에는 수액 치료를 받아야 한다.",
-        "adapt": "잘 놀던 아기가 갑자기 토하고 설사하면, 그거 밥 잘못 먹은 게 아닐 수 있어요.\n저는 그렇게 병원 갔다가 몇 시간 뒤 경련해서 구급차 탔어요. 검사해보니 노로바이러스였고요. 생굴 안 먹어도 걸립니다.\n아기는 몸이 작아서 토하고 설사 몇 번만 해도 수분이 순식간에 빠져나가요. 전해질까지 무너지면 경련이 옵니다.\n노로는 사람끼리 잘 옮고, 알코올 소독은 잘 안 들어요. 손 씻기가 답이에요. 어린이집이나 키즈카페에서 특히요.\n이미 걸렸으면 유제품 피하고 조금씩 물 먹이고, 심하면 수액 받으세요. 토하는 거 대수롭지 않게 보지 마세요."
-      }
-    ];
-    let state = { category: "beauty", platform: "all", soloOnly: false, query: "" };
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/DgSFuFjtN1-/embed/",
+    "url": "https://www.instagram.com/reel/DgSFuFjtN1-/",
+    "title": "제 얼굴은 물론 제 환자분이라면 인모드는 ❌..",
+    "account": "문지은 대표원장 | 피부과",
+    "followers": "팔로워 4.6만",
+    "views": "7.1만회",
+    "date": "2026-11-28",
+    "badge": "조회수 7만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "제 얼굴에도, 제 환자분한테도 인모드는 안 합니다. 왜인지 아세요?",
+    "original": "캡션: \"제 얼굴은 물론 제 환자분이라면 인모드는 ❌..\" (#인모드 #리프팅레이저 #피부과 #시술) · 2026-11-28 게시 · 프로필 릴스 탭 조회수 7.1만(2026-11-29 실측).\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 [미확인]입니다.",
+    "adapt": "인모드, 저는 제 얼굴에도 안 하고 환자분들한테도 먼저 권하지 않습니다.\n이유는 딱 하나예요. 목적이 안 맞는 얼굴이 많아서입니다.\n인모드는 피부 겉을 데워 탄력을 올리는 장비예요. 그래서 볼륨이 빠지고 꺼진 얼굴에 하면 더 꺼져 보일 수 있습니다. 피부가 얇고 열에 예민한 분도 부담이 되고요.\n반대로 피부가 두껍고 처짐이 고민인 분한테는 괜찮은 선택이에요.\n그러니까 장비 이름부터 검색하지 마시고, 내 얼굴에 지방이 얼마나 있고 피부가 얼마나 두꺼운지부터 확인하세요. 상담에서 이 두 가지만 물어보셔도 절반은 걸러집니다.",
+    "formatTag": "솔직 고백·업계 비밀",
+    "thumbnail": "thumbs/DgSFuFjtN1-.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "S31uxUSIILY",
+    "title": "할머니의 육아 꿀팁 18가지 #육아꿀팁 #할머니육아 #육아노하우",
+    "account": "Lomas",
+    "followers": "구독자 15.8만",
+    "views": "49.0만회",
+    "date": "2026-11-27",
+    "url": "https://www.youtube.com/shorts/S31uxUSIILY",
+    "badge": "조회수 49만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 자막·시연 편집",
+    "hook": "할머니가 애 키우면서 터득한 방법인데, 하나도 안 예쁘지만 다 먹힙니다.",
+    "original": "할머니가 오랜 세월 아이를 키우며 터득한 생활 속 육아 비법. 방법은 조금 투박하지만 놀라울 만큼 효과가 좋다. ① 아기가 옷을 자꾸 더럽히면 옷에 부드러운 청소용 천을 꿰매 달아, 기어다니며 바닥까지 닦게 한다. ② 신발을 자꾸 벗어 던지면 스타킹 한 켤레로 신발과 발을 함께 감싼다. ③ 이유식을 피하면 짤주머니에 담아 끝부분에 구멍을 내 한 번씩 짜서 먹인다. ④ 좌우 신발을 헷갈리면 신발에 캐릭터 스티커를 붙여준다. ⑤ 여름 기저귀 짓무름에는 엠보싱 물티슈를 두 번 접어 옆을 잘라 1회용 팬티로 쓴다. ⑥ 이불을 걷어차면 긴 패딩에 아기를 넣고 지퍼를 올린다. ⑦ 약이 쓴데 안 먹으려 하면 눈치채지 못하게 자연스럽게 먹이는 요령을 쓴다. ⑧ 침대 시트를 길게 말아 베개 커버에 넣으면 생후 10개월까지 쓸 아늑한 아기 침대가 된다. ⑨ 신발 살 때 빨대를 넣어 손가락 하나 여유를 확인하면 딱 맞는 사이즈를 고른다. ⑩ 에코백을 반 접어 입구를 비스듬히 자르면 걸음마 보조 도구가 된다. ⑪ 외식할 때 아기 의자가 없으면 반소매 티셔츠로 아기와 의자를 함께 감싼다. ⑫ 일자 앞머리를 자를 땐 머리카락에 테이프를 붙여 자른다. ⑬ 샌들이 발가락에 닿으면 앞쪽 끈을 잘라 반 년 더 신긴다. ⑭ 밤에 뒤척이면 빈 페트병을 매달아 발로 차며 에너지를 빼게 한다.\n(자동자막 14번째 항목까지 확인. 제목은 18가지지만 이후 구간은 자막이 없어 [미확인])",
+    "adapt": "할머니가 애 키우면서 터득한 방법인데, 하나도 안 예쁘지만 진짜 먹힙니다.\n이유식 안 먹고 숟가락만 보면 고개 돌리는 아기, 짤주머니에 넣고 끝만 잘라서 짜주세요. 한 입 크기로 딱 나옵니다.\n좌우 신발 헷갈리는 애는 신발에 캐릭터 스티커 붙여주면 끝. 그림 보고 신어요.\n겨울에 이불 걷어차는 애는 긴 패딩에 넣고 지퍼 올려 재우면 됩니다. 어른이 편해져요.\n신발 살 때는 빨대 넣어서 손가락 하나 들어갈 정도면 딱 맞아요.\n예쁜 육아용품보다 손에 있는 거 하나 쓰는 게 낫습니다.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/S31uxUSIILY/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "XHdFzgJ38mE",
+    "title": "평생 써먹는 1년 내내 아삭한 김장 김치 보관 꿀팁 9가지",
+    "account": "살림왕 석서방",
+    "followers": "구독자 6.92만",
+    "views": "26.2만회",
+    "date": "2026-11-27",
+    "url": "https://www.youtube.com/shorts/XHdFzgJ38mE",
+    "badge": "조회수 26만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "김장 김치, 한 달만 지나면 물러지죠? 1년 내내 아삭하게 보관하는 법 아홉 가지입니다.",
+    "original": "잘 먹어두면 김장김치 한 달 만에 다 무릅니다. 1년 내내 아삭한 김치 보관 꿀팁 아홉 가지. ① 배추김치는 절단면 속부분이 아래를 향하게 차곡차곡 엎어 담아야 촉촉하다. ② 김치통을 끝까지 채우지 않고 70~80%만 담아야 발효 국물이 넘치지 않고 제 맛이 오래 간다. ③ 담을 때 주먹이나 누름판으로 꾹꾹 눌러 국물에 잠기게 하면 공기와 닿지 않아 산패가 막힌다. ④ 삶아 말린 달걀 껍데기를 팩에 넣어 통 구석에 두면 칼슘이 신맛을 늦춰 봄까지 아삭함이 살아난다. ⑤ 김치 위에 소금 뿌린 우거지나 위생랩을 빈틈없이 밀착해 덮으면 하얀 골마지와 무름이 차단된다. ⑥ 담그자마자 냉장고에 넣지 말고 서늘한 곳에 반나절~하루 두면 유산균이 자라 톡 쏘는 감칠맛이 산다. ⑦ 김치냉장고는 강 모드 대신 영하 1도 보관 모드로 맞춰야 얼거나 쉬지 않는다. ⑧ 오래 먹을 통은 밀봉해 두고 일주일 먹을 만큼만 덜어 먹으면 온도 변화가 없어 맛이 변하지 않는다. ⑨ 물기 없는 마른 전용 집게로 꺼내고 다시 꾹 눌러 랩을 덮어야 곰팡이 없이 끝까지 싱싱하다.\n(말미에 쿠팡 김치통 구매 안내 구간 있음 — 각색 시 제외)",
+    "adapt": "김장 김치, 한 달만 지나면 물러져서 버리죠? 아홉 가지만 지키면 1년 갑니다.\n담을 때 절단면이 아래로 가게 엎어 담으세요. 국물이 속까지 배어요.\n통은 끝까지 채우지 말고 70~80%만. 발효되면서 넘치면 그때부터 물러집니다.\n그리고 담자마자 냉장고 넣지 마세요. 서늘한 곳에 반나절~하루 두면 유산균이 살아서 맛이 잡혀요.\n김치냉장고는 강 모드 말고 영하 1도 보관 모드로.\n꺼낼 때는 마른 집게로, 덜어낸 뒤엔 꾹 눌러 랩 덮으세요. 곰팡이는 공기에서 옵니다.\n올해 김장은 이 순서만 기억하세요.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/XHdFzgJ38mE/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "gJaw-gJ1Zdc",
+    "thumbnail": "https://i.ytimg.com/vi/gJaw-gJ1Zdc/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지 #재활용 #살림팁 #생활꿀팁",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.7만",
+    "views": "25.8만회",
+    "date": "2026-11-27",
+    "url": "https://www.youtube.com/shorts/gJaw-gJ1Zdc",
+    "badge": "조회수 25만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "샤워봉에 낀 묵은 물때, 닦아도 안 지워지죠? 치약이랑 호일만 있으면 됩니다.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 샤워봉에 낀 묵은 물때는 치약을 살짝 짜 바르고 호일을 넓게 펴 감싼 뒤 쓱쓱 문지르면 새것처럼 광이 난다. ② 변기 뒤편 틈새는 양파망을 길게 잘라 펴고 주방세제를 묻혀 문질러 찌든 때를 닦는다. ③ 욕실 바닥에 두는 샴푸·린스는 무타공 선반에 올려 물때와 걸리적거림을 줄인다. ④ 냉장고 퀴퀴한 냄새는 물과 식초 3:1을 섞어 뿌리고 닦으면 살균과 탈취가 동시에 된다. ⑤ 프라이팬 손잡이 나사가 풀리면 나사 부분에 호일을 한 겹 감아 다시 조이면 빈틈이 메워져 단단히 고정된다. ⑥ 실리콘 때는 스티커 제거제를 뿌리고 3분 두었다 수세미로 닦는다. ⑦ 가방 속 텀블러가 쓰러지면 지퍼 고리에 고무줄을 걸어 텀블러를 끼운다. ⑧ 수건장 아래 자석 훅을 붙여 튜브형 제품과 구두주걱을 건다. ⑨ 수도꼭지 세균은 식초 한 스푼과 따뜻한 물에 30분 담갔다 칫솔로 닦는다. ⑩ 세면대 물이 안 빠지면 샤워기 헤드를 빼 호스를 배수구에 밀착하고 온수를 최대 수압으로 틀어 뚫는다.\n(③·⑧번은 제품 광고 구간 — 각색 시 제외)",
+    "adapt": "샤워봉에 낀 하얀 물때, 수세미로 문질러도 안 지워지죠? 치약 살짝 짜고 호일로 감싸서 쓱 문질러 보세요. 새것처럼 광 납니다.\n변기 뒤쪽 틈새는 양파망 잘라서 펴고 주방세제 묻혀 넣어보세요. 손 안 들어가는 곳이 다 닦여요.\n냉장고 냄새는 물에 식초 3:1로 섞어 뿌리고 닦으면 끝. 살균까지 됩니다.\n프라이팬 손잡이 풀리면 나사에 호일 한 겹 감아서 다시 조이세요. 안 풀려요.\n가방에 텀블러 자꾸 쓰러지면 지퍼 고리에 고무줄 걸어서 끼워두고요.\n세면대 물 안 빠질 땐 샤워기 헤드 빼서 호스를 배수구에 밀착, 온수 최대로 틀면 시원하게 뚫립니다.",
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "aPZFhwJrVxc",
+    "title": "평생 써먹는 살림 꿀팁 9가지 총정리 3탄",
+    "account": "살림왕 석서방",
+    "followers": "구독자 6.92만",
+    "views": "16.0만회",
+    "date": "2026-11-27",
+    "url": "https://www.youtube.com/shorts/aPZFhwJrVxc",
+    "badge": "조회수 16만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "꽁꽁 언 고기, 물에 담가 두면 육즙 다 빠집니다. 냄비 두 개면 10분 만에 해동돼요.",
+    "original": "살림 꿀팁 아홉 가지, 모르면 돈과 시간 다 버립니다. ① 꽁꽁 언 고기를 스테인리스 냄비 두 개 사이에 끼워두면 열전도율로 육즙 손실 없이 10분 만에 해동된다. ② 양상추 뿌리 심지에 이쑤시개 세 개를 꽂아두면 생장점이 멈춰 한 달 내내 아삭하다. ③ 전기포트 바닥 하얀 물때는 구연산 한 스푼 넣고 끓여 비우면 솔질 없이 반짝인다. ④ 물러지기 쉬운 비누 바닥에 다 쓴 병뚜껑을 꾹 박아두면 물기와 띄워져 끝까지 단단하게 쓴다. ⑤ 커피 찌꺼기를 전자레인지에 1분 말려 냉장고에 두면 반찬 악취를 빨아들인다. ⑥ 시든 상추를 찬물과 온수 반반 섞은 물에 2분 담그면 기공이 열려 갓 딴 것처럼 살아난다. ⑦ 스위치와 벽지 주변 까만 손때는 지우개로 살살 문지르면 벽지 손상 없이 기름때만 밀려난다. ⑧ 고기 냄새 밴 겨울 코트에 물을 살짝 뿌리고 드라이기를 쐬면 수증기가 악취 입자를 안고 날아간다. ⑨ 마른 욕실 타일 줄눈에 흰 양초를 칠해두면 파라핀 코팅막이 물기를 튕겨 곰팡이가 안 생긴다.\n(말미에 쿠팡 곰팡이 제거제 구매 안내 구간 있음 — 각색 시 제외)",
+    "adapt": "꽁꽁 언 고기, 물에 담가 두시죠? 그거 육즙 다 빠집니다. 스테인리스 냄비 두 개 사이에 끼워두세요. 열전도 때문에 10분이면 해동돼요.\n양상추는 뿌리 심지에 이쑤시개 세 개 꽂아두면 한 달 내내 아삭해요.\n전기포트 하얀 물때는 구연산 한 스푼 넣고 끓여서 비우면 솔질 안 해도 반짝입니다.\n비누 밑에 병뚜껑 박아두면 물러지지 않아요. 커피 찌꺼기 말려서 냉장고에 두면 반찬 냄새도 잡히고요.\n벽지에 낀 까만 손때는 지우개로 살살. 안 벗겨지고 기름때만 지워집니다.\n타일 줄눈에 양초 칠해두면 곰팡이 안 생겨요. 올겨울 욕실은 이걸로 끝내세요.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/aPZFhwJrVxc/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "vjNQ-Tn1tqM",
+    "thumbnail": "https://i.ytimg.com/vi/vjNQ-Tn1tqM/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지 #재활용",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.6만",
+    "views": "16.5만회",
+    "date": "2026-11-26",
+    "url": "https://www.youtube.com/shorts/vjNQ-Tn1tqM",
+    "badge": "조회수 16만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "배달 은박 보냉백, 그냥 버리셨나요? 잘라서 양념통 밑에 깔면 청소가 사라집니다.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 배달 온 은박 보냉백은 깨끗한 부분을 잘라 양념통 밑에 깔면 소스가 흘러도 청소가 편하고, 접으면 과일 보관함이나 냉동 식품 가방으로 쓸 수 있다. ② 코드가 헷갈릴 때 빨대를 잘라 이름을 적어 꽂으면 한눈에 구분된다. ③ 캔 타입 고체 차량용 방향제는 흘릴 걱정이 없고 뚜껑 안쪽 레버로 향 세기를 조절한다. ④ 안 쓰는 장바구니 양쪽 옆면을 잘라 펼치고 바닥과 손잡이를 남긴 채 접은 박스를 넣으면 한 손으로 들고 나갈 수 있다. ⑤ 액자를 걸 고리가 없으면 캔 뚜껑을 액자 뒤에 붙이면 고리가 생긴다. ⑥ 캔 뚜껑을 옷걸이에 걸고 그 위에 다른 옷걸이를 걸면 3단 옷걸이가 된다. ⑦ 계란 삶는 전용 기구에 물을 붓고 뚜껑 덮어 계란을 올리면 반숙부터 완숙까지 실패 없이 된다. ⑧ 귤 껍질을 물에 담가 전자레인지에 3분 돌리면 수증기가 찌든 때를 불려 냄새와 얼룩이 제거된다. ⑨ 다 쓴 각티슈 상자 윗부분을 수납장 높이에 맞춰 잘라 생리대를 세워 담으면 흐트러지지 않는다. ⑩ 쇼핑백 손잡이를 안쪽으로 넣고 원하는 높이만큼 접어 클립으로 두 개를 연결하면 가위 보관함이 된다. ③·⑦번은 제품 광고 구간이다.",
+    "adapt": "배달 은박 보냉백 그냥 버리시죠? 깨끗한 데 잘라서 양념통 밑에 깔아보세요. 소스 흘러도 청소가 훨씬 편해요. 접으면 냉동 식품 가방으로도 씁니다.\n충전기 코드 헷갈리면 빨대 잘라 이름 써서 꽂아두세요. 한눈에 구분돼요.\n액자 걸 고리가 없으면 캔 뚜껑을 액자 뒤에 붙이면 됩니다. 캔 뚜껑을 옷걸이에 걸면 3단 옷걸이가 되고요.\n귤 껍질은 버리지 말고 물에 담가 전자레인지 3분 돌린 뒤 그 물로 닦아보세요. 찌든 때랑 냄새가 같이 빠집니다.\n각티슈 상자 잘라서 화장실에 세워두면 생리대 정리도 끝. 버리는 것 없이 다 써먹는 게 살림이에요.",
+    "embedBlocked": true,
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/DgM7mF_tvgP/embed/",
+    "url": "https://www.instagram.com/reel/DgM7mF_tvgP/",
+    "title": "올영 세일 때 이 3개는 꼭 구매해보기",
+    "account": "문지은 대표원장 | 피부과",
+    "followers": "팔로워 4.5만",
+    "views": "12.1만회",
+    "date": "2026-11-26",
+    "badge": "조회수 12만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 제품 설명",
+    "hook": "올영 세일 때 뭐 살지 고민되면, 저는 딱 세 개만 사라고 합니다. 나머지는 세일해도 안 사요.",
+    "original": "캡션: \"올영 세일 때 이 3개는 꼭 구매해보기🛍️\" (#올영템 #추천 #올리브영 #의사 #일상) · 영상 길이 33.3초.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "올리브영 세일한다고 뭐부터 담으세요? 저는 세 개만 삽니다.\n첫째, 클렌저예요. 세일할 때 제일 많이 쌓이는 게 클렌저인데, 성분 좋은 약산성 하나면 충분해요. 두세 개씩 쟁이면 결국 유통기한만 봅니다.\n둘째, 장벽 크림이에요. 시술이나 각질 관리 후에 피부가 예민해질 때 결국 힘이 되는 건 보습 장벽이에요. 세일 폭이 큰 브랜드가 아니라, 내 피부에 맞는 제형인지를 보세요.\n셋째, 선크림이에요. 1년 내내 쓰는 건 선크림뿐이에요. 세일할 때 넉넉히, 대신 발림성 확인하고 사세요. 안 발라지면 남는 겁니다.\n이 셋만 기준 세워두면 세일 때 안 흔들립니다.",
+    "formatTag": "제품 추천·평가",
+    "thumbnail": "thumbs/DgM7mF_tvgP.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "YOssLsfGcMg",
+    "title": "소금 이것 섞어보세요! 세제값 아끼는 방법 #세제 #살림꿀팁",
+    "account": "건강희",
+    "followers": "구독자 6.64만",
+    "views": "6.4만회",
+    "date": "2026-11-24",
+    "url": "https://www.youtube.com/shorts/YOssLsfGcMg",
+    "badge": "조회수 6만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 자막·시연 편집",
+    "hook": "묵은때 닦으려고 세제 이것저것 사셨죠? 소금에 이것만 섞으면 팔 안 아프게 벗겨집니다.",
+    "original": "소금은 요리할 때만 쓰지 않는다, 쓸 때가 따로 있다. 묵은때를 닦느라 세제를 이것저것 사서 쓰는데, 살림 고수들은 그게 세제만 낭비하고 뼈 빠지게 고생만 하는 거라고 한다. 소금에 이것을 섞으면 팔 아프게 닦지 않아도 묵은때가 벗겨진다. 소금 두 큰술, 섬유유연제 한 컵, 물 300ml를 섞어 묵은때에 뿌려 헹구면 된다.\n(원본은 '화면을 두 번 누르면 정답 공개' 구성 — 각색 시 이 장치 없이 바로 공개)",
+    "adapt": "묵은때 닦는다고 세제 이것저것 사 모으셨죠? 그거 돈 아깝습니다.\n소금 두 큰술에 섬유유연제 한 컵, 물 300 넣고 섞어주세요. 이걸 묵은때에 뿌리고 잠깐 두었다 헹구면 팔 아프게 안 닦아도 벗겨집니다.\n섬유유연제 계면활성제가 때를 풀어주고, 소금 알갱이가 살짝 갈아주는 역할을 해요.\n화장실 타일, 주방 상판, 창틀 곰팡이까지 다 됩니다.\n세제 살 돈으로 유연제 하나 쓰는 게 낫습니다. 해보고 안 되면 그땐 락스 쓰세요.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/YOssLsfGcMg/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "avct8mxb1nY",
+    "title": "평생 써먹는 살림 꿀팁 9가지 총정리 2탄",
+    "account": "살림왕 석서방",
+    "followers": "구독자 6.45만",
+    "views": "13.0만회 (구독자 대비 2.0배)",
+    "date": "2026-11-23",
+    "url": "https://www.youtube.com/shorts/avct8mxb1nY",
+    "badge": "조회수 10만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "삼겹살 굽고 난 팬에 물부터 붓지 마세요. 밀가루 두 스푼이면 끝납니다.",
+    "original": "살림 꿀팁 아홉 가지, 모르면 돈과 시간 다 버립니다. 첫째, 삼겹살 구운 팬에 밀가루 두 스푼을 뿌려 뭉쳐내면 전분이 기름때를 싹 빨아들여 배수구 막힘 없이 뽀드득해져요. 둘째, 때 탄 운동화 고무 미창에 하얀 치약을 발라 마른 천으로 문지르면 물 세탁 없이도 새것처럼 돼요. 셋째, 청소기로 안 빨리는 소파와 러그 위 머리카락은 고무장갑 끼고 쓸어내면 마찰·정전기로 털이 자석처럼 한데 모여요. 넷째, 손 베이기 쉬운 믹서기에 세제 한 방울과 얼음 다섯 알을 넣고 갈면 얼음이 칼날에 붙은 때를 벗겨내요. 다섯째, 김치 냄새 밴 반찬통에 설탕 두 스푼 탄 물을 채워 반나절 두면 당분이 악취를 빨아들여 락스 없이도 말끔해져요. 여섯째, 꿈쩍 안 하는 유리병 뚜껑을 뜨거운 행주로 1분 감싸 돌리면 금속 뚜껑이 살짝 늘어나 3초 만에 열려요. 일곱째, 금방 싹 나는 감자 상자 가운데에 사과 하나를 넣어두면 에틸렌 가스가 싹을 막아 두 배 더 오래 단단해요. 여덟째, 김 먹고 버리던 하얀 방습제를 운동화와 서랍에 넣어두면 실리카겔이 습기와 냄새를 잡아줘요. 아홉째, 기름 밴 전자레인지에 먹다 남은 소주를 뿌리고 마른 행주로 닦으면 알코올이 기름막과 음식 냄새를 함께 날려줘요.",
+    "adapt": "삼겹살 굽고 난 팬, 물로 씻으면 기름이 배수구로 다 넘어가요. 밀가루 두 스푼 뿌려서 뭉쳐내면 기름을 다 빨아들여서 뽀드득해집니다.\n운동화 미창 때는 하얀 치약 발라 마른 천으로 문지르면 물 세탁 없이 새것 돼요. 소파랑 러그 머리카락은 고무장갑 끼고 쓸어보세요. 정전기 때문에 자석처럼 다 붙어요.\n믹서기 칼날은 세제 한 방울에 얼음 다섯 알 넣고 갈면 끝. 김치 냄새 밴 반찬통은 설탕 두 스푼 탄 물 채워서 반나절 두세요.\n유리병 뚜껑 안 열리면 뜨거운 행주 1분 감싸 돌리면 3초 만에 열립니다.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/avct8mxb1nY/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "C5RZYr2Bigc",
+    "thumbnail": "https://i.ytimg.com/vi/C5RZYr2Bigc/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지 #살림팁 #꿀팁 #생활꿀팁",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.7만",
+    "views": "7.3만회",
+    "date": "2026-11-23",
+    "url": "https://www.youtube.com/shorts/C5RZYr2Bigc",
+    "badge": "조회수 7만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "볶지 않아도 계란볶음밥 됩니다. 전자레인지 2분 30초면 끝이에요.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 계란 두 개, 밥, 스팸, 야채에 참치액 반 스푼을 넣어 섞고 랩 씌워 구멍을 뚫어 2분 30초 돌리면 볶지 않은 계란볶음밥이 된다. ② 물 200ml에 계란을 넣고 접시로 덮어 전자레인지 50초면 술안주가 된다. ③ 주방 하부장 깊숙한 곳은 2~3단 레일 슬라이딩 수납함으로 정리하면 안쪽 물건까지 꺼내기 쉽다. ④ 물티슈 대신 물자국이 덜 남는 티슈로 수전·휴지걸이를 닦으면 한 번에 끝난다. ⑤ 셔츠 다릴 때 수건을 깔고 뒤집어 다리면 단추 사이도 빠르고 깔끔하다. ⑥ 물 비린내가 나면 키친타월에 식초를 묻혀 닦고 5분 뒤 헹군다. ⑦ 생선 만진 손 비린내는 치약으로 문질러 헹구면 사라진다. ⑧ 소매가 흘러내리면 고무줄을 단추에 걸고 구멍에 통과시켜 다시 단추에 건다. ⑨ 김치는 반으로 썰어 꼭지를 제거하고 줄기·잎을 엇갈리게 포개 같은 크기로 썰어 옆으로 세워 담으면 아이 이파리 편식이 줄어든다. ⑩ 얼어붙은 가래떡은 잠길 만큼 물을 붓고 끓어오르면 바로 건져 찬물에 헹구면 쫀득해진다.\n(③·④번은 제품 언급 구간 — 각색 시 제외)",
+    "adapt": "볶지 않아도 계란볶음밥 됩니다. 계란 두 개, 밥, 스팸, 야채에 참치액 반 스푼 넣고 섞어서 랩 씌우고 구멍 뚫어 2분 30초만 돌리세요. 진짜 볶은 맛 납니다.\n계란찜은 물 200에 계란 넣고 접시 덮어 50초. 술안주 끝.\n셔츠 다릴 때 단추 사이 힘들면 수건 깔고 뒤집어서 다리세요. 훨씬 빨라요.\n생선 만진 손은 치약으로 문질러 헹구면 비린내가 사라집니다. 물 비린내는 키친타월에 식초 묻혀 닦고 5분 뒤 헹구고요.\n가래떡 얼어 있으면 전자레인지 말고 끓는 물에 데쳐서 찬물 헹구세요. 떡집 떡처럼 쫀득해져요.",
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/DgCqGwghKOi/embed/",
+    "url": "https://www.instagram.com/reel/DgCqGwghKOi/",
+    "title": "요즘 가장 핫한 온다 vs 올타이트",
+    "account": "문지은 대표원장 | 피부과",
+    "followers": "팔로워 4.5만",
+    "views": "114.1만회",
+    "date": "2026-11-22",
+    "badge": "조회수 114만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 비교 설명",
+    "hook": "온다랑 올타이트 뭐가 낫냐고 물으시는데, 이건 '뭐가 더 좋다' 문제가 아닙니다. 목적이 다르면 고르는 기준도 완전히 달라져요.",
+    "original": "캡션: \"요즘 가장 핫한 온다 vs 올타이트\" (#온다 #올타이트 #리프팅레이저 #시술 #추천) · 영상 길이 14초, 리포스트 1,176회.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "온다랑 올타이트, 뭐가 좋냐고 물어보시는 분들 많으시죠. 결론부터 말씀드리면 '더 좋은 시술'은 없어요. 내 얼굴에 맞는 시술이 따로 있을 뿐입니다.\n먼저 목적을 보세요. 얼굴에 살이 많고 붓기나 윤곽이 고민이면 온다 쪽, 피부 겉이 처지고 잔주름이 고민이면 올타이트 쪽으로 방향이 갈립니다.\n두 번째는 통증과 다운타임이에요. 같은 리프팅 장비라도 세기와 회복 기간이 달라서, 다음 날 중요한 일정이 있다면 이걸 먼저 확인하셔야 합니다.\n세 번째는 유지 기간이에요. 몇 달 주기로 다시 받아야 하는지, 그 간격이 내 생활 패턴에 맞는지까지 보고 정하세요.\n이름만 비교하지 말고 이 세 가지를 순서대로 확인하면, 돈 덜 쓰고 결과는 더 오래 갑니다.",
+    "formatTag": "비교",
+    "thumbnail": "thumbs/DgCqGwghKOi.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/DgDSHoXy41n/embed/",
+    "url": "https://www.instagram.com/reel/DgDSHoXy41n/",
+    "title": "인테리어 고수들이 쓰는 침구세트 5가지",
+    "account": "유니크홈 | 미미언니",
+    "followers": "팔로워 6.8만",
+    "views": "9.2만회",
+    "date": "2026-11-22",
+    "badge": "조회수 9만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 제품 화면 정리",
+    "hook": "침대에서 하루 절반을 보내는데, 이불만 바꿔도 방이 달라집니다. 인테리어 고수들이 쓰는 침구 다섯 가지만 추렸어요.",
+    "original": "캡션: \"[저장+공유] 인테리어 고수들이 쓰는 침구세트 5가지! 하루에서 가장 오래 머무는 곳은 침실인데 침구 하나만 바꿔도 방 분위기가 달라지더라구요! 꼭 한번 써보고 싶은 침구류 top5 저장해두고 하나씩 둘러보세요🤎 브랜드+바로가기 사이트 정리본 필요하시분?🙋‍♀️\" (#침구 #침구세트 #고유 #침실 #이불)\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션까지만 기록했습니다. 음성 대본과 소개된 5개 제품명은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "침실은 하루 중 제일 오래 머무는 공간인데, 인테리어는 늘 거실부터 하잖아요. 근데 이불 하나만 바꿔도 방 분위기가 확 달라집니다.\n첫 번째 기준은 소재예요. 사계절용인지, 계절별로 나눌 건지 정하면 나머지는 쉬워져요.\n두 번째는 톤이에요. 벽지나 커튼이 무난하면 침구로 포인트를 주고, 이미 화려하면 침구는 무채색으로 눌러주세요.\n세 번째는 관리예요. 세탁이 힘든 소재는 예뻐도 오래 못 갑니다. 집에 세탁기 용량부터 확인하세요.\n다섯 개를 다 살 필요는 없어요. 지금 내 방에서 제일 눈에 거슬리는 것 하나부터 바꾸면 됩니다.",
+    "formatTag": "제품 추천·평가",
+    "thumbnail": "thumbs/DgDSHoXy41n.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/DgClBp9NPp4/embed/",
+    "url": "https://www.instagram.com/reel/DgClBp9NPp4/",
+    "title": "원장이 솔직하게 알려주는 스킨부스터 유지 기간",
+    "account": "마이미의원 | 피부과",
+    "followers": "팔로워 1.1만",
+    "views": "7만회",
+    "date": "2026-11-22",
+    "badge": "조회수 7만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "스킨부스터 유지 기간, 솔직하게 말씀드릴게요. 제품 이름보다 먼저 봐야 하는 게 있습니다.",
+    "original": "캡션: \"(저장) 원장이 솔직하게 알려주는 스킨부스터 유지기간❕\" (#콜라겐 #피부시술 #쥬베룩 #리투오 #리쥬란) · 화면 텍스트: \"솔직하게 알려주는 스킨부스터 유지 기간\" → 제품명(리투오) 자막.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "스킨부스터 유지 기간, 솔직하게 말씀드릴게요. 제품 이름보다 먼저 봐야 하는 게 있습니다.\n첫째, 어떤 계열이냐예요. 물광 계열은 3~4주, 콜라겐 자극 계열은 2~3개월로 애초에 다릅니다. 같은 '스킨부스터'로 묶어서 비교하면 안 됩니다.\n둘째, 몇 번 나눠 넣었냐예요. 한 번에 많이 넣는 것보다 2~3주 간격으로 나눠 넣는 쪽이 유지가 깁니다.\n셋째, 내 피부 상태예요. 건조하고 얇은 피부는 같은 시술도 더 빨리 빠집니다.\n넷째, 생활이에요. 자외선·흡연·수면 부족은 유지 기간을 그대로 깎습니다.\n유지 기간은 제품이 아니라 이 네 가지가 결정합니다. 이름만 보고 고르지 마세요.",
+    "formatTag": "질문에 답하기",
+    "thumbnail": "thumbs/DgClBp9NPp4.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "V5KfAcHpBh0",
+    "thumbnail": "https://i.ytimg.com/vi/V5KfAcHpBh0/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.6만",
+    "views": "5.1만회",
+    "date": "2026-11-22",
+    "url": "https://www.youtube.com/shorts/V5KfAcHpBh0",
+    "badge": "조회수 5만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "겨울에 창문 활짝 열고 환기하셨죠? 반만 열면 온도 유지하면서 환기됩니다.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 겨울 환기는 방충망 있는 외창을 반쯤 열고 내창을 닫은 뒤, 반대쪽 방충망 없는 내창을 반쯤 여는 '창문 반반 법칙'으로 하면 온도를 유지하면서 환기된다. ② 남은 케이크는 밀폐 용기 뚜껑 위에 올리고 몸통을 뒤집어 덮어 냉장 보관하면 크림이 뭉개지지 않는다. ③ 고기 해동은 종이호일 위에 가지런히 놓고 돌돌 말아 잘라 냉동하면 필요한 만큼 빼 쓴다. ④ 흰 운동화 찌든 때는 치약을 칫솔에 짜서 문지르면 연마 성분이 때를 녹인다. ⑤ 니트는 반으로 접고 옷걸이를 가슴보다 약간 아래에 놓고 몸통과 팔을 끼우면 어깨가 늘어나지 않는다. ⑥ 냉동 밥은 유리 밥 용기에 담으면 보관부터 전자레인지까지 촉촉하게 된다. ⑦ 베이킹 소다를 양말에 넣어 신발 안에 12시간 두면 습기와 발 냄새가 사라진다. ⑧ 싱크대 하부장 문 안쪽에 후크를 붙이면 비닐봉지를 깔끔하게 분리할 수 있다. ⑨ 까놓은 귤은 냉동 보관했다가 자연 해동하면 싱싱한 맛이 남고 갈아 마시면 비타민을 챙길 수 있다. ⑩ 귤 껍질은 물에 담가 전자레인지에 3분 돌린 뒤 그 물로 닦으면 냄새와 얼룩이 제거된다. ⑥번은 제품 광고 구간이다.",
+    "adapt": "겨울에 창문 활짝 열고 환기하시죠? 그럼 집이 얼음장 돼요.\n방충망 있는 바깥창 반쯤 열고 안창 닫으세요. 그다음 반대쪽, 방충망 없는 안창을 반쯤 여는 겁니다. 이렇게 반반만 열면 온도는 유지되고 공기는 바뀝니다.\n흰 운동화 때는 치약이 답이에요. 칫솔에 짜서 문지르면 연마 성분이 때를 녹입니다. 냄새나는 신발은 베이킹소다를 양말에 넣어 12시간 두세요.\n남은 케이크는 용기 뚜껑 위에 올리고 몸통을 뒤집어 덮어 보관하면 크림 안 뭉개져요. 고기는 종이호일로 말아 잘라 냉동하면 한 조각씩 꺼내 쓰기 좋고요.\n사소한 게 매일 쓰는 겁니다.",
+    "embedBlocked": true,
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "MUU2VptHGW4",
+    "thumbnail": "https://i.ytimg.com/vi/MUU2VptHGW4/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.6만",
+    "views": "19.0만회 (구독자 대비 0.4배)",
+    "date": "2026-11-21",
+    "url": "https://www.youtube.com/shorts/MUU2VptHGW4",
+    "badge": "조회수 10만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "딸기 팩째로 냉장고에 넣으면 사흘 만에 물러요. 키친타월 한 장이면 다릅니다.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. 첫 번째, 딸기 팩째로 냉장고에 넣으시나요? 딸기 위에 키친타월 한 장 덮고 뚜껑을 닫아 팩을 뒤집어 보세요. 키친타월이 물기를 잡아줘서 딸기가 훨씬 오래 싱싱해요. 두 번째, 김치 장갑 벗다가 손에 양념 묻으셨나요? 한쪽 장갑을 손목부터 뒤집어 손끝에 걸쳐 주세요. 그 상태로 반대쪽 장갑도 함께 뒤집어 벗으면 손에 양념이 안 묻어요. 세 번째, 쿠팡 로켓프레시 박스 아직도 세 군데 다 뜯고 계신가요? 이 옆면 한 곳만 뜯으면 내용물도 쉽게 꺼낼 수 있어요. 네 번째, 열쇠고리 끼우다 손톱 다친 적 있죠? 빨대를 잘라 틈에 끼우면 손 안 다치고 한 번에 쏙 들어갑니다. 다섯 번째, 접착제가 손에 묻었을 때 억지로 떼면 살점이 떨어질 수 있어요. 식용유를 바르고 소금을 뿌려 살살 문질러 주면 접착제만 떨어집니다. 여섯 번째, 귤 박스 보통 위에서 뜯으시죠? 박스를 뒤집어 바닥부터 열어 보세요. 맨 밑에 깔린 귤이 바로 보여 무르거나 상한 귤부터 골라낼 수 있어요. 아홉 번째, 고무 패킹 뺄 때 모서리 부분을 티스푼으로 빼면 찢어지지 않고 한 번에 뺄 수 있어요. 열 번째, 식용유 뚜껑 마개를 떼고 나서 식용유를 따를 때 너무 많이 나올 때가 있죠? 떼어낸 마개를 다시 병 입구 구멍에 꽂아주면 큰 입구를 막아줘서 낭비 없이 알맞게 쓸 수 있어요. (7·8번은 제품 광고 구간이라 제외)",
+    "adapt": "딸기 팩째로 냉장고 넣으시죠? 위에 키친타월 한 장 덮고 뚜껑 닫아서 뒤집어 보세요. 물기 잡혀서 훨씬 오래 갑니다.\n김치 장갑 벗을 때 손에 양념 묻으면, 한쪽을 손목부터 뒤집어 손끝에 걸고 반대쪽도 같이 벗기면 안 묻어요. 로켓프레시 박스는 세 군데 뜯지 마세요. 옆면 한 곳만 뜯으면 내용물 다 꺼낼 수 있어요.\n열쇠고리 끼울 때 손톱 다치면 빨대 잘라서 끼우세요. 접착제 묻으면 식용유 바르고 소금 뿌려 문지르면 돼요.\n귤 박스는 뒤집어서 바닥부터 뜯으면 상한 귤부터 골라낼 수 있습니다.",
+    "embedBlocked": true,
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "aHISfg70LPA",
+    "title": "99% 모르는 세탁소 사장님의 패딩 꿀팁",
+    "account": "재밌는 꼼수, 살림",
+    "followers": "구독자 10.4만",
+    "views": "301.1만회",
+    "date": "2026-11-20",
+    "url": "https://www.youtube.com/shorts/aHISfg70LPA",
+    "badge": "구독자 대비 29.0배",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손만 출연",
+    "hook": "왜 이제 알았지? 20년 세탁소 사장님이 알려준 패딩 꿀팁.",
+    "original": "왜 이제야 알았을까. 20년 경력 세탁소 사장님의 패딩 꿀팁이다. 패딩 지퍼를 다 잠그고 소매 안쪽에 드라이기로 찬바람을 넣은 다음, 집에 있는 막대기로 골고루 두드리면 금방 다시 푹신해진다. 보관할 때는 걸이에 걸고 소매를 안으로 접은 뒤 밑단을 들어 올려 지퍼 고리를 걸이에 걸어두면 깔끔하다. 화장품이 묻는 자리에 붙여두면 이제 화장품 자국 걱정이 없다. 니트나 티셔츠 택이 거슬릴 때 그 위에 붙여 입으면 편하다. 기장이 애매한 재킷은 뒤집어서 지퍼를 반만 올리고 벨트로 고정하면 그대로 크롭 재킷처럼 입을 수 있다.",
+    "adapt": "패딩 세탁 맡기기 아까우시죠. 집에서 하세요.\n지퍼 다 잠그고 소매에 드라이기 찬바람 넣어서 퉁퉁 불린 다음에, 빨래 막대기로 골고루 두드려 주면 솜이 다시 살아나요. 보관은 걸이에 걸고 소매 접어서 밑단 들어 올려 지퍼 고리를 걸이에 걸어두세요. 옷장 자리 반으로 줄어요.\n화장품 묻는 자리엔 붙이는 패치 한 장. 니트 택 거슬리면 그것도 위에 붙여 입으면 돼요.\n기장 애매한 재킷은 안 뒤집고 지퍼 반만 올려 벨트로 묶으면 크롭 재킷 됩니다.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/aHISfg70LPA/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/Df9fNWRvL0b/embed/",
+    "url": "https://www.instagram.com/reel/Df9fNWRvL0b/",
+    "title": "양악없이 '시술'로 비대칭 개선하는 2가지 방법",
+    "account": "문지은 대표원장 | 피부과",
+    "followers": "팔로워 4.5만",
+    "views": "10.5만회",
+    "date": "2026-11-20",
+    "badge": "조회수 10만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 설명",
+    "hook": "얼굴 비대칭 때문에 양악까지 생각하셨다면 잠깐만요. 대부분은 시술 두 가지로 정리가 됩니다.",
+    "original": "캡션: \"양악없이 '시술'로 비대칭 개선하는 2가지 방법\" · 영상 길이 27.7초.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "얼굴 비대칭 상담 오시면 '양악수술까지 해야 되냐'부터 물으세요. 그런데 실제로는 대부분 시술 두 가지로 정리가 됩니다.\n먼저 비대칭이 어디서 오는지 봐야 해요. 근육이 한쪽만 발달한 건지, 지방이 몰려 있는 건지, 뼈 자체가 다른 건지에 따라 답이 완전히 달라집니다.\n근육이 원인이면 보톡스로 힘을 빼주는 쪽, 지방이 원인이면 그 부위 지방을 정리하는 쪽이에요. 이 두 가지로 해결되는 분들이 생각보다 많습니다.\n다만 씹는 습관이나 자세가 그대로면 다시 돌아와요. 시술은 원인을 지우는 게 아니라 교정을 도와주는 거니까, 생활 습관까지 같이 봐야 유지가 됩니다.\n양악은 뼈를 다루는 마지막 선택이에요. 그 전에 두 가지부터 확인해 보세요.",
+    "formatTag": "오해 바로잡기",
+    "thumbnail": "thumbs/Df9fNWRvL0b.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/Df7LJtZtHV8/embed/",
+    "url": "https://www.instagram.com/reel/Df7LJtZtHV8/",
+    "title": "임산부가 절대 쓰면 안 되는 화장품 4가지",
+    "account": "마이미의원 | 피부과",
+    "followers": "팔로워 1.1만",
+    "views": "10.9만회",
+    "date": "2026-11-19",
+    "badge": "조회수 10만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "임신했는데 아직도 그 크림 바르고 계세요? 평소엔 좋은 성분이었던 게 임신 중엔 이야기가 완전히 달라집니다.",
+    "original": "캡션: \"임신했는데 아직도 그 크림 바르고 계세요? 😨 / 임산부분들이 가장 많이 하는 실수가 있어요. '원래 쓰던 건데 괜찮겠지?' / 주름 크림, 기미 크림, 여드름 토너, 그리고 매일 바르는 선크림까지. 평소엔 '좋은 성분'이었던 게 임신 중엔 이야기가 완전히 달라져요. / 특히 마지막 4번은 지금 이 글 보는 분 대부분이 오늘 아침에도 바른 제품에 들어 있어요.(영상 끝까지 보시면 나와요) / ✔️ 지금 쓰는 화장품 뒷면, 전성분 딱 한 번만 확인해 보세요 ✔️ 이미 발랐다고 너무 걱정 마시고, 담당 산부인과 선생님과 상의하세요\" + 댓글에 '정리본 DM' 유도 CTA (#임산부화장품 #임신중화장품 #레티놀) · 화면 텍스트: \"임산부 절대 쓰면 안 되는 화장품\" → \"딱 네가지!\" → 1~4번 목록 자막.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "임신했는데 아직도 그 크림 그대로 바르고 계세요? 저도 이거 매일 봅니다.\n가장 흔한 실수가 '원래 쓰던 건데 괜찮겠지'예요. 평소엔 좋은 성분이 임신 중엔 완전히 달라집니다.\n주름 크림의 레티놀, 기미 크림의 하이드로퀴논, 여드름 토너의 고농도 살리실산이나 벤조일퍼옥사이드, 그리고 매일 바르는 선크림의 일부 자외선 차단 성분까지요.\n마지막 네 번째는 특히 조심하세요. 매일 아침 바르는 제품에 들어 있는 경우가 많습니다.\n지금 쓰는 화장품 뒷면 전성분을 딱 한 번만 확인해 보시고, 이미 발랐어도 너무 놀라지 말고 담당 산부인과 선생님과 상의하세요. 성분은 제품마다 달라서 이름만 보고 판단하면 안 됩니다.",
+    "formatTag": "셀프 체크",
+    "thumbnail": "thumbs/Df7LJtZtHV8.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "ceFL4EIUXEc",
+    "thumbnail": "https://i.ytimg.com/vi/ceFL4EIUXEc/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.6만",
+    "views": "5.9만회",
+    "date": "2026-11-19",
+    "url": "https://www.youtube.com/shorts/ceFL4EIUXEc",
+    "badge": "조회수 5만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "김장김치가 너무 짜서 난감하셨죠? 무를 섞으면 삼투압으로 짠맛이 빠집니다.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 너무 짠 김장김치는 무를 석박지 크기로 잘라 고춧가루 두 큰술과 버무려 김치 중간에 넣으면 삼투압으로 무가 짠맛을 흡수한다. 단 김치가 익지 않은 상태일 때만 된다. ② 김치를 꺼내다 전화가 오면 장갑 손목을 잡아당겨 세게 불면 쉽게 벗겨진다. ③ 김치통 냄새는 키친타월에 식초를 묻혀 안쪽을 문지르고 뚜껑을 닫아 두 시간 둔 뒤 헹궈 말리면 잡힌다. ④ 천연 살균 소독제는 가스레인지·인덕션·후드 같은 기름기 많은 곳과 식기류에 쓴다. ⑤ 배달 봉지 매듭이 안 풀리면 한쪽 손잡이를 돌돌 말아 단단해지면 매듭 사이로 밀어 넣는다. ⑥ 부추가 자꾸 꺾이면 마른 수건을 부추 높이에 맞춰 돌돌 말아 넣어 받쳐준다. ⑦ 캔 뚜껑에 고무줄을 감아 전선을 감은 뒤 고정하면 선이 깔끔해진다. ⑧ 인덕션이 불은 붙는데 손을 떼면 꺼지면 열감지 센서에 낀 기름때를 수세미로 닦는다. ⑨ 스웨터는 세로로 반 접어 겨드랑이 쪽에 옷걸이 고리를 놓고 몸통과 소매를 넘겨 걸면 늘어나지 않는다. ⑩ 긴 코트는 밑단 양쪽을 안으로 접어 다른 옷걸이 가로봉에 걸고 소매를 접어 밑단을 올리면 짧게 걸린다. ④번은 제품 광고 구간이다.",
+    "adapt": "김장김치가 너무 짜서 물에 다 헹구셨죠? 그러면 맛이 다 빠집니다.\n무를 석박지 크기로 잘라 고춧가루 두 큰술에 버무려 김치 중간에 넣어보세요. 삼투압 때문에 무가 짠맛을 빨아들여서 간이 맞아요. 단, 김치가 아직 안 익었을 때만 됩니다.\n김치 장갑 벗을 때 손목 잡아당겨 세게 불면 손에 양념 안 묻어요. 김치통 냄새는 식초 묻힌 키친타월로 닦고 뚜껑 닫아 두 시간 두세요.\n배달 봉지 매듭은 손잡이 돌돌 말아서 밀어 넣으면 풀립니다. 인덕션이 손 떼면 꺼지면 센서에 낀 기름때부터 닦아보세요. 고장이 아닌 경우가 많아요.\n이런 거 하나씩 알아두면 그게 돈입니다.",
+    "embedBlocked": true,
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "JmBwku9JhHw",
+    "title": "난방비 폭탄 막는 ‘난방’ 생활 꿀팁 13가지",
+    "account": "살림왕 석서방",
+    "followers": "구독자 6.76만",
+    "views": "21.3만회",
+    "date": "2026-11-18",
+    "url": "https://www.youtube.com/shorts/JmBwku9JhHw",
+    "badge": "조회수 21만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "작년처럼 난방비 폭탄 맞지 마세요. 반나절 외출에 외출 모드 누르는 게 오히려 손해입니다.",
+    "original": "난방비 반으로 줄이는 13가지. ① 반나절 외출엔 외출 모드 대신 평소 온도에서 2~3도만 낮춰 둔다. ② 수도 레버는 사용 직후 오른쪽 끝 냉수로 돌려 보일러 공회전을 막는다. ③ 욕실 환풍기와 주방 후드는 냄새가 빠진 직후 바로 꺼야 온기를 뺏기지 않는다. ④ 창문 가운데 잠금 고리를 끝까지 걸어 두 창짝을 밀착시켜 외풍을 막는다. ⑤ 보일러를 켤 때 가습기를 함께 틀면 수증기가 열을 품어 방이 빨리 데워진다. ⑥ 서큘레이터를 천장 위로 향해 약풍으로 틀면 위쪽 더운 공기가 바닥으로 내려온다. ⑦ 온열 매트 밑에 은박 단열재를 깔고 위에 담요를 덮으면 저온으로도 따뜻하다. ⑧ 방한 커튼은 끝이 바닥에 닿도록 내려야 창가 냉기를 막는다. ⑨ 현관문 틈에 낀 종이가 쑥 빠지면 디자형 문풍지를 붙인다. ⑩ 한 방만 얼음장 같으면 싱크대·분배기 에어핀을 열어 배관 공기를 뺀다. ⑪ 보일러 전원을 끄고 식힌 뒤 하단 난방수 필터를 칫솔로 씻으면 효율이 오른다. ⑫ 분무기에 주방 세제 한 방울 섞어 뽁뽁이를 알루미늄 창틀까지 덮어 붙인다. ⑬ 창문이 겹치는 위아래 틈과 레일 물구멍만 막아도 숨은 바람이 멈춘다. 끝에 방풍막 제품 광고 구간이 붙는다.",
+    "adapt": "작년 난방비 보고 놀라셨죠? 반나절 외출에 외출 모드 누르는 게 오히려 손해예요. 그냥 2~3도만 낮추세요. 다시 데우는 데 더 듭니다.\n수도 레버는 쓴 직후 냉수 끝으로 돌리세요. 보일러가 공회전하는 걸 막아줍니다. 보일러 켤 때 가습기 같이 틀면 방이 훨씬 빨리 데워져요.\n창문 가운데 잠금 고리 끝까지 거세요. 두 창짝이 밀착돼서 외풍이 확 줄어듭니다. 방한 커튼은 바닥에 닿게 내리고요.\n한 방만 유독 추우면 싱크대 아래 에어핀 열어서 배관 공기부터 빼보세요. 보일러 필터는 식힌 뒤 칫솔로 씻으면 효율이 올라갑니다.\n이것만 해도 난방비 확 줄어요.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/JmBwku9JhHw/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/Df4Zu5UNHxz/embed/",
+    "url": "https://www.instagram.com/reel/Df4Zu5UNHxz/",
+    "title": "헷갈리면 돈만 날려요, 시술 두 종류",
+    "account": "문지은 대표원장 | 피부과",
+    "followers": "팔로워 4.5만",
+    "views": "8.2만회",
+    "date": "2026-11-18",
+    "badge": "조회수 8만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 비교 설명",
+    "hook": "울쎄라랑 써마지, 같은 리프팅인데 왜 굳이 나눠서 두 개를 만들었을까요? 헷갈리면 돈만 날립니다.",
+    "original": "캡션: \"헷갈리면 돈만 날려요, 시술 두 종류\" (#울쎄라 #써마지 #리프팅 #피부과) · 영상 길이 52.4초.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "울쎄라랑 써마지, 이름만 다르고 같은 거 아니냐고 하시는데요. 헷갈리면 돈만 날립니다.\n둘 다 얼굴을 조이는 리프팅이지만 도달하는 깊이와 자극하는 조직이 달라요. 얕은 층을 고르게 데우는 쪽이 있고, 더 깊은 층에 점을 찍듯 에너지를 넣는 쪽이 있습니다.\n그래서 고민에 따라 답이 갈려요. 피부 결이나 모공, 잔주름이 신경 쓰이면 얕은 층을 다루는 쪽이, 볼륨이 빠지고 처짐이 고민이면 깊은 층을 다루는 쪽이 맞습니다.\n둘을 같이 하기도 하는데, 그건 간격과 강도를 조절할 수 있을 때 이야기예요. 같은 날 무리하게 겹치면 회복이 오히려 길어집니다.\n내 고민이 어느 층에서 오는지부터 확인하세요. 그게 먼저예요.",
+    "formatTag": "비교",
+    "thumbnail": "thumbs/Df4Zu5UNHxz.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "1nFO3OBi9jo",
+    "title": "돈 안 써도 만족도 최상! 재활용 살림팁",
+    "account": "헤이두 Hejdoo",
+    "followers": "구독자 23.1만",
+    "views": "10.7만회",
+    "date": "2026-11-17",
+    "url": "https://www.youtube.com/shorts/1nFO3OBi9jo",
+    "badge": "조회수 10만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "살림 편하게 하려고 돈 써야 한다고요? 버릴 뻔한 우유 팩 하나로 서랍이 정리됩니다.",
+    "original": "살림을 편하게 하는 방법, 꼭 돈을 써야 하는 건 아니다. 버릴 뻔한 물건 하나가 생각보다 든든한 살림 템이 될 수 있다. 다 마신 우유 팩은 자꾸 뒤섞이는 서랍 속 길이 조절 칸막이가 되고, 플라스틱 우유통은 수납장 속 밀폐 용기부터 필기구·자잘한 장난감·냉장고 간식 정리까지 맡는다. 흐트러지던 쇼핑백은 납작하게 접어 책처럼 세워 보관하고, 큰 장바구니는 수납함으로 바꿔 접어 둔 가방을 한눈에 보이게 정리한다. 다 쓴 페트병으로 남은 식재료를 보관하고, 자꾸 쏟아지던 조미료도 필요한 만큼 깔끔하게 덜어 쓴다. 버리려던 헌 칫솔과 비닐봉지로 손이 잘 닿지 않던 곳까지 청소한다.\n(말미에 풀 영상 링크 안내 구간 있음 — 각색 시 제외)",
+    "adapt": "살림 편하게 하려면 돈 써야 된다고요? 버릴 뻔한 우유 팩 하나면 됩니다.\n우유 팩 잘 씻어서 펼치고 길이 맞춰 자르면 서랍 칸막이가 돼요. 양말이랑 속옷이 안 섞입니다.\n플라스틱 우유통은 뚜껑째로 수납장에 넣으세요. 밀폐 용기보다 가볍고, 필기구나 아이 장난감 넣기도 딱이에요.\n쇼핑백은 납작하게 접어서 책처럼 세워두면 꺼내기 편하고, 큰 장바구니는 접어서 수납함으로 쓰면 됩니다.\n페트병은 남은 식재료 넣고, 헌 칫솔은 틈새 청소용으로 남겨두세요.\n새로 사는 살림템보다, 버리기 전에 한 번 더 보는 게 진짜 살림이에요.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/1nFO3OBi9jo/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "iC61ukhiZVI",
+    "title": "유통기한 지난 린스, 그냥 버리셨나요? ‘린스’ 활용 꿀팁 12가지 2탄",
+    "account": "살림왕 석서방",
+    "followers": "구독자 6.76만",
+    "views": "57.4만회",
+    "date": "2026-11-16",
+    "url": "https://www.youtube.com/shorts/iC61ukhiZVI",
+    "badge": "조회수 57만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "유통기한 지난 린스, 그냥 버리셨죠? 버린 게 아니라 살림비를 버린 겁니다.",
+    "original": "유통기한 지난 린스를 버리지 말고 활용하는 12가지. ① 막힌 배수구에 린스를 짜고 온수를 부으면 뻥 뚫린다. ② 극세사에 소량 묻혀 냉장고를 닦으면 한 달간 손때가 안 묻는다. ③ 숨 죽은 패딩 모자털에 린스 물 9대1을 뿌려 빗으면 살아난다. ④ 따가운 울 목도리는 린스 물에 30분 담갔다 헹구면 부드러워진다. ⑤ 더러워진 머리빗은 린스 푼 미온수에 담갔다 헹구면 때가 빠진다. ⑥ 물과 린스를 9대1로 섞어 뿌리면 겨울옷 정전기가 사라진다. ⑦ 새 그릇 스티커 자국에 바르고 10분 뒤 닦으면 지워진다. ⑧ 푸석한 가죽 구두·가방을 마른 천으로 문지르면 광택이 돈다. ⑨ 공구와 가위 날에 얇게 발라 닦아두면 붉은 녹이 슬지 않는다. ⑩ 거칠어진 화장 브러시를 린스 물에 헹궈 말리면 부드러워진다. ⑪ 엉킨 목걸이 매듭에 한 방울 올리고 이쑤시개로 건드리면 풀린다. ⑫ 검은 옷 마지막 헹굼 물에 린스를 풀면 물빠짐과 보풀을 막는다. 끝에 이염 방지 시트 제품 광고 구간이 붙는다.",
+    "adapt": "유통기한 지난 린스 버리지 마세요. 살림비를 버리는 겁니다.\n배수구가 막혔을 때 린스 짜고 온수 부으면 뻥 뚫려요. 극세사에 묻혀 냉장고 닦으면 한 달간 손때가 안 묻고요.\n숨 죽은 패딩 모자털은 린스 물 9대1로 뿌려서 빗어보세요. 죽었던 털이 살아납니다. 따가운 울 목도리는 30분 담갔다 헹구면 부드러워져요.\n겨울옷 정전기는 물+린스 9대1로 뿌리면 끝. 검은 옷 마지막 헹굼에 풀면 물빠짐과 보풀도 막아줍니다.\n화장 브러시, 머리빗, 엉킨 목걸이까지 다 됩니다. 버리지 말고 한 통 놔두세요.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/iC61ukhiZVI/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "c9xXC6n1hK8",
+    "thumbnail": "https://i.ytimg.com/vi/c9xXC6n1hK8/oar2.jpg",
+    "mediaLabel": "▶ 유튜브에서 보기 (임베드 차단)",
+    "title": "알아두면 평생 써먹는 생활 꿀팁 10가지",
+    "account": "진짜꿀팁 Realtips",
+    "followers": "구독자 44.6만",
+    "views": "35.1만회",
+    "date": "2026-11-16",
+    "url": "https://www.youtube.com/shorts/c9xXC6n1hK8",
+    "badge": "조회수 35만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "롱패딩 걸 때 집게 자국 때문에 고민되죠? 단추 채우고 뒤집어 접으면 옷걸이 하나로 끝납니다.",
+    "original": "알면 평생 써먹는 생활 꿀팁 열 가지. ① 안 쓰는 장바구니 양쪽 옆면을 잘라 펼치고, 바닥과 손잡이는 남긴 채 접은 박스를 넣으면 한 손으로 들고 나갈 수 있다. ② 롱패딩은 아래 단추를 채운 뒤 뒤집어서 양팔을 접고, 윗단을 위로 접어 단추 틈새로 옷걸이 고리를 빼면 집게 없이 짧게 걸 수 있다. ③ 오래된 콘센트는 개별 스위치와 과열 차단이 되는 국산 제품으로 바꿔 벽에 붙이면 튀어나오지 않는다. ④ 가방 안에 뽁뽁이를 넣어 보관하면 오래 지나도 모양이 유지된다. ⑤ 옷 정전기는 물과 섬유유연제 9대1을 섞어 살짝 뿌리면 줄어든다. ⑥ 린스가 거의 다 떨어졌을 때 뚜껑을 거꾸로 캡으로 바꿔 세워두면 남은 내용물이 모인다. ⑦ 전자레인지용 컵라면 국물에 계란 두 개를 풀어 3분 돌리면 계란찜이 된다. ⑧ 염색약이 피부에 묻으면 크림이나 바세린을 문질러 닦으면 지워진다. ⑨ 여행에서 구겨진 옷은 물을 살짝 묻히고 뜨거운 바람을 쐬거나 샤워 후 욕실에 걸어두면 펴진다. ⑩ 페트병을 사선으로 자르면 모종삽이 되고, 윗부분에 오이를 키친타월로 감싸 꼭지를 위로 넣으면 싱싱하게 보관된다. ③번은 제품 광고 구간이다.",
+    "adapt": "롱패딩 걸 때 집게 자국 남는 거 싫으시죠? 아래 단추 채우고 뒤집어서 양팔 접은 다음, 윗단을 위로 접어 단추 틈으로 옷걸이 고리를 빼보세요. 집게 없이 옷걸이 하나로 짧게 걸립니다.\n안 쓰는 장바구니는 옆면 잘라서 접은 박스 넣으면 한 손 짐 가방이 돼요. 가방은 뽁뽁이 넣어 보관하면 모양 안 망가지고요.\n겨울 정전기는 물+섬유유연제 9대1 뿌리면 줄어요. 린스 다 떨어지면 뚜껑을 거꾸로 캡으로 바꿔 세워두세요. 남은 게 다 모입니다.\n여행 가서 옷 구겨지면 물 살짝 묻혀서 드라이기 뜨거운 바람 쐬면 펴져요. 샤워 후 욕실에 걸어두는 것도 방법이고요.\n이런 게 진짜 살림이에요.",
+    "embedBlocked": true,
+    "formatTag": "살림·육아 꿀팁"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "8ZqQ5Ttrh9E",
+    "title": "평생 써먹는 ‘바세린’ 생활 꿀팁 12가지 2탄",
+    "account": "살림왕 석서방",
+    "followers": "구독자 6.76만",
+    "views": "80.9만회",
+    "date": "2026-11-15",
+    "url": "https://www.youtube.com/shorts/8ZqQ5Ttrh9E",
+    "badge": "조회수 80만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "서랍 구석 바세린, 손에만 바르고 계셨죠? 그거 반만 쓰고 있는 겁니다.",
+    "original": "서랍 구석에 있는 바세린을 손에만 바르고 있으면 돈 굳히는 활용법 12가지를 놓치는 것이다. ① 마른 수도꼭지에 문질러 닦으면 물때가 안 생긴다. ② 끈적해진 택배 가위 날에 바르고 닦으면 새 가위처럼 잘 든다. ③ 유리병 스티커 자국에 바르고 5분 뒤 밀면 말끔히 지워진다. ④ 삐걱거리는 방문 경첩에 면봉으로 바르면 소리가 멈춘다. ⑤ 원목 식탁에 생긴 하얀 컵 자국은 발라서 반나절 뒤 닦는다. ⑥ 패딩 목 깃에 묻은 화장품은 바세린으로 녹인 뒤 주방 세제로 헹군다. ⑦ 가죽 구두와 가방에 소량 문지르면 광택과 방수가 살아난다. ⑧ 손목에 바세린을 먼저 바르고 향수를 뿌리면 향이 두 배 오래간다. ⑨ 손톱 옆 거스러미는 뜯지 말고 발라 진정시킨다. ⑩ 입술 각질은 5분간 불린 뒤 면봉으로 살살 굴려 닦는다. ⑪ 거뭇한 팔꿈치와 복숭아뼈는 때 수건 대신 바세린으로 관리한다. ⑫ 손끝에 쌀알만큼 비벼 쓸면 겨울 잠머리와 정전기가 잡힌다. 마지막에 스틱형 바세린 제품 광고 구간이 붙는다.",
+    "adapt": "서랍에 바세린 하나 있는데 손에만 바르고 계시죠? 그거 반만 쓰는 겁니다.\n수도꼭지에 문질러 닦아두면 물때가 안 생겨요. 끈적해진 가위 날에 발라 닦으면 새 가위처럼 잘 들고요. 유리병 스티커 자국은 바르고 5분 뒤 밀면 말끔합니다.\n문 경첩이 삐걱거리면 면봉에 묻혀 바르세요. 원목 식탁 컵 자국은 반나절 두고 닦으면 사라져요.\n겨울엔 이것만 기억하세요. 손목에 먼저 바르고 향수를 뿌리면 향이 두 배 오래가고, 손끝에 쌀알만큼 발라 머리를 쓸면 정전기가 잡힙니다.\n입술 각질은 뜯지 말고 5분 불린 뒤 면봉으로 굴려 닦으세요. 하나로 열두 개를 해먹는 겁니다.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/8ZqQ5Ttrh9E/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "3JBmKboT8ZI",
+    "title": "20년 짬밥 동대문 이모가 알려준 진짜 꿀팁",
+    "account": "재밌는 꼼수, 살림",
+    "followers": "구독자 10.4만",
+    "views": "36.4만회",
+    "date": "2026-11-15",
+    "badge": "조회수 36만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 손 실연",
+    "hook": "늘어난 니트, 버리지 마세요. 린스 푼 물에 30분만 담가두면 돌아옵니다.",
+    "original": "20년 동대문 옷가게 사장님의 진짜 꿀팁. 작아진 니트는 미지근한 물에 린스를 풀어 30분 정도 담갔다가 수건으로 물기를 제거하고 결에 맞게 조금씩 여러 번 당기면 버리지 않아도 된다. 코트는 팔을 가지런히 모아 밑단 양쪽을 비스듬히 접어 옷걸이 안으로 그대로 넣고 한 번만 접어 걸면 옷장 공간을 훨씬 넓게 쓸 수 있다. 보풀 제거에 이것저것 써봐도 별로였다면 옷에 대고 쓱쓱 문지르기만 하면 새 옷처럼 깔끔해진다. 니트는 옷걸이 사이로 통과시킨 다음 양쪽 팔을 일자로 접으면 흔들어도 떨어지지 않는다. 이것도 귀찮으면 니트 위에 옷걸이를 올리고 양쪽 팔을 크로스로 접어 걸면 완벽하게 보관된다.",
+    "adapt": "늘어난 니트 버리지 마세요. 되살아납니다.\n미지근한 물에 린스 풀고 30분 담가두세요. 수건으로 물기 빼고 결대로 조금씩 여러 번 당겨주면 원래대로 돌아와요.\n코트는 팔 모아서 밑단 비스듬히 접어 옷걸이 안으로 넣고 한 번만 걸어보세요. 옷장이 두 배로 넓어져요.\n보풀은 그냥 문지르는 것 하나로 끝납니다. 니트는 옷걸이 사이로 통과시켜 팔을 일자로 접으면 흔들어도 안 떨어져요.\n정리보다 관리예요. 새로 사는 돈 아끼는 게 진짜 살림입니다.",
+    "formatTag": "살림·육아 꿀팁",
+    "thumbnail": "https://i.ytimg.com/vi/3JBmKboT8ZI/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "rSqKFpw5Mgw",
+    "title": "아기에게 주도권을 주세요 #자기주도 #이유식",
+    "account": "곽윤철 아이 연구소",
+    "followers": "구독자 12.8만",
+    "views": "12.6만회",
+    "date": "2026-11-15",
+    "url": "https://www.youtube.com/shorts/rSqKFpw5Mgw",
+    "badge": "조회수 12만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 아기 촬영 필요",
+    "hook": "이유식 시간에 눈 감고 싶으시죠? 그 장면이 사실 아이가 '천재'라는 증거입니다.",
+    "original": "아이가 숟가락을 만지고 음식을 집어 옮기는 걸 보고 '천재'라고 말한다. 잘한다는 건 그동안 엄마가 꾸준히 숟가락을 만지게 해줬다는 증거다. 숟가락을 못 만지게 했던 아이들은 손은 움직이지 않고 입만 벌린다. 빨리 먹는다, 늦게 먹는다는 속도는 옛 기준이다. 그 속도를 외부에서 조절하면 안 된다. 타인에게 주도권이 있으면 통제받는 느낌이 들고, 어른도 싫고 아이도 섭섭하다. 아이가 스스로 속도를 정하게 두면 처음보다 느려지지만 그게 정상이다. 한 번은 그대로 주고, 두 번째부터 이유식 형태로 들어가도 된다.",
+    "adapt": "이유식 판 엎고 난리 나는 거 보기 힘드시죠. 그런데 그 장면이 아이가 잘하고 있다는 증거예요.\n숟가락 만지고, 음식 집어 옮기고, 그걸 입으로 가져가는 것. 이게 다 그동안 숟가락을 만지게 해준 결과입니다.\n숟가락을 못 만지게 자란 아이는 손은 가만히 있고 입만 벌려요.\n빨리 먹고 늦게 먹는 속도는 어른 기준입니다. 밖에서 조절하면 아이는 통제받는 느낌을 받아요. 어른도 싫고 아이도 섭섭하죠.\n속도는 아이가 정하게 두세요. 처음엔 느려 보여도 그게 정상이에요. 한 번은 그대로 주고, 두 번째부터 형태를 잡아주면 됩니다.",
+    "formatTag": "오해 바로잡기",
+    "thumbnail": "https://i.ytimg.com/vi/rSqKFpw5Mgw/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "insta",
+    "instaEmbed": "https://www.instagram.com/reel/DfuQljVt-z2/embed/",
+    "url": "https://www.instagram.com/reel/DfuQljVt-z2/",
+    "title": "남몰래 티 안 나게 예뻐지는 시술 TOP4",
+    "account": "마이미의원 | 피부과",
+    "followers": "팔로워 1.1만",
+    "views": "25.7만회",
+    "date": "2026-11-14",
+    "badge": "조회수 25만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "티 안 나게 예뻐지는 시술, 딱 네 가지만 알려드릴게요. 알 만한 사람은 다들 몰래 받고 다니는 것들입니다.",
+    "original": "캡션: \"(저장) 남몰래 티안나게 예뻐지는 시술 TOP4 / 요즘 알만한 사람은 다들 몰래몰래 다 받고 있다는 시술 / 저장해 두시고 피부고민될때 꼭 다시 확인해보세요!\" (#피부과시술 #탄력 #잔주름 #리프팅 #스킨부스터) · 화면 텍스트: \"티 안 나게 예뻐지는 시술 TOP4\" → \"딱 4가지만 알려드릴게요\" → 1~4번 목록 자막 · 좋아요 1,046 · 댓글 25 · 리포스트 89 · 공유 933.\n[참고] 인스타그램 웹은 릴스 음성 자막을 제공하지 않아, 실제 확인 가능한 캡션·화면 텍스트까지만 기록했습니다. 음성 대본은 원본 계정에서 직접 확인이 필요합니다.",
+    "adapt": "티 안 나게 예뻐지는 시술, 저는 딱 네 가지만 봅니다.\n첫 번째 기준은 '다음 날 일상'이에요. 티가 나는 시술은 대부분 붓기·멍·각질이 남는 시술입니다. 중요한 일정이 있는 주에 할 건지부터 정하세요.\n두 번째는 고민의 위치예요. 색이면 색, 결이면 결, 처짐이면 처짐. 같은 얼굴이라도 고민이 다르면 맞는 시술이 완전히 달라집니다.\n세 번째는 유지 기간이에요. 두 달 만에 돌아오는 걸 비싸게 한 번 하는 것보다, 약하게 여러 번이 결과가 오래 갑니다.\n네 번째는 상담에서 '안 했을 때랑 뭐가 달라지냐'를 꼭 물어보세요. 이걸 물으면 과한 시술이 자연스럽게 걸러집니다.\n이 네 가지만 들고 가도 상담에서 안 흔들려요.",
+    "formatTag": "순위·티어표"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "pDpeHorkvwY",
+    "title": "침대 네비게이션 작동 #수면교육 #수면의식 #분리수면",
+    "account": "곽윤철 아이 연구소",
+    "followers": "구독자 13만",
+    "views": "90.3만회",
+    "date": "2026-11-05",
+    "badge": "조회수 90만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 부모와 대화 형식",
+    "hook": "아이 재울 때 방에 데려다주지 마세요. 스스로 길을 찾게 하는 게 수면교육의 시작입니다.",
+    "original": "잠잘 시간이 된 아이를 방에 데리고 들어가지 않는다. 보호자가 먼저 방 쪽으로 가서 커튼을 다 열어 방을 보여주고, 아이는 그냥 둔다. 그러면 아이가 그쪽으로 걸어온다. 자기가 자는 곳에 가는 길을 알게 하는 것이다. 이렇게 하면 걸을 수 있는 아이는 피곤할 때 스스로 방에 들어와 가만히 있는 상황도 생긴다. 나갈 때는 방에 인사하고, 거실 물건에도 잘 놀아줘서 고맙다고 말한 뒤 문을 닫는다. 아이가 보는 앞에서 인사하고 닫아준다.",
+    "adapt": "아이 재울 때 안방까지 업고 들어가시죠? 그거 안 해도 돼요.\n먼저 방으로 가서 커튼을 활짝 열어 보여주세요. 그리고 아이는 그냥 두세요. 그럼 애가 그쪽으로 걸어옵니다. 자는 자리로 가는 길을 스스로 알게 되는 거예요.\n걸음마 때부터 이렇게 해두면, 피곤하면 알아서 방에 들어가 기다려요. 그때 진짜 신기합니다.\n나올 때는 아이 보는 앞에서 문 닫으면서 인사해 주세요. 갑자기 사라지는 게 아니라는 걸 알려주는 거예요.\n재우는 기술보다 길을 알려주는 게 오래 갑니다.",
+    "formatTag": "오해 바로잡기",
+    "thumbnail": "https://i.ytimg.com/vi/pDpeHorkvwY/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "SaBuwEzgMGg",
+    "title": "수분크림 계속 바르는데도 건조한 사람들 필수시청!",
+    "account": "박경열의 피부상담소",
+    "followers": "구독자 37.4만",
+    "views": "10.7만회",
+    "date": "2026-10-17",
+    "badge": "조회수 10만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "수분크림 계속 바르는데도 당기면요, 채우는 순서가 틀린 겁니다. 밑빠진 독에 물 붓고 있는 거예요.",
+    "original": "이걸 먼저 안 하면 밑 빠진 독에 물 붓는 것이다. 피부가 건조하다고 하면 대부분 수분을 채울 생각부터 한다. 수분크림을 수시로 덧바르고 미스트를 하루에 열 번 뿌리고 물도 2리터씩 챙겨 마신다. 그런데 조금만 지나면 다시 바싹 당긴다. 겉으로 보면 피부가 좋고 탱글탱글해 보이는데, 물어보면 매일 얼굴이 당기고 찢어질 것 같다고 한다. 이런 경우를 속건조라고 한다. 겉은 촉촉해 보이는데 속은 건조한 이유는, 채우기만 해서는 건조함이 잡히지 않기 때문이다. 핵심은 피부 안의 수분이 빠져나가는 걸 막는 것, 지키는 게 먼저고 채우는 게 그다음이다. 수분을 가두려면 피부 장벽이 튼튼해야 한다. 장벽은 각질 세포와 세포간 지질로 이뤄져 있는데, 벽돌로 된 벽을 생각하면 된다. 각질 세포가 벽돌이고 그 사이를 세포간 지질이 시멘트처럼 채운다. 시멘트가 망가지면 벽돌 사이에 틈이 생기고, 그 틈으로 수분이 바깥으로 빠져나간다. 수분이 빠져나가면 건조해지는 건 물론이고 바깥 이물질이 많이 들어와 피부 안쪽에 염증이 생긴다. 그래서 피부과 의사들이 장벽 복구가 먼저라고 강조하는 것이다.",
+    "adapt": "수분크림 열 번 바르고 미스트 뿌리고 물 2리터 마셔도 얼굴이 당기죠? 그게 속건조예요.\n겉은 촉촉해 보이는데 속은 건조한 거예요. 채우기만 하니까 아무리 부어도 밑 빠진 독이에요.\n순서를 바꾸세요. 지키는 게 먼저, 채우는 게 그다음입니다.\n피부 장벽을 벽돌벽이라고 생각해 보세요. 각질 세포가 벽돌이고, 사이를 채우는 시멘트가 세포간 지질이에요. 이 시멘트가 망가지면 벽돌 사이로 수분이 줄줄 새요. 그 틈으로 이물질까지 들어와서 염증이 생기고요.\n크림만 붓지 말고 장벽부터 세우세요. 그다음에 수분 채우면 안 당깁니다.",
+    "formatTag": "주기·순서 가이드",
+    "thumbnail": "https://i.ytimg.com/vi/SaBuwEzgMGg/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "ljCYchNcoVU",
+    "title": "4,50대 필수 시술 추천 TOP3",
+    "account": "일타의사 박영진",
+    "followers": "구독자 22.8만",
+    "views": "6.1만회",
+    "date": "2026-10-06",
+    "badge": "조회수 6만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "40대 50대 고민은 결국 처짐이에요. 해결 순서는 레이저 리프팅, 콜라겐 부스터, 실리프팅입니다.",
+    "original": "40대, 50대에 가장 고민하는 게 처짐이다. 처짐을 해결하는 첫 번째는 레이저 리프팅이다. 요즘 레이저가 워낙 잘 나와서 통증이 없는 레이저가 많고 다운타임이 거의 없어 일상으로 바로 돌아갈 수 있다. 대신 단점은 나이가 들수록 효과가 떨어진다는 것. 콜라겐을 만드는 공장이 가동을 안 하기 때문이다. 그래서 필요한 게 콜라겐 부스터다. 콜라겐을 만들어주는 역할도 하고 콜라겐 공장을 가동시킨다. 콜라겐 부스터를 하면 효과가 훨씬 증가한다. 여기에 하나 더해서 실리프팅을 하면 하자마자 효과가 확 나고 10년은 젊어질 수 있다. 피부는 기억하려는 습성이 있어서 실리프팅으로 당겨 놓은 상태에서 콜라겐 부스터를 병행하면 그 효과가 더 강해진다. 그래서 노화를 억제하는 효과가 있다.",
+    "adapt": "마흔 넘으면 고민이 딱 하나로 모여요. 처짐이요.\n첫 번째는 레이저 리프팅. 요즘은 아프지도 않고 다운타임도 거의 없어서 바로 일상 복귀돼요. 대신 나이 들수록 효과가 떨어져요. 콜라겐 만드는 공장이 문을 닫아서요.\n그래서 두 번째, 콜라겐 부스터. 공장을 다시 돌리는 겁니다. 레이저만 할 때보다 효과가 확 올라가요.\n세 번째가 실리프팅. 당장 효과가 보이고, 피부가 당겨진 상태를 기억하는 습성이 있어서 콜라겐 부스터랑 같이 하면 효과가 더 오래갑니다.\n셋 중에 뭘 먼저 할지는 처짐 정도 보고 정하세요. 순서만 맞춰도 결과가 달라집니다.",
+    "formatTag": "순위·티어표",
+    "thumbnail": "https://i.ytimg.com/vi/ljCYchNcoVU/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "euCS5-4R9Rc",
+    "title": "스킨보톡스+리쥬란 부작용 걱정된다면⁉️",
+    "account": "의사언니 정재은",
+    "followers": "구독자 5.83만",
+    "views": "11.4만회",
+    "date": "2026-09-30",
+    "badge": "조회수 11만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 셀프 시술 화면",
+    "hook": "스킨보톡스 자주 맞으면서 내성 걱정된다면, 브랜드부터 바꾸기 전에 주기부터 보세요.",
+    "original": "시술 전에 마취 크림을 꼼꼼히 바르고 시작한다. 오늘은 미간과 스킨보톡스를 같이 한다. 스킨보톡스를 주기적으로 자주 맞는 사람이라면 내성 부담을 조금이라도 낮추려고 수입사를 선택하는 편이다. 스킨보톡스는 보통 3개월 주기로 1년에 세 번 정도 맞으면 적당하고, 적정 주기를 지키는 게 내성 예방의 핵심이다. 리쥬란은 피부 장벽이 약한 편이라 피부가 좋지 않을 때 자주 간격을 두고 맞힌다. 리쥬란을 하는 이유는 피부 재생이 빨라지는 걸 느꼈기 때문이다. 피부염이 있는 사람, 장벽이 약한 사람, 잔주름이 걱정되는 사람이 맞으면 피부가 더 건강하고 튼튼해지는 걸 느낄 수 있다.",
+    "adapt": "스킨보톡스 맞을 때 내성 걱정부터 하시는 분들 많죠. 순서가 있어요.\n자주 맞는 분이면 내성 부담을 낮추려고 다른 수입사로 바꾸는 방법이 있어요. 근데 그전에 주기를 먼저 보세요. 3개월에 한 번, 1년에 세 번이면 적당해요. 이 주기를 안 지키는 게 내성의 진짜 원인이거든요.\n리쥬란은 피부 장벽 약한 분, 피부염 있는 분, 잔주름 고민인 분들한테 잘 맞아요. 재생이 빨라지는 게 느껴집니다.\n시술 전에 마취 크림 꼼꼼히 바르는 것도 잊지 마세요. 아픈 게 무서우면 시술 자체를 피하게 되니까요.",
+    "formatTag": "주기·순서 가이드",
+    "thumbnail": "https://i.ytimg.com/vi/euCS5-4R9Rc/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "NmMXW99QZ4I",
+    "title": "리프팅과 같이하면 효과 두 배? 무조건 지방흡입",
+    "account": "강남 신사 안면거상 리프팅 리팅",
+    "followers": "구독자 10.6만",
+    "views": "11.2만회",
+    "date": "2026-09-15",
+    "badge": "조회수 11만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 병원 배경 설명",
+    "hook": "리프팅이랑 같이 하면 효과 두 배 되는 수술, 저는 무조건 지방이라고 봅니다.",
+    "original": "리프팅에서 함께하면 좋은 수술은 무조건 지방이다. 리팅 성형외과의 미니안면거상은 안쪽에 있는 지방을 빼기도 하지만, 안쪽의 연부 조직을 재배치해서 얼굴을 가볍게 만든다. 가벼워진 상태에서 리프팅을 하면 똑같은 힘으로 당겨도 얼굴이 훨씬 더 많이 올라온다. 안면거상과 함께했을 때 가장 좋은 수술은 미니안면거상이다.",
+    "adapt": "리프팅만 열심히 해도 얼굴이 안 올라오는 분들 있죠. 그건 살이 무거워서예요.\n리프팅이랑 같이 하면 효과가 두 배 되는 수술, 저는 무조건 지방이라고 봅니다.\n미니안면거상은 안쪽 지방을 빼는 것도 있지만, 연부 조직을 다시 배치해서 얼굴 자체를 가볍게 만들어요. 무게가 빠지면 같은 힘으로 당겨도 훨씬 더 올라옵니다.\n순서가 중요한 게, 살 먼저 빼고 리프팅을 해야 결과가 남아요. 반대로 하면 들인 돈만큼 못 봅니다.\n내 얼굴에 살이 많은 편인지부터 보세요. 그게 시작입니다.",
+    "formatTag": "솔직 고백·업계 비밀",
+    "thumbnail": "https://i.ytimg.com/vi/NmMXW99QZ4I/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "1Zx9VFpCCc0",
+    "title": "얼굴 하얘지는 신비의 약 3가지",
+    "account": "피부는 성현철",
+    "followers": "구독자 26.1만",
+    "views": "130.6만회",
+    "date": "2026-09-12",
+    "badge": "조회수 130만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "얼굴 하얘지는 약, 약국에서 살 수 있는 것부터 병원 처방까지 딱 세 개입니다. 근데 이 셋은 완전히 다릅니다.",
+    "original": "얼굴 하얘지는 바르는 약은 이것만 알면 된다. 첫 번째는 멜라토닝 크림. 약국에서 처방전 없이 살 수 있는 일반의약품이고 색소를 줄여주는 히드로키논 2%가 들어 있어 자극이 아주 적다. 한 튜브에 1만 원 중후반이고, 피부가 민감한 사람이나 색소 치료 입문용으로 딱이다. 두 번째는 멜라노사 크림. 이것도 처방전 없이 약국에서 살 수 있는데 히드로키논이 4%로 멜라토닝보다 두 배 세다. 유명한 도미나 크림과 성분이 같다고 보면 된다. 2만 원 안팎이고 짙은 기미나 잡티에 콕콕 찍어 바르기 좋다. 세 번째는 멜라논 크림. 이건 일종의 강력한 치료로, 히드로키논이 무려 5% 들어가고 이미 생긴 색소를 밖으로 밀어내는 비타민 A 성분과 자극을 줄여주는 성분까지 세 가지가 합쳐져 있다. 다만 전문의약품이라 병원 처방이 있어야 하고, 센 만큼 부작용 위험도 있어 진짜 고질적인 기미 치료 때만 짧게 써야 한다. 정리하면 민감한 피부는 멜라토닝, 짙은 잡티 집중 케어는 멜라노사, 병원 처방받는 강한 효과는 멜라논이다.",
+    "adapt": "얼굴 하얘지는 약, 약국에서 살 수 있는 것부터 병원 처방까지 딱 세 개만 아시면 돼요.\n첫 번째 멜라토닝. 처방전 없이 사고, 히드로키논 2%라 자극이 적어요. 피부 예민한 분이나 색소 치료 처음 시작할 때 딱입니다. 만 원대 중반이면 끝나요.\n두 번째 멜라노사. 히드로키논 4%로 두 배 세요. 도미나 크림이랑 성분이 같아요. 짙은 잡티에 콕콕 찍어 바르세요. 2만 원 안팎입니다.\n세 번째는 멜라논. 5%에 비타민A까지 붙은 전문의약품이라 병원 처방이 필요해요. 센 만큼 부작용 위험도 있으니까 고질적인 기미에만 짧게 쓰세요.\n내 피부가 어디쯤인지부터 보고 고르면 돈 덜 버립니다.",
+    "formatTag": "제품 추천·평가",
+    "thumbnail": "https://i.ytimg.com/vi/1Zx9VFpCCc0/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "cVccyX_qMeM",
+    "title": "안면거상 부작용 무조건 겪습니다",
+    "account": "박경열의 피부상담소",
+    "followers": "구독자 37.4만",
+    "views": "7.6만회",
+    "date": "2026-09-12",
+    "badge": "조회수 7만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "볼륨감 있는 분이 안면거상부터 하면, 저는 무조건 후회한다고 말립니다.",
+    "original": "이런 분들은 진짜 하면 안 된다. 얼굴에 볼륨감이 많은 분들은 개인적으로 거상부터 하면 무조건 후회한다고 생각한다. 볼륨이 많으면 무게감 때문에 잘 올라가지도 않고, 타고 나서도 무게 때문에 더 빨리 내려앉는다. 이런 분들이 거상을 먼저 선택하면 잘못된 선택이 될 가능성이 높다. 안면거상의 대표적인 부작용은 옆라인에 절개 흉터가 크게 생기는 것이다. 거상은 헤어라인부터 귀 앞, 귀 뒤, 목 라인까지 피부를 절개하고 SMAS층을 당겨 봉합한다. 피부를 당겨 봉합하면 원래대로 돌아가려는 힘과 중력 때문에 당기는 힘, 즉 장력이 걸린다. 장력이 세면 셀수록 흉터가 많이 생긴다. 피부가 아직 탱탱할 때 거상해서 흉터가 남는 분들이 생각보다 많다. 실제로 거상한 분들은 머리를 내려 라인을 가리거나 머리에 올리는 경우가 꽤 많고, 화장으로도 안 가려진다. 수술 후에는 피부 아래 박리된 조직이 회복되면서 안쪽에 유착과 섬유화를 만든다. 안쪽이 유착되고 섬유화되어 있으면 다음 재수술이 굉장히 까다로워진다. 유지가 끝나 재수술을 해야 할 때 훨씬 어려운 수술이 된다. 흉터만 따로 치료하는 병원도 있을 정도니 부작용을 반드시 고려해야 한다.",
+    "adapt": "안면거상 상담 오기 전에 이거 하나만 확인하세요. 볼륨감입니다.\n얼굴에 볼륨 많은 분들이 거상부터 하면 저는 말려요. 무게 때문에 잘 올라가지도 않고, 올라가도 빨리 내려앉거든요.\n그리고 대표 부작용이 옆라인 절개 흉터예요. 헤어라인부터 귀 앞, 귀 뒤, 목까지 열고 SMAS층을 당겨서 봉합하니까 장력이 걸릴 수밖에 없어요. 장력이 셀수록 흉터가 커집니다.\n머리로 가리고 다니는 분들 생각보다 많아요. 화장으로도 안 가려져요. 안쪽에 유착까지 생기면 재수술은 더 어려워집니다.\n수술 이름보다 내 얼굴에 맞는 순서가 먼저예요.",
+    "formatTag": "솔직 고백·업계 비밀",
+    "thumbnail": "https://i.ytimg.com/vi/cVccyX_qMeM/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "cwDQHPibm7A",
+    "title": "올리브영 세일하면 ‘이거’만 쟁여오세요",
+    "account": "피부는 성현철",
+    "followers": "구독자 26.1만",
+    "views": "9.7만회",
+    "date": "2026-09-01",
+    "badge": "조회수 9만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "올리브영 세일에 이거 안 사면 손해예요. 근데 그냥 바르면 열 명 중 여덟 명은 뒤집어집니다.",
+    "original": "올리브영 세일할 때 이거 안 사면 손해다. 레티놀인데 가격이 말이 안 된다. 피부는 28일마다 새살이 나오는데 나이가 들면 그 속도가 뚝 떨어진다. 죽은 각질이 제때 떨어져 나가지 않고 얼굴에 붙어 있어서 피부가 칙칙해지고 기미도 더 진해 보인다. 레티놀이 이 턴오버 주기를 줄여줘서 잔주름, 모공, 색소 전체적으로 도움을 준다. 아주 좋은 성분인데 치명적인 단점이 있다. 그냥 쓰면 열에 여덟아홉은 뒤집어진다. 처음에는 호두알만큼 조금만 쓰고 천천히 양을 늘려야 한다. 절대 낮에 바르면 안 되고 밤에만 발라야 한다. 제품은 얼굴 전체에 바르는 크림이고, 레티놀을 순하게 잡아 반 정도만 들어가 있다. 얼굴 전체에 얇게 바르라는 뜻이다. 피부가 예민하면 이보다 훨씬 적은 양을 귀 뒤쪽에 며칠 발라 테스트해 보고 괜찮으면 얼굴에 바르는 걸 추천한다.",
+    "adapt": "올리브영 세일할 때 레티놀은 쟁여두세요. 가격이 말이 안 돼요.\n피부는 28일마다 새살이 나오는데, 나이 들면 그 속도가 뚝 떨어져요. 죽은 각질이 붙어 있어서 칙칙하고 기미도 진해 보이고요. 레티놀이 그 주기를 앞당겨줍니다.\n근데 치명적인 단점이 있어요. 그냥 바르면 열 명 중 여덟 명은 뒤집어져요.\n처음엔 호두알만큼만, 천천히 늘리세요. 낮에는 절대 금지, 밤에만 바릅니다. 예민한 피부면 귀 뒤에 며칠 테스트부터 하세요.\n좋은 성분은 셈을 잘못하면 독이 됩니다.",
+    "formatTag": "제품 추천·평가",
+    "thumbnail": "https://i.ytimg.com/vi/cwDQHPibm7A/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "XqqRWkk2RGc",
+    "title": "올리브영 필수템 BEST5",
+    "account": "피부는 성현철",
+    "followers": "구독자 26.1만",
+    "views": "75.3만회",
+    "date": "2026-08-30",
+    "badge": "조회수 75만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "올리브영 세일할 때 뭘 사야 하냐는 질문, 저는 이 다섯 개만 사라고 합니다.",
+    "original": "올리브영 세일할 때 사두면 좋은 화장품 다섯 가지. 클렌징은 오일. 메이크업과 노폐물을 녹여서 안고 있다가 물이 닿는 순간 유화되면서 씻겨 내려가기 때문에 씻고 나면 밀끈거리는 게 덜 남는다. 수분 앰플은 히알루론산이 주인공인 제품 두 개를 권한다. 히알루론산도 입자 크기가 다 다른데, 크기를 다섯 가지로 섞어 층층이 채우는 설계와 아주 작은 입자 하나만 순도를 높여 넣은 제품으로 나뉜다. 건성은 작은 입자 쪽이 낫다. 보습제는 층층이 포개진 구조를 살린 크림. 성분만 넣는 게 아니라 쌓이는 순서와 모양까지 맞춘 것이라 장벽이 약하거나 건조한 사람에게 잘 맞는다. 레티놀은 턴오버 주기를 줄여 잔주름, 모공, 색소까지 두루 도움을 준다. 이번엔 레티놀에 마데카소사이드 성분 크림을 묶어 장벽 강화와 진정까지 챙기라고 한다. 선크림은 발림성이 좋은 제품. 성분에 수액 성분이 들어가 건조한 피부가 답답하지 않다.",
+    "adapt": "올리브영 세일 때 뭐 살지 고민되죠. 다섯 개만 기억하세요.\n클렌징은 오일. 메이크업이랑 노폐물을 녹였다가 물 닿으면 씻겨 나가서 밀끈거림이 덜해요.\n수분 앰플은 히알루론산인데, 입자 크기를 다섯 가지 섞은 건 층층이 채우는 용이고, 아주 작은 입자만 순도 높인 건 속까지 채우는 용이에요. 건성이면 작은 입자 쪽으로 가세요.\n보습 크림은 쌓이는 순서까지 설계한 제품, 장벽 약한 분한테 잘 맞아요. 레티놀은 턴오버를 앞당겨서 잔주름·모공·색소에 다 도움이 되고, 같이 넣은 진정 크림이 장벽을 받쳐줍니다.\n선크림은 발림성 보세요. 아무리 좋은 성분도 안 발라지면 끝이에요.",
+    "formatTag": "순위·티어표",
+    "thumbnail": "https://i.ytimg.com/vi/XqqRWkk2RGc/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "fzZWXF8kL1g",
+    "title": "색소침착 없애려면 이 3개부터 꼭 바르세요",
+    "account": "박경열의 피부상담소",
+    "followers": "구독자 37.4만",
+    "views": "11.1만회",
+    "date": "2026-08-30",
+    "badge": "조회수 11만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "병원 갈 필요 없어요. 얼굴 하얘지는 성분 딱 세 개, 이 순서대로 바르면 됩니다.",
+    "original": "병원까지 갈 필요 없다. 피부 하얘지는 미백 성분으로 항상 꼽히는 게 비타민 A 레티놀, 비타민 B3 나이아신아마이드, 비타민 C 이렇게 세 가지다. 색소 침착에도 이 셋을 발라주면 확실히 효과가 좋다. 비타민 C는 피부 깊은 곳에서 멜라닌을 만드는 색소 세포, 공장의 스위치를 내리는 역할을 한다. 공장이 멈추면 색소가 덜 생기니 모든 미백의 시작은 비타민 C다. 다음은 비타민 B3 나이아신아마이드. 비타민 C로 공장을 껐어도 이미 만들어진 색소가 있는데, 이게 피부 겉으로 올라오려는 이동을 막아준다. 마지막 레티놀은 각질층에 자리 잡은 색소를 각질 턴오버를 촉진해 바깥으로 빨리 버려지게 한다. 색소 낀 겉피부를 밀어내는 지우개라고 보면 된다.",
+    "adapt": "색소침착 없애겠다고 비싼 앰플 찾기 전에, 성분 세 개만 보세요.\n시작은 비타민C. 피부 깊은 데서 멜라닌 만드는 색소 세포의 스위치를 내려버려요. 공장이 멈추면 색소가 덜 생기죠.\n그다음 나이아신아마이드. 공장은 껐어도 이미 만들어진 색소가 있잖아요. 이게 겉으로 올라오는 걸 막아줘요.\n마지막 레티놀. 각질이 28일 주기로 밀려 나오는데, 그 턴오버를 빨라지게 해서 색소를 빨리 버려줘요. 겉피부를 미는 지우개인 셈이에요.\n이 셋은 같이 발라야 순서가 맞아요. 하나만 쓰면 반쪽입니다.",
+    "formatTag": "주기·순서 가이드",
+    "thumbnail": "https://i.ytimg.com/vi/fzZWXF8kL1g/oar2.jpg"
+  },
+  {
+    "category": "beauty",
+    "platform": "youtube",
+    "youtubeId": "edM-aBRKgwc",
+    "title": "얼룩덜룩한 생얼 환하게 만드는 3가지 원칙",
+    "account": "박경열의 피부상담소",
+    "followers": "구독자 37.4만",
+    "views": "20.4만회",
+    "date": "2026-08-29",
+    "badge": "조회수 20만+",
+    "badgeKind": "outlier",
+    "solo": "ok",
+    "soloLabel": "혼자 촬영 ⭕ 정면 토크",
+    "hook": "색소 침착만 없어도 생얼이 두 배는 깨끗해 보입니다. 치료에 중요한 건 딱 세 가지예요.",
+    "original": "이 세 가지만 지키면 생얼이 두 배는 깨끗해진다. 색소 침착 치료에서 가장 중요한 것도 역시 세 가지다. 첫째, 염증 줄이기. 염증이 지나간 자리에 색소 침착이 생기고 염증이 심할수록 색소가 많이 생긴다. 최대한 염증을 빨리 없애는 게 중요하고, 보습도 꼭 말하고 싶다. 색소 침착 부위는 수시로 보습제를 발라 잘 관리해야 한다. 둘째, 자극 줄이기. 마찰을 줄여야 한다. 각질이 많은 것 같아 필링을 하거나 때타월로 뻑뻑 문지르는 분들이 있는데, 피부는 자극을 받으면 스스로를 지키려고 색소를 더 많이 만든다. 세게 문지르면 장벽도 망가지고 색소 세포를 자극해서 색소 침착이 더 진해지고 넓어진다. 마지막은 자외선 차단. 피부가 재생되는 동안 계속 자외선을 씌우면 멜라닌이 더 많아진다. 나한테 맞는 선크림을 찾아 제대로 된 방법으로 매일 바르는 게 제일 좋다.",
+    "adapt": "얼굴이 얼룩덜룩한 게 고민이면, 치료보다 이 세 가지부터 지키세요.\n첫째, 염증 줄이기. 염증 지나간 자리에 색소가 생겨요. 염증이 심할수록 더 진해지니까 빨리 가라앉히고, 그 부위는 수시로 보습해 주세요.\n둘째, 자극 줄이기. 때타월로 뻑뻑 밀거나 필링 자주 하는 분들 있잖아요. 피부는 자극 받으면 자기를 지키려고 색소를 더 만들어요. 문지를수록 진해지고 넓어집니다.\n셋째, 자외선 차단. 재생되는 동안 계속 쬐면 멜라닌이 더 쌓여요.\n이 셋만 해도 생얼이 달라 보여요. 비싼 시술보다 순서가 먼저예요.",
+    "formatTag": "셀프 체크",
+    "thumbnail": "https://i.ytimg.com/vi/edM-aBRKgwc/oar2.jpg"
+  },
+  {
+    "category": "parenting",
+    "platform": "youtube",
+    "youtubeId": "2VqXxBmmhyU",
+    "title": "의외로 모르는 아기가 입원하는 이유",
+    "account": "육아는 템빨",
+    "followers": "구독자 2.36만",
+    "views": "59.5만회",
+    "date": "2026-05-08",
+    "badge": "조회수 59만+",
+    "badgeKind": "outlier",
+    "solo": "edit",
+    "soloLabel": "혼자 촬영 🟡 자막형",
+    "hook": "잘 놀던 아기가 갑자기 토하고 설사하면, 밥 잘못 먹은 게 아닐 수 있어요.",
+    "original": "평소처럼 잘 놀던 아이가 갑자기 토하기 시작하고 몇 시간 뒤 설사가 시작돼 병원에서 약을 받고 돌아왔는데, 갑자기 경련을 일으켜 구급차를 타고 대학병원에 입원했다. 원인을 몰라 피검사, 수면검사까지 했는데 결과는 예상 못 한 노로바이러스였다. 생굴을 먹어야 걸리는 줄 알았는데 그게 아니었다. 아이는 몸이 작아서 구토와 설사 몇 번만 반복해도 수분이 순식간에 빠져나가고 전해질 농도가 망가진다. 나트륨, 칼륨이 부족해지면서 경련까지 올 수 있다. 노로바이러스는 사람끼리도 잘 옮고, 면역력이 약한 아기는 어른보다 취약하다. 키즈카페나 어린이집에서도 많이 걸리고, 익히지 않은 채소에 묻어 있다가 먹는 순간 걸리기도 한다. 알코올 소독은 효과가 별로라 손 씻기로 바이러스를 씻어내는 게 중요하다. 이미 걸렸다면 탈수가 오지 않게 유제품은 피하고 조금씩 수분을 보충해주고, 심한 경우에는 수액 치료를 받아야 한다.",
+    "adapt": "잘 놀던 아기가 갑자기 토하고 설사하면, 그거 밥 잘못 먹은 게 아닐 수 있어요.\n저는 그렇게 병원 갔다가 몇 시간 뒤 경련해서 구급차 탔어요. 검사해보니 노로바이러스였고요. 생굴 안 먹어도 걸립니다.\n아기는 몸이 작아서 토하고 설사 몇 번만 해도 수분이 순식간에 빠져나가요. 전해질까지 무너지면 경련이 옵니다.\n노로는 사람끼리 잘 옮고, 알코올 소독은 잘 안 들어요. 손 씻기가 답이에요. 어린이집이나 키즈카페에서 특히요.\n이미 걸렸으면 유제품 피하고 조금씩 물 먹이고, 심하면 수액 받으세요. 토하는 거 대수롭지 않게 보지 마세요.",
+    "formatTag": "오해 바로잡기",
+    "thumbnail": "https://i.ytimg.com/vi/2VqXxBmmhyU/oar2.jpg"
+  }
+];
+
+    const state = { category: "beauty", platform: "all", soloOnly: false, query: "" };
     const grid = document.getElementById("cardGrid");
+    const resultLine = document.getElementById("resultLine");
 
-    // 클릭하면 그 자리에서 원본 영상 재생 (유튜브 임베드 · 인스타 릴스 임베드)
-    function playEmbed(el, src) {
-      el.innerHTML = `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe>`;
-    }
-
-    function renderMedia(item) {
-      if (item.platform === "youtube" && item.youtubeId && !item.embedBlocked) {
-        const thumb = item.thumbnail || `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`;
-        return `
-          <div class="media-box" onclick="playEmbed(this, 'https://www.youtube.com/embed/${item.youtubeId}?autoplay=1')" style="cursor:pointer;">
-            <img src="${thumb}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; display:block;" />
-            <div style="position:absolute; inset:0; background:rgba(0,0,0,0.28); display:flex; align-items:center; justify-content:center;">
-              <div class="play-pill">▶ 쇼츠 바로 재생</div>
-            </div>
-          </div>
-        `;
-      }
-      if (item.platform === "insta" && item.instaEmbed) {
-        return `
-          <div class="media-box" style="background:#fff;">
-            <iframe src="${item.instaEmbed}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe>
-          </div>
-        `;
-      }
-      if (item.thumbnail) {
-        return `
-          <div class="media-box">
-            <a href="${item.url}" target="_blank" rel="noopener" style="display:block; width:100%; height:100%; position:relative;">
-              <img src="${item.thumbnail}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%); display:flex; align-items:flex-end; justify-content:center; padding:14px;">
-                <div class="play-pill">${item.mediaLabel || "▶ 원본 영상 바로 보기"}</div>
-              </div>
-            </a>
-          </div>
-        `;
-      }
-      return `
-        <div class="media-box">
-          <a class="media-placeholder" href="${item.url}" target="_blank" rel="noopener">
-            <div style="font-size:12px; opacity:0.85;">${item.account} · ${item.date}</div>
-            <div class="play-pill">▶ 원본 영상 바로 보기</div>
-            <div style="font-size:13px; font-weight:700;">"${item.hook}"</div>
-          </a>
-        </div>
-      `;
-    }
-
-    // 조회수 문자열("130.6만회", "301.1만회 (구독자 대비 0.4배)")을 숫자로
+    /* 조회수 문자열("130.6만회", "301.1만회 (구독자 대비 0.4배)")을 숫자로 */
     function viewsNum(v) {
       const s = String(v || "");
       const m = s.match(/[0-9]+(?:\.[0-9]+)?/);
@@ -1106,62 +1457,230 @@
       return n;
     }
 
-    // 기본 정렬: 최신 게시일순(date 내림차순), 같은 날짜는 조회수 내림차순
+    /* 카드 위 짧은 표기: 7.1만회 -> 7.1만 */
+    function shortViews(v) {
+      const s = String(v || "");
+      const m = s.match(/[0-9]+(?:\.[0-9]+)?/);
+      if (!m) return s;
+      if (s.includes("억")) return m[0] + "억";
+      if (s.includes("만")) return m[0] + "만";
+      if (s.includes("천")) return m[0] + "천";
+      return m[0];
+    }
+
+    /* 2026-11-28 -> 26.11.28 */
+    function shortDate(d) {
+      const p = String(d || "").split("-");
+      return p.length === 3 ? p[0].slice(2) + "." + p[1] + "." + p[2] : String(d || "");
+    }
+
+    /* 기본 정렬: 최신 게시일순(date 내림차순), 같은 날짜는 조회수 내림차순 */
     function byNewest(a, b) {
       if (a.date !== b.date) return String(b.date || "").localeCompare(String(a.date || ""));
       return viewsNum(b.views) - viewsNum(a.views);
     }
 
-    function render() {
-      const filtered = ITEMS.filter(item => {
-        if (item.category !== state.category) return false;
-        if (state.platform !== "all" && item.platform !== state.platform) return false;
-        if (state.soloOnly && item.solo !== "ok") return false;
-        if (state.query) {
-          const q = state.query.toLowerCase();
-          if (!(item.title + " " + item.hook + " " + item.original + " " + item.adapt).toLowerCase().includes(q)) return false;
-        }
-        return true;
-      }).slice().sort(byNewest);
-
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          ${renderMedia(item)}
-          <div class="card-body">
-            <div class="badge-row">
-              <span class="badge ${item.platform}">${item.platform === "insta" ? "인스타 릴스" : "유튜브 쇼츠"}</span>
-              ${item.badge ? `<span class="badge ${item.badgeKind || "outlier"}">${item.badge}</span>` : ""}
-              <span class="badge ${item.solo === "ok" ? "solo-ok" : "solo-edit"}">${item.soloLabel}</span>
-            </div>
-            <h3 class="card-title">${item.title}</h3>
-            <div class="meta">
-              <span>${item.account}</span>
-              <span>${item.views}</span>
-              ${item.followers ? `<span>${item.followers}</span>` : ""}
-              <span>${item.date}</span>
-            </div>
-
-            <div class="sec-box">
-              <div class="sec-label">⚡ 후킹멘트 (0~3초)</div>
-              <div class="sec-text">${item.hook}</div>
-            </div>
-
-            <div class="sec-box">
-              <div class="sec-label">📝 원본 대본</div>
-              <div class="sec-text">${item.original}</div>
-            </div>
-
-            <div class="sec-box adapt">
-              <div class="sec-label">🎬 아주 비슷하게 각색 (희주 님 버전)</div>
-              <div class="sec-text">${item.adapt}</div>
-            </div>
-
-            <a class="open-link" href="${item.url}" target="_blank" rel="noopener">원본 릴스/쇼츠 열기 ↗</a>
-          </div>
-        </article>
-      `).join("") || `<div style="color:var(--muted); padding:24px;">아직 조건에 맞는 원장님 영상이 올라오기 전이에요.</div>`;
+    function itemUrl(item) {
+      if (item.url) return item.url;
+      if (item.platform === "youtube" && item.youtubeId) return "https://www.youtube.com/shorts/" + item.youtubeId;
+      return "#";
     }
 
+    function formatTagOf(item) {
+      return item.formatTag || (item.category === "beauty" ? "질문에 답하기" : "살림·육아 꿀팁");
+    }
+
+    function shootTagOf(item) {
+      return item.solo === "ok" ? "혼자 촬영" : (item.shootTag || "편집 많이 필요");
+    }
+
+    function thumbInfo(item) {
+      if (item.thumbnail) return { src: item.thumbnail, fallback: null };
+      if (item.platform === "youtube" && item.youtubeId) {
+        return {
+          src: "https://i.ytimg.com/vi/" + item.youtubeId + "/oar2.jpg",
+          fallback: "https://i.ytimg.com/vi/" + item.youtubeId + "/hqdefault.jpg"
+        };
+      }
+      return null;
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function thumbHtml(item) {
+      const info = thumbInfo(item);
+      const badge = item.badge ? `<span class="badge">${esc(item.badge)}</span>` : "";
+      const plat = `<span class="plat">${item.platform === "insta" ? "릴스" : "쇼츠"}</span>`;
+      const foot = `<div class="thumb-foot"><span class="v">▶ ${esc(shortViews(item.views))}</span><span class="d">${esc(shortDate(item.date))}</span></div>`;
+
+      if (!info) {
+        return `<div class="thumb preview">
+            ${badge}${plat}
+            <div class="preview-inner">
+              <span class="preview-handle">${esc(item.account)}</span>
+              <p class="preview-hook">${esc(item.hook)}</p>
+            </div>
+            ${foot}
+          </div>`;
+      }
+
+      const onerr = info.fallback
+        ? ` onerror="this.onerror=null;this.src='${info.fallback}'"`
+        : ` onerror="this.style.visibility='hidden'"`;
+      return `<div class="thumb">
+          <img src="${info.src}" alt="${esc(item.title)}" loading="lazy"${onerr} />
+          ${badge}${plat}
+          ${foot}
+        </div>`;
+    }
+
+    function cardHtml(item, idx) {
+      const tags = `<span class="tag fmt">${esc(formatTagOf(item))}</span><span class="tag solo">${esc(shootTagOf(item))}</span>`;
+      return `<article class="card" role="button" tabindex="0" data-idx="${idx}" aria-label="${esc(item.title)} 상세 보기">
+          ${thumbHtml(item)}
+          <div class="card-body">
+            <h3 class="card-title">${esc(item.title)}</h3>
+            <p class="card-meta">${esc(item.account)}${item.followers ? " · " + esc(item.followers) : ""}</p>
+            <div class="tags">${tags}</div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const filtered = ITEMS
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (item.category !== state.category) return false;
+          if (state.platform !== "all" && item.platform !== state.platform) return false;
+          if (state.soloOnly && item.solo !== "ok") return false;
+          if (state.query) {
+            const q = state.query.toLowerCase();
+            const hay = [item.title, item.account, item.hook, item.original, item.adapt, formatTagOf(item)].join(" ");
+            if (!hay.toLowerCase().includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => byNewest(a.item, b.item));
+
+      grid.innerHTML = filtered.map(({ item, idx }) => cardHtml(item, idx)).join("") ||
+        `<div class="empty">조건에 맞는 영상이 아직 없어요. 필터를 바꿔보세요.</div>`;
+
+      const label = state.category === "beauty" ? "피부·미용·다이어트" : "육아·생활";
+      resultLine.textContent = `${label} ${filtered.length}편 · 최신 게시일순`;
+    }
+
+    /* ---------- 모달 ---------- */
+    const modal = document.getElementById("modal");
+    const mMedia = document.getElementById("mMedia");
+    const mTitle = document.getElementById("mTitle");
+    const mMeta = document.getElementById("mMeta");
+    const mEyebrow = document.getElementById("mEyebrow");
+    const mTags = document.getElementById("mTags");
+    const mHook = document.getElementById("mHook");
+    const mOriginal = document.getElementById("mOriginal");
+    const mAdapt = document.getElementById("mAdapt");
+    const mLink = document.getElementById("mLink");
+    const mCopy = document.getElementById("mCopy");
+    let openIdx = null;
+
+    function mediaHtml(item) {
+      const url = itemUrl(item);
+      if (item.platform === "youtube" && item.youtubeId && !item.embedBlocked) {
+        return `<iframe src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0"
+                  title="${esc(item.title)}"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen scrolling="no"></iframe>`;
+      }
+      if (item.platform === "youtube" && item.youtubeId && item.embedBlocked) {
+        return `<div class="media-blocked">
+            <div class="ph">이 채널은 임베드 재생을 막아뒀어요</div>
+            <div>아래 버튼으로 유튜브에서 바로 보실 수 있습니다.</div>
+            <a class="open-btn" href="${url}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
+          </div>`;
+      }
+      if (item.platform === "insta" && item.instaEmbed) {
+        return `<iframe src="${item.instaEmbed}" title="${esc(item.title)}"
+                  allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+                  allowfullscreen scrolling="no" loading="lazy"></iframe>`;
+      }
+      return `<div class="media-blocked">
+          <div class="ph">${esc(item.account)}</div>
+          <div>이 영상은 페이지 안에서 재생되지 않아요.</div>
+          <a class="open-btn" href="${url}" target="_blank" rel="noopener">▶ 원본 영상 열기</a>
+        </div>`;
+    }
+
+    function openModal(idx) {
+      const item = ITEMS[idx];
+      if (!item) return;
+      openIdx = idx;
+      mMedia.innerHTML = mediaHtml(item);
+      mEyebrow.textContent = `${item.platform === "insta" ? "인스타 릴스" : "유튜브 쇼츠"} · ${item.category === "beauty" ? "피부·미용·다이어트" : "육아·생활"} · ${item.date}`;
+      mTitle.textContent = item.title;
+      mMeta.textContent = [item.account, item.followers, item.views].filter(Boolean).join(" · ");
+      mTags.innerHTML = `<span class="tag fmt">${esc(formatTagOf(item))}</span><span class="tag solo">${esc(shootTagOf(item))}</span>`;
+      mHook.textContent = item.hook || "";
+      mOriginal.textContent = item.original || "";
+      mAdapt.textContent = item.adapt || "";
+      mLink.href = itemUrl(item);
+      mCopy.textContent = "복사";
+      mCopy.classList.remove("done");
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("mClose").focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      mMedia.innerHTML = "";
+      document.body.style.overflow = "";
+      openIdx = null;
+    }
+
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (card) openModal(Number(card.dataset.idx));
+    });
+
+    grid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".card");
+      if (card) { e.preventDefault(); openModal(Number(card.dataset.idx)); }
+    });
+
+    document.getElementById("mClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    mCopy.addEventListener("click", async () => {
+      if (openIdx === null) return;
+      const text = ITEMS[openIdx].adapt || "";
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      mCopy.textContent = ok ? "복사됨 ✓" : "복사 실패";
+      mCopy.classList.toggle("done", ok);
+      setTimeout(() => { mCopy.textContent = "복사"; mCopy.classList.remove("done"); }, 1600);
+    });
+
+    /* ---------- 필터 ---------- */
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1182,7 +1701,7 @@
 
     document.getElementById("soloToggle").addEventListener("click", (e) => {
       state.soloOnly = !state.soloOnly;
-      e.target.classList.toggle("active", state.soloOnly);
+      e.currentTarget.classList.toggle("active", state.soloOnly);
       render();
     });
 
@@ -1190,6 +1709,17 @@
       state.query = e.target.value.trim();
       render();
     });
+
+    /* ---------- 헤더 숫자 (데이터에서 계산) ---------- */
+    (function initHeader() {
+      const total = ITEMS.length;
+      const beauty = ITEMS.filter(i => i.category === "beauty").length;
+      const parenting = ITEMS.filter(i => i.category === "parenting").length;
+      document.getElementById("eyebrow").textContent = `병원·의원 & 육아·생활 아웃라이어 · 총 ${total}편`;
+      document.getElementById("legendPill").textContent = `조회수 5만+ ×${total}`;
+      document.getElementById("cntBeauty").textContent = beauty;
+      document.getElementById("cntParenting").textContent = parenting;
+    })();
 
     render();
   </script>
