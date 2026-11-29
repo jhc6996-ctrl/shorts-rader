@@ -864,6 +864,9 @@
     state.view = id;
     Array.prototype.slice.call(document.querySelectorAll(".tab")).forEach(function (t) {
       t.setAttribute("aria-selected", t.dataset.view === id ? "true" : "false");
+      if (t.dataset.view === id) {
+        try { t.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (e) {}
+      }
     });
     var office = document.getElementById("view-office");
     var part = document.getElementById("view-part");
