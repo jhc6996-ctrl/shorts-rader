@@ -1781,10 +1781,8 @@
     mMedia.addEventListener("click", (e) => {
       const btn = e.target.closest(".ig-play");
       if (!btn) return;
-      const isTikTok = btn.dataset.tiktok === "1";
       mMedia.innerHTML = `<iframe src="${btn.dataset.src}"
-        allow="autoplay; encrypted-media; picture-in-picture; clipboard-write${isTikTok ? "; fullscreen" : ""}"
-        ${isTikTok ? 'style="width:325px;max-width:100%;height:580px;border:0;"' : ""}
+        allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen"
         allowfullscreen scrolling="no"></iframe>`;
     });
 
