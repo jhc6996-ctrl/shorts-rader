@@ -1,0 +1,157 @@
+{
+  "snapshot": "2026-11-29",
+  "updated": "2026-11-29T19:00:00+09:00",
+  "title": "Jh Office",
+  "subtitle": "피클2 본부 · 5개 파트 가동 중",
+  "greeting": "Jh님, 오늘 챙길 5개 파트가 준비돼 있어요",
+  "greetingHighlight": "5개 파트",
+  "subGreeting": "지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.",
+  "chips": [
+    { "tone": "ok", "label": "가동 5파트" },
+    { "tone": "warn", "label": "마감 임박 1건" },
+    { "tone": "due", "label": "세이지스푼풀", "due": "2026-12-05" }
+  ],
+  "rooms": [
+    {
+      "id": "shorts",
+      "tab": "🎬 쇼츠",
+      "emoji": "🎬",
+      "name": "쇼츠 레이더",
+      "summary": "43편 · 최신 11-28",
+      "pin": { "x": 27, "y": 17 },
+      "stats": [
+        { "k": "총 수집", "v": "43편" },
+        { "k": "피부·미용", "v": "18편" },
+        { "k": "육아·생활", "v": "22편" },
+        { "k": "틱톡", "v": "3편" }
+      ],
+      "note": "피부·미용 18편 + 육아·생활 22편 + 틱톡 3건까지 반영을 마쳤어요. 가장 최근 업로드는 11-28입니다.",
+      "bullets": [
+        "틱톡은 '계정 평소 조회수 ×10' 룰로 3건만 담았어요",
+        "카드마다 후킹멘트 · 원본 대본 · 각색안이 함께 있어요",
+        "모니터 자리가 영상 파트 — 새 편이 들어오면 여기 숫자가 먼저 바뀝니다"
+      ],
+      "links": [
+        { "label": "쇼츠 레이더 열기", "url": "https://jhc6996-ctrl.github.io/shorts-rader/", "primary": true }
+      ]
+    },
+    {
+      "id": "blog",
+      "tab": "📝 블로그",
+      "emoji": "📝",
+      "name": "블로그·협찬",
+      "summary": "세이지스푼풀 D-6",
+      "pin": { "x": 22, "y": 80 },
+      "stats": [
+        { "k": "홈판 키워드", "v": "25편" },
+        { "k": "협찬 마감", "v": "D-6", "due": "2026-12-05" }
+      ],
+      "note": "세이지스푼풀 이유식 협찬 원고는 임시저장까지 끝났어요. 직접 촬영한 영상 1개를 첨부해 발행하고, 맘카페 댓글 2건에 링크를 전달하면 마무리됩니다.",
+      "bullets": [
+        "마감 2026-12-05 (토) — 오늘 기준 D-6",
+        "남은 일: 촬영 영상 1개 첨부 · 발행 · 맘카페 댓글 2건 링크 전달",
+        "홈판 키워드 25편은 사이트 블로그 탭에서 바로 볼 수 있어요"
+      ],
+      "links": [
+        { "label": "블로그 홈판 열기", "url": "https://jhc6996-ctrl.github.io/shorts-rader/blog/", "primary": true }
+      ]
+    },
+    {
+      "id": "instatoon",
+      "tab": "🎨 인스타툰",
+      "emoji": "🎨",
+      "name": "인스타툰",
+      "summary": "4세트 58종",
+      "pin": { "x": 76, "y": 78 },
+      "stats": [
+        { "k": "세트", "v": "4세트" },
+        { "k": "캐릭터", "v": "58종" },
+        { "k": "이번 신규", "v": "2세트" }
+      ],
+      "note": "통실 남자 16종 · 귀염 새포즈 16종을 새로 올려 총 4세트 58종이 준비돼 있어요.",
+      "bullets": [
+        "👦 통실 남자 16종 · 🧸 통실 귀염 16종",
+        "✨ 귀염 새포즈 16종 · 🤪 거친 B급 10종",
+        "이젤 자리가 그림 파트 — 세트를 고르고 바로 내려받으면 됩니다"
+      ],
+      "links": [
+        { "label": "인스타툰 열기", "url": "https://jhc6996-ctrl.github.io/shorts-rader/instatoon/", "primary": true }
+      ]
+    },
+    {
+      "id": "notion",
+      "tab": "📚 노션",
+      "emoji": "📚",
+      "name": "노션 리서치",
+      "summary": "ai 허브 · 코 실리프팅 도해",
+      "pin": { "x": 80, "y": 42 },
+      "stats": [
+        { "k": "작업 허브", "v": "ai" },
+        { "k": "코 실리프팅 도해", "v": "3장" }
+      ],
+      "note": "코 실리프팅 도해 3장(각도 · 피부층 · 코끝 해부학)을 정리해 노션에 반영했어요. 모리·뮤즈와 나누는 작업은 ai 허브에 모입니다.",
+      "bullets": [
+        "각도 변화 추이 · 피부층 단면 · 코끝 해부학 도해",
+        "정기 수집·브리핑 결과도 ai 허브에 함께 쌓여요"
+      ],
+      "links": [
+        { "label": "노션 ai 허브 열기", "url": "https://www.notion.so/420545fbb87d80b19170c5b7d09561f8", "primary": true },
+        { "label": "코 실리프팅 도해", "url": "https://app.notion.com/p/423545fbb87d81d9a1abc962ddcec7e1" }
+      ]
+    },
+    {
+      "id": "memo",
+      "tab": "📌 메모",
+      "emoji": "📌",
+      "name": "마감·메모",
+      "summary": "이번 주 챙길 일 4건",
+      "pin": { "x": 68, "y": 12 },
+      "stats": [
+        { "k": "챙길 일", "v": "4건" },
+        { "k": "임박", "v": "1건" }
+      ],
+      "note": "이번 주 마감과 방금 마무리한 일들을 한 줄씩 모았어요. 마감일은 오늘 날짜로 D-day가 다시 계산됩니다.",
+      "bullets": [
+        "세이지스푼풀 협찬 발행이 유일한 임박 건이에요",
+        "나머지 3건은 반영 완료 — 확인만 해 두면 됩니다"
+      ],
+      "links": [
+        { "label": "쇼츠 레이더 열기", "url": "https://jhc6996-ctrl.github.io/shorts-rader/" }
+      ]
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "sage",
+      "tone": "due",
+      "title": "세이지스푼풀 이유식 협찬 발행",
+      "due": "2026-12-05",
+      "meta": "임시저장 완료 · 직접 촬영 영상 1개 첨부·발행, 맘카페 댓글 2건·링크 전달 필요",
+      "tab": "blog"
+    },
+    {
+      "id": "shorts43",
+      "tone": "done",
+      "title": "쇼츠 레이더 최신 43편",
+      "meta": "피부·미용 18 + 육아·생활 22 + 틱톡 평소×10 3건 반영 완료",
+      "link": { "label": "사이트 열기", "url": "https://jhc6996-ctrl.github.io/shorts-rader/" },
+      "tab": "shorts"
+    },
+    {
+      "id": "instatoon4",
+      "tone": "done",
+      "title": "인스타툰 신규 2세트 배포",
+      "meta": "통실 남자 16종 · 귀염 새포즈 16종 포함 총 4세트",
+      "link": { "label": "인스타툰 열기", "url": "https://jhc6996-ctrl.github.io/shorts-rader/instatoon/" },
+      "tab": "instatoon"
+    },
+    {
+      "id": "nose3",
+      "tone": "done",
+      "title": "코 실리프팅 노션 도해 3장",
+      "meta": "각도 · 피부층 · 코끝 해부학 도해 반영 완료",
+      "link": { "label": "도해 열기", "url": "https://app.notion.com/p/423545fbb87d81d9a1abc962ddcec7e1" },
+      "tab": "notion"
+    }
+  ]
+}
