@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MORI RADAR · 릴스·쇼츠 아웃라이어</title>
-  <meta name="description" content="병원·의원과 육아·살림 계정의 릴스·쇼츠 아웃라이어 40편. 후킹멘트·원본 대본·각색안까지 한 번에." />
+  <title>MORI RADAR · 릴스·쇼츠·틱톡 아웃라이어</title>
+  <meta name="description" content="병원·의원과 육아·살림 계정의 릴스·쇼츠·틱톡 아웃라이어 40편. 후킹멘트·원본 대본·각색안까지 한 번에." />
   <style>
     :root {
       --teal-900: #0f5257;
@@ -257,6 +257,12 @@
       letter-spacing: .01em;
       padding: 3px 6px;
       border-radius: 5px;
+    }
+
+    .plat.tiktok {
+      background: rgba(17, 17, 17, .92);
+      color: #fff;
+      letter-spacing: 0;
     }
 
     .thumb-foot {
@@ -646,9 +652,9 @@
   <div class="wrap">
     <header>
       <div class="eyebrow" id="eyebrow">병원·의원 &amp; 육아·생활 아웃라이어 · 총 40편</div>
-      <h1>릴스 · 쇼츠 대박 영상 레이더</h1>
+      <h1>릴스 · 쇼츠 · 틱톡 대박 영상 레이더</h1>
       <p class="lede">
-        병원·의원과 육아·살림 계정에 최근 올라온 릴스·쇼츠 가운데, 그 계정 평소보다 조회수가 크게 나온 영상만 모았습니다.
+        병원·의원과 육아·살림 계정에 최근 올라온 릴스·쇼츠·틱톡 가운데, 그 계정 평소보다 조회수가 크게 나온 영상만 모았습니다.
         썸네일을 누르면 원본 영상과 함께 <b>후킹멘트 · 원본 대본 · 각색안</b>까지 한 번에 볼 수 있습니다.
       </p>
       <div class="legend">
@@ -667,6 +673,7 @@
       <button class="chip active" data-platform="all">전체</button>
       <button class="chip" data-platform="insta">인스타 릴스</button>
       <button class="chip" data-platform="youtube">유튜브 쇼츠</button>
+      <button class="chip" data-platform="tiktok">틱톡</button>
       <button class="chip" id="soloToggle">혼자 촬영 가능만</button>
       <div class="search-box">
         <input type="search" id="searchInput" placeholder="키워드 · 후킹 · 대본 검색" autocomplete="off" />
@@ -705,7 +712,7 @@
           <p id="mAdapt"></p>
         </section>
 
-        <a class="m-open" id="mLink" href="#" target="_blank" rel="noopener">원본 릴스/쇼츠 열기 ↗</a>
+        <a class="m-open" id="mLink" href="#" target="_blank" rel="noopener">원본 릴스·쇼츠·틱톡 열기 ↗</a>
       </div>
     </div>
   </div>
@@ -1552,7 +1559,28 @@
     function itemUrl(item) {
       if (item.url) return item.url;
       if (item.platform === "youtube" && item.youtubeId) return "https://www.youtube.com/shorts/" + item.youtubeId;
+      if (item.platform === "tiktok" && item.videoId) return "https://www.tiktok.com/@/video/" + item.videoId;
       return "#";
+    }
+
+    /* 플랫폼 표기: 카드 배지(짧은 이름) / 모달·설명(전체 이름) */
+    function platformName(item) {
+      if (item.platform === "insta") return "릴스";
+      if (item.platform === "tiktok") return "틱톡";
+      return "쇼츠";
+    }
+
+    function platformFull(item) {
+      if (item.platform === "insta") return "인스타 릴스";
+      if (item.platform === "tiktok") return "틱톡";
+      return "유튜브 쇼츠";
+    }
+
+    /* 틱톡 영상 ID(숫자) 또는 URL에서 embed 주소 계산 */
+    function tiktokEmbedUrl(item) {
+      if (item.tiktokEmbed) return item.tiktokEmbed;
+      const id = item.videoId || (String(item.url || "").match(/\/video\/(\d+)/) || [])[1];
+      return id ? "https://www.tiktok.com/embed/v2/" + id : "";
     }
 
     function formatTagOf(item) {
@@ -1565,6 +1593,8 @@
 
     function thumbInfo(item) {
       if (item.thumbnail) return { src: item.thumbnail, fallback: null };
+      if (item.thumbUrl) return { src: item.thumbUrl, fallback: null };
+      if (item.platform === "tiktok" && item.videoId) return { src: "thumbs/tt_" + item.videoId + ".jpg", fallback: null };
       if (item.platform === "youtube" && item.youtubeId) {
         return {
           src: "https://i.ytimg.com/vi/" + item.youtubeId + "/oar2.jpg",
@@ -1583,7 +1613,7 @@
     function thumbHtml(item) {
       const info = thumbInfo(item);
       const badge = item.badge ? `<span class="badge">${esc(item.badge)}</span>` : "";
-      const plat = `<span class="plat">${item.platform === "insta" ? "릴스" : "쇼츠"}</span>`;
+      const plat = `<span class="plat${item.platform === "tiktok" ? " tiktok" : ""}">${platformName(item)}</span>`;
       const foot = `<div class="thumb-foot"><span class="v">▶ ${esc(shortViews(item.views))}</span><span class="d">${esc(shortDate(item.date))}</span></div>`;
 
       if (!info) {
@@ -1636,7 +1666,7 @@
         .sort((a, b) => byNewest(a.item, b.item));
 
       grid.innerHTML = filtered.map(({ item, idx }) => cardHtml(item, idx)).join("") ||
-        `<div class="empty">조건에 맞는 영상이 아직 없어요. 필터를 바꿔보세요.</div>`;
+        `<div class="empty">${state.platform === "tiktok" ? "아직 조건(최근 14일 · 조회수 5만+)에 맞는 틱톡 영상이 없어요. 다음 수집 회차에 다시 채웁니다." : "조건에 맞는 영상이 아직 없어요. 필터를 바꿔보세요."}</div>`;
 
       const label = state.category === "beauty" ? "피부·미용·다이어트" : "육아·생활";
       resultLine.textContent = `${label} ${filtered.length}편 · 최신 게시일순`;
@@ -1671,6 +1701,26 @@
             <a class="open-btn" href="${url}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
           </div>`;
       }
+      if (item.platform === "tiktok") {
+        // 틱톡도 썸네일을 먼저 보여주고, 누르면 공식 embed(v2)로 재생한다.
+        const info = thumbInfo(item);
+        const embed = tiktokEmbedUrl(item);
+        const poster = info
+          ? `<img src="${info.src}" alt="${esc(item.title)}" onerror="this.style.visibility='hidden'" />`
+          : `<div class="ig-fallback"><span>${esc(item.account)}</span><p>${esc(item.hook)}</p></div>`;
+        if (!embed) {
+          return `<div class="media-blocked">
+              <div class="ph">${esc(item.account)}</div>
+              <div>이 틱톡 영상은 페이지 안에서 재생되지 않아요.</div>
+              <a class="open-btn" href="${url}" target="_blank" rel="noopener">▶ 틱톡에서 보기</a>
+            </div>`;
+        }
+        return `<div class="ig-stage">
+            ${poster}
+            <button class="ig-play" type="button" data-src="${embed}" data-tiktok="1" aria-label="틱톡 재생">▶</button>
+            <div class="ig-hint">재생이 안 뜨면 아래 '원본 릴스·쇼츠·틱톡 열기'로 보세요</div>
+          </div>`;
+      }
       if (item.platform === "insta" && item.instaEmbed) {
         // 인스타 임베드는 일부 릴스에서 막혀 있어, 썸네일을 먼저 보여주고 누르면 재생한다.
         const info = thumbInfo(item);
@@ -1695,7 +1745,7 @@
       if (!item) return;
       openIdx = idx;
       mMedia.innerHTML = mediaHtml(item);
-      mEyebrow.textContent = `${item.platform === "insta" ? "인스타 릴스" : "유튜브 쇼츠"} · ${item.category === "beauty" ? "피부·미용·다이어트" : "육아·생활"} · ${item.date}`;
+      mEyebrow.textContent = `${platformFull(item)} · ${item.category === "beauty" ? "피부·미용·다이어트" : "육아·생활"} · ${item.date}`;
       mTitle.textContent = item.title;
       mMeta.textContent = [item.account, item.followers, item.views].filter(Boolean).join(" · ");
       mTags.innerHTML = `<span class="tag fmt">${esc(formatTagOf(item))}</span><span class="tag solo">${esc(shootTagOf(item))}</span>`;
@@ -1731,8 +1781,10 @@
     mMedia.addEventListener("click", (e) => {
       const btn = e.target.closest(".ig-play");
       if (!btn) return;
+      const isTikTok = btn.dataset.tiktok === "1";
       mMedia.innerHTML = `<iframe src="${btn.dataset.src}"
-        allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+        allow="autoplay; encrypted-media; picture-in-picture; clipboard-write${isTikTok ? "; fullscreen" : ""}"
+        ${isTikTok ? 'style="width:325px;max-width:100%;height:580px;border:0;"' : ""}
         allowfullscreen scrolling="no"></iframe>`;
     });
 
