@@ -168,15 +168,33 @@ def cmd_build(args):
     elif not os.path.exists(CHAT_ENC):
         print("! chat.enc.json 이 없습니다. --with-chat 로 처음 한 번 만들어 주세요.")
 
-    leaks = check_leaks()
+    leaks = check_leaks(leak_probes(data, read_json(SRC_CHAT, {})))
     if leaks:
         print("! 경고: 배포본에서 평문으로 보이는 문자열:", ", ".join(leaks))
     return 0
 
 
-def check_leaks():
+def leak_probes(data, chat):
+    """이번 빌드의 실제 문장 일부로 평문 누출을 검사한다 (파일에 고정 문구를 두지 않는다)."""
+    probes = []
+    for key in ("greeting", "subGreeting"):
+        v = (data or {}).get(key) or ""
+        if len(v) >= 8:
+            probes.append(v[:12])
+    for room in (data or {}).get("rooms", [])[:2]:
+        v = room.get("note") or ""
+        if len(v) >= 8:
+            probes.append(v[:12])
+    msgs = (chat or {}).get("messages", [])
+    if msgs:
+        v = msgs[0].get("text") or ""
+        if len(v) >= 8:
+            probes.append(v[:12])
+    return probes
+
+
+def check_leaks(probes):
     """배포용 파일에 평문 데이터 조각이 섞였는지 확인."""
-    probes = ["세이지스푼풀", "greeting", "deadlines", "쇼츠 레이더", "인스타툰"]
     hits = []
     for path in (APP_ENC, CHAT_ENC):
         if not os.path.exists(path):
@@ -184,8 +202,8 @@ def check_leaks():
         with open(path, encoding="utf-8") as f:
             body = f.read()
         for p in probes:
-            if p in body:
-                hits.append("%s:%s" % (os.path.basename(path), p))
+            if p and p in body:
+                hits.append("%s:%s" % (os.path.basename(path), p[:6] + "…"))
     return hits
 
 
