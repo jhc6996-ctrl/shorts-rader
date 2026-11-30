@@ -5,11 +5,11 @@
   var DATA = window.STUDY_DATA || {};
   var ORDER = ['nose', 'face', 'skin'];
   var LABEL = {
-    nose: { icon: '👃', name: '코·실리프팅', accent: '#0f766e', soft: '#e6f4f1', ink: '#0b5b55',
+    nose: { icon: '👃', name: '코·실리프팅', short: '코', accent: '#0f766e', soft: '#e6f4f1', ink: '#0b5b55',
             daccent: '#5ec8bb', dsoft: '#12312e', dink: '#8fe0d5' },
-    face: { icon: '⚖️', name: '안면비대칭', accent: '#4f46e5', soft: '#eeedfd', ink: '#3b33c4',
+    face: { icon: '⚖️', name: '안면비대칭', short: '안면', accent: '#4f46e5', soft: '#eeedfd', ink: '#3b33c4',
             daccent: '#a5a0f8', dsoft: '#1d1b3a', dink: '#c3bffa' },
-    skin: { icon: '🧴', name: '피부·외용제', accent: '#b45309', soft: '#fdf3e4', ink: '#8a4008',
+    skin: { icon: '🧴', name: '피부·외용제', short: '피부', accent: '#b45309', soft: '#fdf3e4', ink: '#8a4008',
             daccent: '#e0a35c', dsoft: '#2c2117', dink: '#efc48c' }
   };
 
