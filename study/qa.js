@@ -20,6 +20,7 @@
   };
 
   var st = { items: [], loaded: false, loading: false, err: '', open: false, busy: false, ctx: null, lastQ: '' };
+  var pinned = { id: '' };
   var el = {};
 
   /* ---------- helpers ---------- */
@@ -167,14 +168,22 @@
     var ctx = { cat: cat, catName: c.name, icon: c.icon, doc: '', docTitle: '', sectionId: '', sectionTitle: '' };
     var view = document.getElementById('view');
     if (!view || view.style.display === 'none') return ctx;   /* 전체 검색 화면 */
-    var secs = document.querySelectorAll('details.sec'), best = null, bestTop = -1e9, i, r;
+    var secs = document.querySelectorAll('details.sec'), best = null, bestTop = -1e9, openBest = null, openTop = -1e9, i, r;
     var line = Math.min(window.innerHeight * 0.4, 260);
     if (st.open && window.innerWidth < 760) line = Math.min(window.innerHeight * 0.2, 180);  /* 바텀시트가 가리는 부분 제외 */
     for (i = 0; i < secs.length; i++) {
       if (secs[i].classList.contains('hidden')) continue;
       r = secs[i].getBoundingClientRect();
       if (r.top <= line && r.top > bestTop) { bestTop = r.top; best = secs[i]; }
+      if (secs[i].open && r.top <= line && r.bottom > 0 && r.top > openTop) { openTop = r.top; openBest = secs[i]; }
     }
+    /* 사용자가 목차·섹션제목으로 연 섹션이 아직 화면에 있으면 그게 '지금 보는 곳' */
+    var pinEl = pinned.id ? document.getElementById(pinned.id) : null;
+    if (pinEl && pinEl.classList && pinEl.classList.contains('sec')) {
+      var pr = pinEl.getBoundingClientRect();
+      if (pr.top < window.innerHeight * 0.7 && pr.bottom > 0) best = pinEl;
+      else if (openBest) best = openBest;
+    } else if (openBest) best = openBest;
     var host = best || document.querySelector('.docgroup');
     if (host) {
       var g = host.closest ? host.closest('.docgroup') : null;
@@ -472,9 +481,15 @@
       tick = setTimeout(function () { tick = null; if (st.open) renderCtx(); }, 180);
     }
     window.addEventListener('scroll', scheduleCtx, { passive: true });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-jump]') : null;
+      if (a) { pinned.id = a.getAttribute('data-jump') || ''; scheduleCtx(); }
+    }, true);
     window.addEventListener('resize', function () { scheduleCtx(); fitSheet(); });
     document.addEventListener('toggle', function (e) {
-      if (e.target && e.target.classList && e.target.classList.contains('sec')) scheduleCtx();
+      if (!e.target || !e.target.classList || !e.target.classList.contains('sec')) return;
+      if (e.target.open) pinned.id = e.target.id;
+      scheduleCtx();
     }, true);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && st.open) closePanel();
