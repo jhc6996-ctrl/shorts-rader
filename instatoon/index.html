@@ -62,6 +62,23 @@
     .cut-card canvas {
       width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff;
     }
+    .stage-wrap { position: relative; }
+    .stage-wrap canvas {
+      display: block; touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab;
+    }
+    .sel-box {
+      position: absolute; display: none; pointer-events: none; border-radius: 10px;
+      border: 2px dashed rgba(24,24,27,.85); box-shadow: 0 0 0 2px rgba(255,255,255,.8);
+    }
+    .pos-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .mini {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 6px 8px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      line-height: 1.1; font-family: inherit;
+    }
+    .mini.on { background: #18181b; color: #fff; border-color: #18181b; }
+    .pos-hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .pos-hint b { color: var(--text); }
     .pose-strip {
       display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px;
     }
@@ -110,6 +127,7 @@
         <button class="btn primary" id="generateBtn">✨ 대본으로 컷 자동 생성</button>
         <button class="btn" id="addCutBtn">+ 빈 컷 추가</button>
         <button class="btn primary" id="downloadAllBtn">📥 전체 컷 한 번에 저장</button>
+        <button class="btn" id="resetAllPosBtn">↺ 위치 전체 초기화</button>
         <input type="text" id="watermarkInput" value="@morr___ii" placeholder="계정명 (선택)" style="width:125px;" />
         <div style="display:flex; gap:6px; align-items:center; margin-left:auto;">
           <span style="font-size:12px; color:var(--muted);">단색 배경:</span>
@@ -120,6 +138,7 @@
           <div class="bg-dot" data-bg="#FEFCE8" style="background:#FEFCE8;"></div>
         </div>
       </div>
+      <div class="pos-hint" style="margin-top:9px;">🖱️ 미리보기에서 캐릭터·말풍선을 <b>끌어서</b> 옮기고, 대상 버튼(🧍/💬)을 고른 뒤 <b>빈 곳을 누르면</b> 그 자리로 이동해요. 미세 조정 ◀▲▼▶ · 되돌리기 ↺</div>
     </div>
 
     <div class="cuts-grid" id="cutsGrid"></div>
@@ -237,7 +256,10 @@
         speech: line,
         pose: pickPose(line, idx),
         extraImg: null,
-        bgImg: null
+        bgImg: null,
+        charPos: { dx: 0, dy: 0 },
+        bubblePos: { dx: 0, dy: 0 },
+        sel: "char"
       }));
       renderAll();
     }
@@ -279,20 +301,63 @@
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
     }
 
+    const CW = 1080, CH = 1350, FRAME = 40, POS_STEP = 40;
+
+    function clamp(v, lo, hi) {
+      if (lo > hi) return (lo + hi) / 2;
+      return Math.min(hi, Math.max(lo, v));
+    }
+
+    function ensurePos(cut) {
+      if (!cut.charPos) cut.charPos = { dx: 0, dy: 0 };
+      if (!cut.bubblePos) cut.bubblePos = { dx: 0, dy: 0 };
+      if (cut.sel !== "char" && cut.sel !== "bubble") cut.sel = "char";
+      return cut;
+    }
+
+    function computeLayout(ctx, cut) {
+      ensurePos(cut);
+      ctx.font = "800 46px -apple-system, BlinkMacSystemFont, sans-serif";
+      const lines = wrapLines(ctx, cut.speech || "", CW - 220);
+      const lineH = 66;
+      const boxH = Math.max(180, lines.length * lineH + 88);
+      const boxW = CW - 156;
+      const baseX = 78, baseY = 120;
+
+      const bp = cut.bubblePos;
+      bp.dx = clamp(bp.dx, FRAME - baseX, CW - FRAME - boxW - baseX);
+      bp.dy = clamp(bp.dy, FRAME - baseY, CH - FRAME - boxH - baseY);
+      const bubble = { x: baseX + bp.dx, y: baseY + bp.dy, w: boxW, h: boxH, lines, lineH };
+
+      let charBox = null;
+      const sprite = poseCache[currentSet][cut.pose];
+      if (sprite && sprite.complete && sprite.width && sprite.height) {
+        const maxH = CH - (baseY + boxH + 110);
+        const ch = Math.min(620, Math.max(120, maxH));
+        const cw = ch * (sprite.width / sprite.height);
+        const dx0 = cut.extraImg ? CW - cw - 80 : (CW - cw) / 2;
+        const dy0 = CH - ch - 90;
+        const cp = cut.charPos;
+        cp.dx = clamp(cp.dx, FRAME - dx0, CW - FRAME - cw - dx0);
+        cp.dy = clamp(cp.dy, FRAME - dy0, CH - FRAME - ch - dy0);
+        charBox = { x: dx0 + cp.dx, y: dy0 + cp.dy, w: cw, h: ch, sprite };
+      }
+      return { bubble, char: charBox };
+    }
+
     function drawCut(canvas, cut, idx) {
-      const W = 1080, H = 1350;
-      canvas.width = W; canvas.height = H;
+      canvas.width = CW; canvas.height = CH;
       const ctx = canvas.getContext("2d");
 
       ctx.fillStyle = bgColor;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, CW, CH);
 
       const bgToUse = cut.bgImg || globalBgImg;
-      if (bgToUse) drawCoverImage(ctx, bgToUse, W, H);
+      if (bgToUse) drawCoverImage(ctx, bgToUse, CW, CH);
 
       ctx.strokeStyle = "#222222";
       ctx.lineWidth = 6;
-      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.strokeRect(28, 28, CW - 56, CH - 56);
 
       const wm = document.getElementById("watermarkInput").value.trim();
       ctx.fillStyle = "#888";
@@ -300,64 +365,76 @@
       ctx.fillText(`#${idx + 1}`, 62, 82);
       if (wm) {
         ctx.textAlign = "right";
-        ctx.fillText(wm, W - 62, H - 56);
+        ctx.fillText(wm, CW - 62, CH - 56);
         ctx.textAlign = "left";
       }
 
-      ctx.font = "800 46px -apple-system, BlinkMacSystemFont, sans-serif";
-      const lines = wrapLines(ctx, cut.speech, W - 220);
-      const lineH = 66;
-      const boxH = Math.max(180, lines.length * lineH + 88);
-      const boxX = 78, boxY = 120, boxW = W - 156;
+      const layout = computeLayout(ctx, cut);
+      const b = layout.bubble;
 
+      ctx.font = "800 46px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.fillStyle = "#FFFFFF";
-      drawRoundRect(ctx, boxX, boxY, boxW, boxH, 44);
+      drawRoundRect(ctx, b.x, b.y, b.w, b.h, 44);
       ctx.fill();
       ctx.lineWidth = 6;
       ctx.strokeStyle = "#18181b";
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.moveTo(W * 0.52, boxY + boxH - 2);
-      ctx.lineTo(W * 0.48, boxY + boxH + 54);
-      ctx.lineTo(W * 0.60, boxY + boxH - 2);
+      ctx.moveTo(b.x + b.w * 0.523, b.y + b.h - 2);
+      ctx.lineTo(b.x + b.w * 0.477, b.y + b.h + 54);
+      ctx.lineTo(b.x + b.w * 0.617, b.y + b.h - 2);
       ctx.closePath();
       ctx.fillStyle = "#FFFFFF";
       ctx.fill();
       ctx.stroke();
-      ctx.fillRect(W * 0.51, boxY + boxH - 8, W * 0.10, 12);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(b.x + b.w * 0.5117, b.y + b.h - 8, b.w * 0.1169, 12);
 
       ctx.fillStyle = "#18181b";
       ctx.textAlign = "center";
-      const startY = boxY + (boxH - lines.length * lineH) / 2 + 48;
-      lines.forEach((ln, i) => {
-        ctx.fillText(ln, W / 2, startY + i * lineH);
+      const startY = b.y + (b.h - b.lines.length * b.lineH) / 2 + 48;
+      b.lines.forEach((ln, i) => {
+        ctx.fillText(ln, b.x + b.w / 2, startY + i * b.lineH);
       });
       ctx.textAlign = "left";
 
       if (cut.extraImg) {
         const pw = 340, ph = 340;
         ctx.save();
-        drawRoundRect(ctx, 84, boxY + boxH + 90, pw, ph, 24);
+        drawRoundRect(ctx, 84, b.y + b.h + 90, pw, ph, 24);
         ctx.clip();
-        ctx.drawImage(cut.extraImg, 84, boxY + boxH + 90, pw, ph);
+        ctx.drawImage(cut.extraImg, 84, b.y + b.h + 90, pw, ph);
         ctx.restore();
         ctx.lineWidth = 5;
         ctx.strokeStyle = "#18181b";
-        drawRoundRect(ctx, 84, boxY + boxH + 90, pw, ph, 24);
+        drawRoundRect(ctx, 84, b.y + b.h + 90, pw, ph, 24);
         ctx.stroke();
       }
 
-      const sprite = poseCache[currentSet][cut.pose];
-      if (sprite && sprite.complete) {
-        const maxH = H - (boxY + boxH + 110);
-        const ratio = sprite.width / sprite.height;
-        const ch = Math.min(620, maxH);
-        const cw = ch * ratio;
-        const cx = cut.extraImg ? W - cw - 80 : (W - cw) / 2;
-        const cy = H - ch - 90;
-        ctx.drawImage(sprite, cx, cy, cw, ch);
+      if (layout.char) {
+        const c = layout.char;
+        ctx.drawImage(c.sprite, c.x, c.y, c.w, c.h);
       }
+
+      canvas._layout = {
+        bubble: { x: b.x, y: b.y, w: b.w, h: b.h },
+        char: layout.char ? { x: layout.char.x, y: layout.char.y, w: layout.char.w, h: layout.char.h } : null
+      };
+      return layout;
+    }
+
+    function updateSelBox(card, canvas, cut) {
+      const box = card.querySelector(".sel-box");
+      if (!box) return;
+      const L = canvas._layout;
+      const r = L ? (cut.sel === "bubble" ? L.bubble : L.char) : null;
+      if (!r) { box.style.display = "none"; return; }
+      box.style.display = "block";
+      box.style.left = (r.x / CW * 100) + "%";
+      box.style.top = (r.y / CH * 100) + "%";
+      box.style.width = (r.w / CW * 100) + "%";
+      box.style.height = (r.h / CH * 100) + "%";
     }
 
     function renderAll() {
@@ -367,11 +444,169 @@
       const dir = SETS[currentSet].dir;
 
       cuts.forEach((cut, idx) => {
+        ensurePos(cut);
         const card = document.createElement("div");
         card.className = "cut-card";
 
+        const stage = document.createElement("div");
+        stage.className = "stage-wrap";
         const canvas = document.createElement("canvas");
-        card.appendChild(canvas);
+        const selBox = document.createElement("div");
+        selBox.className = "sel-box";
+        stage.append(canvas, selBox);
+        card.appendChild(stage);
+
+        const redraw = () => {
+          drawCut(canvas, cut, idx);
+          updateSelBox(card, canvas, cut);
+        };
+
+        // ── 위치 조작 줄: 대상 선택 · 미세이동 · 위치 프리셋 · 초기화 ──
+        const posRow = document.createElement("div");
+        posRow.className = "pos-row";
+        const mkMini = (label, title) => {
+          const b = document.createElement("button");
+          b.className = "mini";
+          b.textContent = label;
+          if (title) b.title = title;
+          return b;
+        };
+        const charBtn = mkMini("🧍 캐릭터", "옮길 대상: 캐릭터");
+        const bubBtn = mkMini("💬 말풍선", "옮길 대상: 말풍선");
+        const nudges = [
+          mkMini("◀", "왼쪽으로"), mkMini("▲", "위로"),
+          mkMini("▼", "아래로"), mkMini("▶", "오른쪽으로")
+        ];
+        const presetBtns = [mkMini("왼쪽"), mkMini("가운데"), mkMini("오른쪽")];
+        const resetBtn = mkMini("↺ 초기화", "선택한 대상을 처음 자리로");
+
+        const refreshPosUI = () => {
+          ensurePos(cut);
+          const isChar = cut.sel === "char";
+          charBtn.classList.toggle("on", isChar);
+          bubBtn.classList.toggle("on", !isChar);
+          const labels = isChar ? ["왼쪽", "가운데", "오른쪽"] : ["위", "중간", "아래"];
+          presetBtns.forEach((b, i) => { b.textContent = labels[i]; });
+          updateSelBox(card, canvas, cut);
+        };
+
+        charBtn.onclick = () => { ensurePos(cut).sel = "char"; refreshPosUI(); };
+        bubBtn.onclick = () => { ensurePos(cut).sel = "bubble"; refreshPosUI(); };
+
+        const nudge = (dx, dy) => {
+          ensurePos(cut);
+          const pos = cut.sel === "char" ? cut.charPos : cut.bubblePos;
+          pos.dx += dx; pos.dy += dy;
+          redraw();
+        };
+        nudges[0].onclick = () => nudge(-POS_STEP, 0);
+        nudges[1].onclick = () => nudge(0, -POS_STEP);
+        nudges[2].onclick = () => nudge(0, POS_STEP);
+        nudges[3].onclick = () => nudge(POS_STEP, 0);
+
+        const applyPreset = (i) => {
+          const L = canvas._layout;
+          if (!L) return;
+          ensurePos(cut);
+          if (cut.sel === "char") {
+            if (!L.char) return;
+            const baseX = L.char.x - cut.charPos.dx;
+            const targets = [80, (CW - L.char.w) / 2, CW - 80 - L.char.w];
+            cut.charPos.dx = targets[i] - baseX;
+          } else {
+            const baseY = L.bubble.y - cut.bubblePos.dy;
+            const targets = [FRAME, (CH - L.bubble.h) / 2, CH - FRAME - L.bubble.h];
+            cut.bubblePos.dy = targets[i] - baseY;
+          }
+          redraw();
+        };
+        presetBtns.forEach((b, i) => { b.onclick = () => applyPreset(i); });
+
+        resetBtn.onclick = () => {
+          ensurePos(cut);
+          if (cut.sel === "char") cut.charPos = { dx: 0, dy: 0 };
+          else cut.bubblePos = { dx: 0, dy: 0 };
+          redraw();
+        };
+
+        posRow.append(charBtn, bubBtn, ...nudges, ...presetBtns, resetBtn);
+        card.appendChild(posRow);
+
+        // ── 미리보기 위 직접 조작 (드래그 / 빈 곳 탭) ──
+        const toPt = (e) => {
+          const r = canvas.getBoundingClientRect();
+          return { x: (e.clientX - r.left) * (CW / r.width), y: (e.clientY - r.top) * (CH / r.height) };
+        };
+        const inRect = (p, r) => !!r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+        const moveSelectedTo = (x, y) => {
+          const L = canvas._layout;
+          if (!L) return;
+          ensurePos(cut);
+          if (cut.sel === "char") {
+            if (!L.char) return;
+            cut.charPos.dx += x - (L.char.x + L.char.w / 2);
+            cut.charPos.dy += y - (L.char.y + L.char.h / 2);
+          } else {
+            cut.bubblePos.dx += x - (L.bubble.x + L.bubble.w / 2);
+            cut.bubblePos.dy += y - (L.bubble.y + L.bubble.h / 2);
+          }
+          redraw();
+        };
+
+        let drag = null;
+        let tapAt = null;
+
+        canvas.addEventListener("pointerdown", (e) => {
+          const L = canvas._layout;
+          if (!L) return;
+          const p = toPt(e);
+          const onChar = inRect(p, L.char);
+          const onBubble = !onChar && inRect(p, L.bubble);
+          if (onChar || onBubble) {
+            e.preventDefault();
+            ensurePos(cut).sel = onChar ? "char" : "bubble";
+            refreshPosUI();
+            const pos = cut.sel === "char" ? cut.charPos : cut.bubblePos;
+            drag = { id: e.pointerId, pos, sx: p.x, sy: p.y, ox: pos.dx, oy: pos.dy, moved: false };
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            canvas.style.cursor = "grabbing";
+            tapAt = null;
+          } else {
+            tapAt = p;
+          }
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (drag && e.pointerId === drag.id) {
+            e.preventDefault();
+            const p = toPt(e);
+            const ddx = p.x - drag.sx, ddy = p.y - drag.sy;
+            if (Math.abs(ddx) > 2 || Math.abs(ddy) > 2) drag.moved = true;
+            drag.pos.dx = drag.ox + ddx;
+            drag.pos.dy = drag.oy + ddy;
+            redraw();
+          } else if (!drag && canvas._layout) {
+            const p = toPt(e);
+            const over = inRect(p, canvas._layout.char) || inRect(p, canvas._layout.bubble);
+            canvas.style.cursor = over ? "grab" : "crosshair";
+          }
+        });
+
+        const finishDrag = (e) => {
+          if (!drag || e.pointerId !== drag.id) return false;
+          const moved = drag.moved;
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          drag = null;
+          canvas.style.cursor = "grab";
+          return moved;
+        };
+
+        canvas.addEventListener("pointerup", (e) => {
+          const moved = finishDrag(e);
+          if (!moved && tapAt) moveSelectedTo(tapAt.x, tapAt.y);
+          tapAt = null;
+        });
+        canvas.addEventListener("pointercancel", (e) => { finishDrag(e); tapAt = null; });
 
         const strip = document.createElement("div");
         strip.className = "pose-strip";
@@ -380,7 +615,12 @@
           b.className = "pose-btn" + (cut.pose === p.id ? " active" : "");
           b.title = p.label;
           b.innerHTML = `<img src="${dir}/${p.id}.png" alt="${p.label}" />`;
-          b.onclick = () => { cut.pose = p.id; renderAll(); };
+          b.onclick = () => {
+            cut.pose = p.id;
+            strip.querySelectorAll(".pose-btn").forEach(el => el.classList.remove("active"));
+            b.classList.add("active");
+            redraw();
+          };
           strip.appendChild(b);
         });
         card.appendChild(strip);
@@ -389,7 +629,7 @@
         inp.className = "cut-input";
         inp.style.minHeight = "64px";
         inp.value = cut.speech;
-        inp.oninput = (e) => { cut.speech = e.target.value; drawCut(canvas, cut, idx); };
+        inp.oninput = (e) => { cut.speech = e.target.value; redraw(); };
         card.appendChild(inp);
 
         const row = document.createElement("div");
@@ -401,7 +641,7 @@
         fileInp.onchange = (e) => {
           const f = e.target.files[0]; if (!f) return;
           const img = new Image();
-          img.onload = () => { cut.extraImg = img; drawCut(canvas, cut, idx); };
+          img.onload = () => { cut.extraImg = img; redraw(); };
           img.src = URL.createObjectURL(f);
         };
         const photoBtn = document.createElement("button");
@@ -414,7 +654,7 @@
         bgInp.onchange = (e) => {
           const f = e.target.files[0]; if (!f) return;
           const img = new Image();
-          img.onload = () => { cut.bgImg = img; drawCut(canvas, cut, idx); };
+          img.onload = () => { cut.bgImg = img; redraw(); };
           img.src = URL.createObjectURL(f);
         };
         const bgBtn = document.createElement("button");
@@ -426,6 +666,7 @@
         saveBtn.className = "btn primary";
         saveBtn.textContent = "저장";
         saveBtn.onclick = () => {
+          drawCut(canvas, cut, idx);
           const a = document.createElement("a");
           a.download = `instatoon_cut_${idx + 1}.png`;
           a.href = canvas.toDataURL("image/png");
@@ -441,7 +682,8 @@
         card.appendChild(row);
         grid.appendChild(card);
 
-        drawCut(canvas, cut, idx);
+        redraw();
+        refreshPosUI();
       });
     }
 
@@ -478,7 +720,15 @@
 
     document.getElementById("generateBtn").onclick = parseBulk;
     document.getElementById("addCutBtn").onclick = () => {
-      cuts.push({ speech: "새 컷 대사를 입력하세요!", pose: SETS[currentSet].poses[0].id, extraImg: null, bgImg: null });
+      cuts.push({
+        speech: "새 컷 대사를 입력하세요!",
+        pose: SETS[currentSet].poses[0].id,
+        extraImg: null,
+        bgImg: null,
+        charPos: { dx: 0, dy: 0 },
+        bubblePos: { dx: 0, dy: 0 },
+        sel: "char"
+      });
       renderAll();
     };
     document.getElementById("watermarkInput").oninput = () => renderAll();
@@ -499,6 +749,14 @@
           a.click();
         }, i * 250);
       });
+    };
+
+    document.getElementById("resetAllPosBtn").onclick = () => {
+      cuts.forEach(c => {
+        c.charPos = { dx: 0, dy: 0 };
+        c.bubblePos = { dx: 0, dy: 0 };
+      });
+      renderAll();
     };
 
     parseBulk();
