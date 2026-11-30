@@ -1,0 +1,5 @@
+# Jh Office 평문 소스 — 암호화된 office/app.enc.json, office/chat.enc.json 만 배포한다
+office/src/
+
+# 로컬 전용 산출물
+*.tmp
