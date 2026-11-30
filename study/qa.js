@@ -81,7 +81,7 @@
     return h;
   }
   function parseQa(text) {
-    var d = JSON.parse(text);
+    var d = (typeof text === 'string') ? JSON.parse(text) : text;
     if (!d || typeof d !== 'object') throw new Error('형식 오류');
     if (!Array.isArray(d.items)) d.items = [];
     return d;
@@ -104,19 +104,23 @@
     tries.push(function () {
       return fetch(RAW_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('raw ' + r.status);
-        return r.json();
+        return r.text();
       }).then(parseQa);
     });
     tries.push(function () {
       return fetch('qa.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('qa.json ' + r.status);
-        return r.json();
+        return r.text();
       }).then(parseQa);
     });
-    return step(tries, 0, token ? 'GitHub' : 'fetch');
-    function step(list, i, last) {
-      if (i >= list.length) return Promise.reject(new Error(last));
-      return list[i]().catch(function () { return step(list, i + 1, last); });
+    var errs = [];
+    return step(tries, 0);
+    function step(list, i) {
+      if (i >= list.length) return Promise.reject(new Error(errs.join(' / ') || '연결 실패'));
+      return list[i]().catch(function (e) {
+        errs.push((e && e.message) || 'error');
+        return step(list, i + 1);
+      });
     }
   }
 
