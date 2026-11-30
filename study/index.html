@@ -270,7 +270,7 @@ body.searching .dochead{margin-top:6px}
 .qa-ic{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--muted);
   display:grid;place-items:center;font-size:14px}
 .qa-ic:active{background:var(--bg-soft)}
-.qa-list{flex:1 1 auto;min-height:110px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+.qa-list{flex:1 1 auto;min-height:96px;overflow-y:auto;-webkit-overflow-scrolling:touch;
   padding:12px 14px 14px;display:flex;flex-direction:column;gap:16px}
 .qa-empty{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;padding:26px 8px}
 .qa-dim{font-size:11px;color:var(--muted);opacity:.8}
@@ -290,7 +290,8 @@ body.searching .dochead{margin-top:6px}
 .qa-pend{align-self:flex-start;font-size:11px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:5px 9px}
 .qa-itemact{display:flex;gap:6px}
 .qa-mini{font-size:10.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:7px;padding:3px 8px;background:var(--card)}
-.qa-compose{flex:0 0 auto;border-top:1px solid var(--line-2);padding:10px 14px 12px;background:var(--card)}
+.qa-compose{flex:0 1 auto;min-height:0;max-height:70%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;border-top:1px solid var(--line-2);padding:10px 14px 12px;background:var(--card)}
 .qa-ctx{display:flex;gap:6px;font-size:11px;line-height:1.5;color:var(--accent-ink);background:var(--accent-soft);
   border-radius:8px;padding:6px 9px;margin-bottom:8px}
 .qa-ctx .pin{flex:0 0 auto;opacity:.75}
@@ -435,6 +436,6 @@ body.searching .dochead{margin-top:6px}
 <script src="data/face.js?v=20261130210610"></script>
 <script src="data/skin.js?v=20261130210610"></script>
 <script src="app.js?v=20261130210610"></script>
-<script src="qa.js?v=20261201011500"></script>
+<script src="qa.js?v=20261201013000"></script>
 </body>
 </html>

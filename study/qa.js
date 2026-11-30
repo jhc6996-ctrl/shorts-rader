@@ -31,13 +31,12 @@
   }
   function nl2br(s) { return esc(s).replace(/\r?\n/g, '<br />'); }
   function nowIso() { return new Date().toISOString(); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtTime(iso) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso);
-    try {
-      return d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    } catch (e) { return String(iso); }
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
   function b64(str) {
     var bytes = new TextEncoder().encode(str), bin = '', i;
@@ -273,7 +272,7 @@
     el.badge.textContent = n > 99 ? '99+' : String(n);
     if (el.sub) {
       el.sub.textContent = st.loaded
-        ? '질문 ' + st.items.length + '개 · 답변 대기 ' + n + '개 · 새로고침 ↻ 으로 최신 답변 확인'
+        ? '질문 ' + st.items.length + ' · 답변 대기 ' + n + ' · ↻ 새로고침으로 최신 답변 확인'
         : '질문을 남기면 피클이 답을 달아 드려요 (API 비용 0원)';
     }
   }
@@ -445,7 +444,7 @@
     el.tokenBtn.addEventListener('click', function () {
       var on = el.tokenBox.hidden;
       el.tokenBox.hidden = !on;
-      if (on) tokenBox();
+      if (on) { tokenBox(); setTimeout(function () { try { el.tokenBox.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 30); }
     });
     el.tokenSave.addEventListener('click', function () {
       var t = (el.tokenInput.value || '').trim();
