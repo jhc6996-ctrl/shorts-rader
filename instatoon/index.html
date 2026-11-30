@@ -93,7 +93,11 @@
       width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 10px;
       font-size: 13px; font-family: inherit;
     }
-    @media (max-width: 640px) { .cuts-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .cuts-grid { grid-template-columns: 1fr; }
+      .mini { padding: 9px 10px; font-size: 13px; }
+      .pos-row { gap: 6px; }
+    }
   </style>
 </head>
 <body>
