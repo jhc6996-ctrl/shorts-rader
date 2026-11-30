@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "note": "공부 노트(/study/) 비동기 질문함. 브라우저의 [질문 남기기]가 GitHub Contents API로 이 파일에 바로 커밋한다. 피클이 답할 때는 items[].answer에 {ts, by, text, sources[]}를 넣고 status를 'answered'로 바꾼다. status: pending(답변 대기) / answered(답변 완료).",
+  "updated": "2026-12-01T00:00:00+09:00",
+  "items": []
+}
