@@ -63,7 +63,8 @@
   ORDER.forEach(function (cid) {
     var d = DATA[cid]; if (!d) return;
     (d.sections || []).forEach(function (s) {
-      idx.push({ cat: cid, id: s.id, title: s.title, part: s.part || '', doc: s.doctitle, text: plain(s.html).toLowerCase() });
+      var raw = plain(s.html);
+      idx.push({ cat: cid, id: s.id, title: s.title, part: s.part || '', doc: s.doctitle, text: raw.toLowerCase(), raw: raw });
     });
   });
 
@@ -257,8 +258,9 @@
   }
 
   function snippet(text, q) {
-    var i = text.indexOf(q);
-    if (i < 0) return text.slice(0, 90);
+    var low0 = text.toLowerCase();
+    var i = low0.indexOf(q);
+    if (i < 0) return esc(text.slice(0, 90));
     var a = Math.max(0, i - 45), b = Math.min(text.length, i + q.length + 60);
     var s = text.slice(a, b).replace(/[<>&]/g, ' ');
     var low = s.toLowerCase(), at = low.indexOf(q);
@@ -266,8 +268,11 @@
     return (a > 0 ? '…' : '') + esc(s.slice(0, at)) + '<mark>' + esc(s.substr(at, q.length)) + '</mark>' + esc(s.slice(at + q.length)) + (b < text.length ? '…' : '');
   }
 
+  var lastQ = '';
   function applySearch() {
     var q = state.q;
+    if (!lastQ && q) window.scrollTo({ top: 0, behavior: 'auto' });
+    lastQ = q;
     renderTabs();
     if (!q) {
       resultsEl.classList.remove('on'); resultsEl.innerHTML = '';
@@ -286,10 +291,11 @@
       var h = '<div class="reshead">전체에서 <b>' + hits.length + '</b>개 섹션이 “' + esc(q) + '”와 맞았습니다</div>';
       if (!hits.length) h += '<div class="empty">맞는 내용이 없어요. 다른 단어로 해보세요.<br />예: 합병증, 익상근, 말라세지아, 아젤라산</div>';
       hits.forEach(function (r) {
+        var sn = snippet(r.raw || r.text, q);
         h += '<button class="res" data-cat="' + r.cat + '" data-id="' + r.id + '">' +
           '<div class="cat">' + LABEL[r.cat].icon + ' ' + LABEL[r.cat].name + ' · ' + esc(r.doc) + '</div>' +
           '<div class="ti">' + esc(r.title) + '</div>' +
-          '<div class="sn">' + snippet(r.text, q) + '</div></button>';
+          '<div class="sn">' + sn + '</div></button>';
       });
       resultsEl.innerHTML = h;
       Array.prototype.forEach.call(resultsEl.querySelectorAll('.res'), function (b) {
