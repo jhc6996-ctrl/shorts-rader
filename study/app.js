@@ -183,6 +183,11 @@
       '치료 결정이나 환자 설명의 근거로 쓸 때는 원문 출처와 <span class="badge ev-unknown">[미확인]</span> 표시를 함께 확인하세요.</div>';
 
     viewEl.innerHTML = h;
+    /* 표 폭: 열 수에 맞춰 최소 폭을 잡아 좁은 화면에서도 읽히게 */
+    Array.prototype.forEach.call(viewEl.querySelectorAll('table.md-table'), function (tb) {
+      var cols = tb.querySelectorAll('thead th').length || (tb.querySelector('tr') ? tb.querySelector('tr').children.length : 0);
+      if (cols) { tb.style.minWidth = Math.max(260, cols * 92) + 'px'; }
+    });
     bindView(d);
     if (state.q) applySearch();
   }
