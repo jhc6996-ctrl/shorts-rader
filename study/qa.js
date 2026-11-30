@@ -101,6 +101,8 @@
     if (token) {
       tries.push(function () { return readApiFile(token).then(function (x) { return x.data; }); });
     }
+    /* 토큰 없이도 GitHub API(공개 읽기)를 먼저 — raw/Pages 는 CDN 캐시가 5~10분 남는다 */
+    tries.push(function () { return readApiFile('').then(function (x) { return x.data; }); });
     tries.push(function () {
       return fetch(RAW_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('raw ' + r.status);
