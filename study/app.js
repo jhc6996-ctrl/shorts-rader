@@ -144,13 +144,11 @@
       '<button class="btn" id="allClose">전체 접기</button>' +
       '<span class="small">제목을 누르면 펼쳐집니다</span></div>';
 
-    /* TOC */
-    h += '<nav class="toc" id="toc">';
+    /* TOC — 자료 단위 */
+    h += '<nav class="toc" id="toc"><span class="toclabel">목차</span>';
     (d.docs || []).forEach(function (doc) {
-      d.sections.forEach(function (sec) {
-        if (sec.doc !== doc.key) return;
-        h += '<a href="#' + sec.id + '" data-jump="' + sec.id + '">' + esc(sec.title) + '</a>';
-      });
+      if (!d.sections.some(function (x) { return x.doc === doc.key; }) && !doc.lead) return;
+      h += '<a href="#doc-' + doc.key + '" data-jump="doc-' + doc.key + '">' + esc(doc.title) + '</a>';
     });
     h += '</nav>';
 
@@ -159,9 +157,14 @@
     (d.docs || []).forEach(function (doc, di) {
       var secs = d.sections.filter(function (x) { return x.doc === doc.key; });
       if (!secs.length && !doc.lead) return;
-      h += '<div class="docgroup">';
+      h += '<div class="docgroup" id="doc-' + doc.key + '">';
       h += '<div class="dochead"><span class="idx">' + (di + 1) + '</span><div><div class="ti">' + esc(doc.title) + '</div>' +
         (doc.note ? '<div class="no">' + esc(doc.note) + '</div>' : '') + '</div></div>';
+      if (secs.length > 1) {
+        h += '<div class="secchips">' + secs.map(function (sec) {
+          return '<a href="#' + sec.id + '" data-jump="' + sec.id + '">' + esc(sec.title) + '</a>';
+        }).join('') + '</div>';
+      }
       if (doc.lead) h += '<div class="body lead">' + doc.lead + '</div>';
       var lastPart = '';
       secs.forEach(function (sec) {
@@ -202,7 +205,10 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var sec = document.getElementById(a.dataset.jump);
-        if (sec) { sec.open = true; sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + sec.id); }
+        if (!sec) return;
+        if (sec.tagName === 'DETAILS') sec.open = true;
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + sec.id);
       });
     });
   }
