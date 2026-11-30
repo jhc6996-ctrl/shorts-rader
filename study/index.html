@@ -143,6 +143,7 @@ details.sec[open]>summary::after{transform:rotate(-135deg);margin-top:-1px}
 details.sec[open]>summary{border-bottom:1px solid var(--line-2)}
 details.sec>.body{padding:12px 15px 18px;font-size:14.5px;color:var(--ink-2);line-height:1.78}
 details.sec.hidden{display:none}
+details.sec{scroll-margin-top:132px}
 
 /* ---------- content ---------- */
 .body h4{font-size:14px;color:var(--ink);margin:18px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line-2)}
@@ -226,7 +227,7 @@ body.searching .dochead{margin-top:6px}
 #lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,14,.92);display:none;place-items:center;padding:14px}
 #lb.on{display:grid}
 #lb img{max-width:100%;max-height:88vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#lb .cap{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#e8e8e8;font-size:12px;padding:0 20px}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#f0f0f0;font-size:12px;padding:10px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent, rgba(0,0,0,.75))}
 #lb .close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;
   background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;font-size:18px}
 
@@ -272,9 +273,9 @@ body.searching .dochead{margin-top:6px}
 
 <div id="lb"><button class="close" aria-label="닫기">✕</button><img alt="" /><div class="cap"></div></div>
 
-<script src="data/nose.js?v=202611302055"></script>
-<script src="data/face.js?v=202611302055"></script>
-<script src="data/skin.js?v=202611302055"></script>
-<script src="app.js?v=202611302055"></script>
+<script src="data/nose.js?v=202611302057"></script>
+<script src="data/face.js?v=202611302057"></script>
+<script src="data/skin.js?v=202611302057"></script>
+<script src="app.js?v=202611302057"></script>
 </body>
 </html>
