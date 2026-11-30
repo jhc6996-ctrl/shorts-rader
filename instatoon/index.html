@@ -58,11 +58,12 @@
     .cut-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      min-width: 0;
     }
     .cut-card canvas {
       width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff;
     }
-    .stage-wrap { position: relative; }
+    .stage-wrap { position: relative; min-width: 0; }
     .stage-wrap canvas {
       display: block; touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab;
     }
