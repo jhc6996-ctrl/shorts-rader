@@ -2,5 +2,48 @@
   "v": 1,
   "note": "공부 노트(/study/) 비동기 질문함. 브라우저의 [질문 남기기]가 GitHub Contents API로 이 파일에 바로 커밋한다. 피클이 답할 때는 items[].answer에 {ts, by, text, sources[]}를 넣고 status를 'answered'로 바꾼다. status: pending(답변 대기) / answered(답변 완료).",
   "updated": "2026-12-01T00:00:00+09:00",
-  "items": []
+  "items": [
+    {
+      "id": "q-sample-1",
+      "ts": "2026-11-30T15:10:00.000Z",
+      "cat": "nose",
+      "catName": "코·실리프팅",
+      "doc": "co-anatomy",
+      "docTitle": "코 실리프팅 미용·해부학·부작용 총정리",
+      "sectionId": "co-anatomy-03",
+      "sectionTitle": "2. 부작용과 직결되는 해부학 (층위별 위험도)",
+      "q": "(렌더 점검용 예시) 코끝에 실을 넣으면 왜 잇몸 쪽으로 나올 수 있나요?",
+      "author": "jh",
+      "status": "answered",
+      "answer": {
+        "ts": "2026-11-30T15:20:00.000Z",
+        "by": "피클2",
+        "text": "코끝은 연부조직이 얇고 동맥이 얕게 지나요(98.3%). 실을 수직으로 눌러 넣으면 각도가 꺾여 ANS 앞 연부조직을 지나 윗잇몸 쪽으로 돌출될 수 있습니다.\n\n핵심은 깊이가 아니라 '방향'이에요. 진입 각도를 낮게 잡고 코끝을 들어 올리는 방향으로 넣는 게 원칙입니다.",
+        "sources": [
+          {
+            "title": "JCRM 60개 연구 고찰",
+            "url": "https://example.org/jcrm"
+          },
+          {
+            "title": "코 실리프팅(비너스코) 임상 정리 — 2. 정상 경로와 잘못된 경로",
+            "url": "https://jhc6996-ctrl.github.io/shorts-rader/study/#co-venusco-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q-sample-2",
+      "ts": "2026-11-30T16:02:00.000Z",
+      "cat": "skin",
+      "catName": "피부·외용제",
+      "doc": "",
+      "docTitle": "피부 기초",
+      "sectionId": "",
+      "sectionTitle": "",
+      "q": "(렌더 점검용 예시) 아젤라산이랑 살리실산 같이 써도 되나요?",
+      "author": "jh",
+      "status": "pending",
+      "answer": null
+    }
+  ]
 }
