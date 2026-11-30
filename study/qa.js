@@ -381,6 +381,7 @@
   function closePanel() {
     st.open = false;
     el.wrap.hidden = true;
+    if (el.tokenBox) el.tokenBox.hidden = true;
     document.body.classList.remove('qa-open');
     if (el.fab) el.fab.setAttribute('aria-expanded', 'false');
     if (el.input && !el.input.value.trim()) { try { localStorage.removeItem(LS_DRAFT); } catch (e) {} }
