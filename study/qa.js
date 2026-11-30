@@ -484,6 +484,8 @@
     }
 
     renderBadge();
+    /* 첫 화면에서 답변 대기 수를 배지에 띄우기 위해 한 번만 미리 읽는다 */
+    setTimeout(function () { if (!st.loaded && !st.loading) loadQa(); }, 1200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
