@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .tabs::-webkit-scrollbar{display:none}
 .tab{position:relative;display:flex;align-items:center;gap:6px;padding:9px 12px 11px;color:var(--muted);
   font-size:14px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.tshort{display:none}
 .tab .cnt{font-size:10.5px;font-weight:600;padding:1px 5px;border-radius:20px;background:var(--bg-soft);color:var(--muted)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tab[aria-selected="true"] .cnt{background:var(--accent-soft)}
@@ -231,6 +232,15 @@ body.searching .dochead{margin-top:6px}
 #lb .close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;
   background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;font-size:18px}
 
+@media(max-width:700px){
+  .toc{position:static;background:none;border-bottom:1px solid var(--line-2)}
+}
+@media(max-width:480px){
+  .tlong{display:none}
+  .tshort{display:inline}
+  .tab{padding:9px 9px 11px;font-size:13.5px}
+  .brand{font-size:13px}
+}
 @media(min-width:760px){
   .hero h1{font-size:29px}
   details.sec>.body{font-size:14.8px}
@@ -273,9 +283,9 @@ body.searching .dochead{margin-top:6px}
 
 <div id="lb"><button class="close" aria-label="닫기">✕</button><img alt="" /><div class="cap"></div></div>
 
-<script src="data/nose.js?v=202611302057"></script>
-<script src="data/face.js?v=202611302057"></script>
-<script src="data/skin.js?v=202611302057"></script>
-<script src="app.js?v=202611302057"></script>
+<script src="data/nose.js?v=20261130205750"></script>
+<script src="data/face.js?v=20261130205750"></script>
+<script src="data/skin.js?v=20261130205750"></script>
+<script src="app.js?v=20261130205750"></script>
 </body>
 </html>

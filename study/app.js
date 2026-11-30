@@ -74,7 +74,7 @@
       var c = LABEL[id];
       var n = state.q ? matchCount(id) : (DATA[id] ? DATA[id].sections.length : 0);
       return '<button class="tab" role="tab" data-cat="' + id + '" aria-selected="' + (state.cat === id && !resultsOn()) + '">' +
-        '<span>' + c.icon + ' ' + c.name + '</span><span class="cnt">' + n + '</span></button>';
+        '<span>' + c.icon + ' <span class="tlong">' + c.name + '</span><span class="tshort">' + c.short + '</span></span><span class="cnt">' + n + '</span></button>';
     }).join('');
     Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function (b) {
       b.addEventListener('click', function () { switchCat(b.dataset.cat); });
