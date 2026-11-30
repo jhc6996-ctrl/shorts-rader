@@ -145,13 +145,14 @@
       '<button class="btn" id="allClose">전체 접기</button>' +
       '<span class="small">제목을 누르면 펼쳐집니다</span></div>';
 
-    /* TOC — 자료 단위 */
-    h += '<nav class="toc" id="toc"><span class="toclabel">목차</span>';
+    /* TOC — 자료 단위 (데스크톱에서는 좌측 고정) */
+    var toc = '<aside class="tocwrap"><nav class="toc" id="toc"><span class="toclabel">목차 · 자료 ' + (d.docs || []).length + '편</span>';
     (d.docs || []).forEach(function (doc) {
       if (!d.sections.some(function (x) { return x.doc === doc.key; }) && !doc.lead) return;
-      h += '<a href="#doc-' + doc.key + '" data-jump="doc-' + doc.key + '">' + esc(doc.title) + '</a>';
+      toc += '<a href="#doc-' + doc.key + '" data-jump="doc-' + doc.key + '">' + esc(doc.title) + '</a>';
     });
-    h += '</nav>';
+    toc += '</nav></aside>';
+    h += '<div class="layout">' + toc + '<div class="content">';
 
     /* docs + sections */
     var i = 0;
@@ -177,6 +178,7 @@
       h += '</div>';
     });
 
+    h += '</div></div>';   /* /content /layout */
     h += '<div class="foot">코·안면비대칭·피부 공부 노트 · 논문·공개 자료와 진료 기록을 정리한 개인 학습용 문서입니다.<br />' +
       '치료 결정이나 환자 설명의 근거로 쓸 때는 원문 출처와 <span class="badge ev-unknown">[미확인]</span> 표시를 함께 확인하세요.</div>';
 

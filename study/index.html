@@ -73,6 +73,19 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 /* ---------- layout ---------- */
 main{max-width:var(--maxw);margin:0 auto;padding:18px 16px 120px}
+.layout{display:block}
+.content{min-width:0}
+@media(min-width:1000px){main{max-width:1120px}}
+@media(min-width:1000px){
+  .layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:30px;align-items:start}
+  .tocwrap{position:sticky;top:128px;max-height:calc(100vh - 150px);overflow-y:auto;padding-right:4px}
+}
+@media(min-width:1000px){
+  .toc{flex-direction:column;overflow:visible;position:static;background:none;gap:2px;padding:0}
+  .toc a{white-space:normal;border-radius:8px;padding:7px 10px;line-height:1.4;font-size:12.5px;border:1px solid transparent;background:transparent}
+  .toc a:hover{background:var(--card);border-color:var(--line)}
+  .toclabel{padding:0 10px 6px}
+}
 .hero{margin:6px 0 18px}
 .hero h1{font-size:24px;line-height:1.35;margin:0 0 6px;letter-spacing:-.02em}
 .hero .sub{color:var(--muted);font-size:13.5px}
@@ -171,6 +184,8 @@ blockquote.quote{margin:0 0 12px;padding:10px 12px 10px 14px;border-left:3px sol
 blockquote.say{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft);
   color:var(--ink);font-size:13.8px;border-left:none}
 blockquote.say::before{content:"💬 ";}
+blockquote.warn{background:var(--warn-soft);border-left:3px solid var(--warn);color:var(--ink-2);border-radius:0 8px 8px 0}
+blockquote.warn::before{content:"⚠️ "; }
 
 .callout{border:1px solid color-mix(in srgb,var(--accent) 28%, var(--line));background:color-mix(in srgb,var(--accent) 5%, var(--card));
   border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:13.8px}
@@ -283,9 +298,9 @@ body.searching .dochead{margin-top:6px}
 
 <div id="lb"><button class="close" aria-label="닫기">✕</button><img alt="" /><div class="cap"></div></div>
 
-<script src="data/nose.js?v=20261130210000"></script>
-<script src="data/face.js?v=20261130210000"></script>
-<script src="data/skin.js?v=20261130210000"></script>
-<script src="app.js?v=20261130210000"></script>
+<script src="data/nose.js?v=20261130210029"></script>
+<script src="data/face.js?v=20261130210029"></script>
+<script src="data/skin.js?v=20261130210029"></script>
+<script src="app.js?v=20261130210029"></script>
 </body>
 </html>
