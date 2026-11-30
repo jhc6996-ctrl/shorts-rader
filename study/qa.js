@@ -164,6 +164,7 @@
     if (!view || view.style.display === 'none') return ctx;   /* 전체 검색 화면 */
     var secs = document.querySelectorAll('details.sec'), best = null, bestTop = -1e9, i, r;
     var line = Math.min(window.innerHeight * 0.4, 260);
+    if (st.open && window.innerWidth < 760) line = Math.min(window.innerHeight * 0.2, 180);  /* 바텀시트가 가리는 부분 제외 */
     for (i = 0; i < secs.length; i++) {
       if (secs[i].classList.contains('hidden')) continue;
       r = secs[i].getBoundingClientRect();
@@ -431,6 +432,7 @@
       el.input.style.height = Math.min(el.input.scrollHeight, 120) + 'px';
       try { localStorage.setItem(LS_DRAFT, el.input.value); } catch (e) {}
     });
+    el.input.addEventListener('focus', function () { if (st.open) renderCtx(); });
     el.input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); }
     });

@@ -240,6 +240,93 @@ body.searching .dochead{margin-top:6px}
   display:grid;place-items:center;color:var(--ink-2);font-size:15px}
 .fab button:active{transform:scale(.95)}
 
+/* ---------- 공부 질문함 (비동기 큐) ---------- */
+.fab-qa{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;
+  display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;
+  background:#0f766e;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 8px 22px rgba(15,118,110,.28), 0 2px 6px rgba(16,24,40,.12)}
+.fab-qa .ic{font-size:14px;line-height:1}
+.fab-qa:active{transform:scale(.97)}
+.fab-qa[aria-expanded="true"]{background:#0b5b55}
+.fab-qa .badge-n{min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:#0b5b55;
+  display:grid;place-items:center;font-size:10.5px;font-weight:800}
+.fab-qa .badge-n[hidden]{display:none}
+
+.qa-wrap{position:fixed;inset:0;z-index:90}
+.qa-wrap[hidden]{display:none}
+.qa-scrim{position:absolute;inset:0;background:rgba(10,12,14,.36);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.qa-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;
+  background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+  box-shadow:0 -10px 44px rgba(0,0,0,.22);max-height:78vh;padding-bottom:env(safe-area-inset-bottom);
+  animation:qaUp .2s ease-out}
+@keyframes qaUp{from{transform:translateY(24px);opacity:.7}to{transform:translateY(0);opacity:1}}
+@keyframes qaPop{from{transform:translateY(10px) scale(.995);opacity:.6}to{transform:translateY(0) scale(1);opacity:1}}
+.qa-grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+.qa-head{display:flex;align-items:flex-start;gap:10px;padding:10px 14px 10px;border-bottom:1px solid var(--line-2)}
+.qa-tit{min-width:0}
+.qa-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.qa-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.qa-hact{display:flex;gap:6px;flex:0 0 auto}
+.qa-ic{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  display:grid;place-items:center;font-size:14px}
+.qa-ic:active{background:var(--bg-soft)}
+.qa-list{flex:1 1 auto;min-height:110px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:12px 14px 14px;display:flex;flex-direction:column;gap:16px}
+.qa-empty{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;padding:26px 8px}
+.qa-dim{font-size:11px;color:var(--muted);opacity:.8}
+.qa-item{display:flex;flex-direction:column;gap:6px}
+.qa-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:10.5px;color:var(--muted)}
+.qa-tag{line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qa-time{flex:0 0 auto;white-space:nowrap;opacity:.85}
+.qa-q{align-self:flex-end;max-width:90%;background:var(--accent-soft);color:var(--ink);
+  border-radius:13px 13px 4px 13px;padding:9px 12px;font-size:13.5px;line-height:1.65;word-break:break-word;
+  border:1px solid color-mix(in srgb,var(--accent) 18%, transparent)}
+.qa-a{align-self:flex-start;max-width:96%;background:var(--bg-soft);border:1px solid var(--line-2);
+  border-radius:13px 13px 13px 4px;padding:10px 12px;font-size:13.2px;line-height:1.72;color:var(--ink-2)}
+.qa-aby{font-size:10.5px;font-weight:700;color:var(--accent-ink);margin-bottom:4px}
+.qa-src{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.6}
+.qa-src b{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.qa-src .row a{border-bottom:none;text-decoration:underline;color:var(--accent-ink)}
+.qa-pend{align-self:flex-start;font-size:11px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:5px 9px}
+.qa-itemact{display:flex;gap:6px}
+.qa-mini{font-size:10.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:7px;padding:3px 8px;background:var(--card)}
+.qa-compose{flex:0 0 auto;border-top:1px solid var(--line-2);padding:10px 14px 12px;background:var(--card)}
+.qa-ctx{display:flex;gap:6px;font-size:11px;line-height:1.5;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:8px;padding:6px 9px;margin-bottom:8px}
+.qa-ctx .pin{flex:0 0 auto;opacity:.75}
+.qa-ctx .ctxt{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#qaInput{width:100%;resize:none;border:1px solid var(--line);border-radius:10px;
+  padding:9px 11px;font:inherit;font-size:13.5px;line-height:1.6;background:var(--card);color:var(--ink);
+  outline:none;min-height:46px;max-height:120px}
+#qaInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%, transparent)}
+.qa-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.qa-btn{font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2)}
+.qa-btn:active{background:var(--bg-soft)}
+.qa-btn.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+.qa-btn.primary:disabled{opacity:.6}
+.qa-btn.ghost{color:var(--muted)}
+.qa-tokenbox{border:1px solid var(--line-2);background:var(--bg-soft);border-radius:10px;padding:10px;margin-top:9px}
+.qa-tokenbox[hidden]{display:none}
+.qa-field{display:block;margin-bottom:7px}
+.qa-field span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.qa-field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;
+  font:inherit;font-size:12.5px;background:var(--card);color:var(--ink);outline:none}
+.qa-steps{font-size:10.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+.qa-steps a{border-bottom:none;text-decoration:underline}
+.qa-msg{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
+.qa-msg:empty{display:none}
+.qa-msg.err{color:var(--danger)}
+.qa-note{font-size:10px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.qa-note code{font-size:10px}
+@media(min-width:760px){
+  .qa-sheet{left:auto;right:20px;bottom:20px;width:420px;max-height:min(700px, calc(100vh - 100px));
+    border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.24);animation:qaPop .18s ease-out}
+  .qa-grab{display:none}
+  .qa-scrim{background:rgba(10,12,14,.16);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(max-width:400px){.fab-qa{padding:10px 12px;font-size:12.5px}}
+
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,14,.92);display:none;place-items:center;padding:14px}
 #lb.on{display:grid}
@@ -262,7 +349,7 @@ body.searching .dochead{margin-top:6px}
   details.sec>.body{font-size:14.8px}
   main{padding-top:26px}
 }
-@media print{.topbar,.fab,.toc,.toolbar{display:none}details.sec{break-inside:avoid}}
+@media print{.topbar,.fab,.fab-qa,.qa-wrap,.toc,.toolbar{display:none !important}details.sec{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -292,6 +379,10 @@ body.searching .dochead{margin-top:6px}
   <div id="results"></div>
 </main>
 
+<button class="fab-qa" id="qaFab" type="button" aria-expanded="false" aria-controls="qaWrap" title="공부 질문하기">
+  <span class="ic">💬</span><span class="t">공부 질문하기</span><span class="badge-n" id="qaBadge" hidden>0</span>
+</button>
+
 <div class="fab">
   <button id="expandBtn" title="전체 펼치기" aria-label="전체 펼치기">⌄</button>
   <button id="topBtn" title="맨 위로" aria-label="맨 위로">↑</button>
@@ -299,9 +390,51 @@ body.searching .dochead{margin-top:6px}
 
 <div id="lb"><button class="close" aria-label="닫기">✕</button><img alt="" /><div class="cap"></div></div>
 
+<div class="qa-wrap" id="qaWrap" hidden>
+  <div class="qa-scrim" id="qaScrim"></div>
+  <section class="qa-sheet" id="qaSheet" role="dialog" aria-modal="true" aria-labelledby="qaTitle">
+    <div class="qa-grab"></div>
+    <header class="qa-head">
+      <div class="qa-tit">
+        <div class="qa-title" id="qaTitle">💬 공부 질문함</div>
+        <div class="qa-sub" id="qaSub">질문을 남기면 피클이 답을 달아 드려요 (API 비용 0원)</div>
+      </div>
+      <div class="qa-hact">
+        <button class="qa-ic" id="qaRefresh" type="button" title="새로고침" aria-label="새로고침">↻</button>
+        <button class="qa-ic" id="qaClose" type="button" title="닫기" aria-label="닫기">✕</button>
+      </div>
+    </header>
+    <div class="qa-list" id="qaList"></div>
+    <div class="qa-compose">
+      <div class="qa-ctx" id="qaCtx"></div>
+      <textarea id="qaInput" rows="2" placeholder="궁금한 걸 그대로 적어 주세요. 예: 코끝 실이 6개월 뒤에 왜 처지나요?"></textarea>
+      <div class="qa-actions">
+        <button class="qa-btn primary" id="qaSend" type="button">질문 남기기</button>
+        <button class="qa-btn" id="qaCopy" type="button">복사해서 피클에게</button>
+        <button class="qa-btn ghost" id="qaTokenBtn" type="button">토큰</button>
+      </div>
+      <div class="qa-tokenbox" id="qaTokenBox" hidden>
+        <label class="qa-field"><span>이름</span><input id="qaName" type="text" autocomplete="off" maxlength="20" placeholder="jh" /></label>
+        <label class="qa-field"><span>GitHub 토큰 (저장소 쓰기 권한)</span><input id="qaTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… 또는 ghp_…" /></label>
+        <div class="qa-actions"><button class="qa-btn" id="qaTokenClear" type="button">토큰 지우기</button><button class="qa-btn primary" id="qaTokenSave" type="button">저장</button></div>
+        <div class="qa-msg" id="qaTokenMsg"></div>
+        <p class="qa-steps">토큰은 한 번만 만들면 돼요 · 이 브라우저(localStorage)에만 저장되고 서버로 따로 보내지 않아요.<br />
+          ① GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token<br />
+          ② Repository access: Only select repositories → <code>shorts-rader</code><br />
+          ③ Permissions → Contents: <b>Read and write</b> → 만든 토큰을 위 칸에 붙여넣기<br />
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub에서 토큰 만들기 →</a></p>
+        <p class="qa-note">/office/ 톡방과 같은 토큰을 함께 써요.</p>
+      </div>
+      <div class="qa-msg" id="qaMsg"></div>
+      <p class="qa-note">질문과 답변은 공개 저장소(<code>study/qa.json</code>)에 쌓여요 · 개인정보는 적지 마세요.</p>
+    </div>
+  </section>
+</div>
+
 <script src="data/nose.js?v=20261130210610"></script>
 <script src="data/face.js?v=20261130210610"></script>
 <script src="data/skin.js?v=20261130210610"></script>
 <script src="app.js?v=20261130210610"></script>
+<script src="qa.js?v=20261201010000"></script>
 </body>
 </html>
