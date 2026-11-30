@@ -272,6 +272,8 @@
     if (!q) {
       resultsEl.classList.remove('on'); resultsEl.innerHTML = '';
       viewEl.style.display = '';
+      document.body.classList.remove('searching');
+      var meta0 = document.getElementById('searchMeta'); if (meta0) meta0.remove();
       Array.prototype.forEach.call(document.querySelectorAll('details.sec'), function (s) {
         s.classList.remove('hidden'); unhighlight(s);
       });
@@ -302,6 +304,7 @@
     /* scope: current tab */
     resultsEl.classList.remove('on'); resultsEl.innerHTML = '';
     viewEl.style.display = '';
+    document.body.classList.add('searching');
     var shown = 0;
     Array.prototype.forEach.call(document.querySelectorAll('details.sec'), function (s) {
       unhighlight(s);
@@ -310,6 +313,15 @@
       s.classList.toggle('hidden', !hit);
       if (hit) { s.open = true; highlight(s, q); shown++; }
     });
+    var meta = document.getElementById('searchMeta');
+    if (!meta) {
+      meta = document.createElement('div'); meta.id = 'searchMeta'; meta.className = 'reshead';
+      viewEl.insertBefore(meta, viewEl.firstChild);
+    }
+    meta.innerHTML = shown
+      ? '<b>' + LABEL[state.cat].name + '</b> 안에서 <b>' + shown + '</b>개 섹션이 “' + esc(q) + '”와 맞았습니다 · <span class="jumpall">전체에서 보기</span>'
+      : '';
+    meta.onclick = function (e) { if (e.target.classList.contains('jumpall')) { setScope('all'); applySearch(); } };
     var tip = document.getElementById('searchTip');
     if (!shown) {
       if (!tip) {
