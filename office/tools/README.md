@@ -9,15 +9,24 @@
 | --- | --- |
 | `index.html` | 잠금 화면(게이트). 암호문을 받아 PBKDF2 로 열쇠를 만들고 WebCrypto 로 복호화한 뒤 페이지를 그린다. 내용은 들어 있지 않다. |
 | `app.enc.json` | 대시보드 HTML(데이터 포함) 암호문 |
-| `chat.enc.json` | 톡방 메시지 암호문 (브라우저에서 전송할 때 이 파일만 다시 커밋된다) |
+| `chat.enc.json` | 톡방 시드 메시지 암호문 (2026-12-02부터 새 메시지는 GitHub 가 아니라 중계 서버에 쌓인다) |
 | `room.jpg`, `icon-*.png`, `manifest.json` | 공개해도 되는 이미지·PWA 설정 |
 
 ## 평문 소스 (저장소에 커밋하지 않음 — `.gitignore` 의 `office/src/`)
 
 - `office/src/index.html` — 대시보드 원본(마크업·CSS·JS). `<!--OFFICE_DATA-->` 자리에 데이터가 주입된다.
 - `office/src/data.json` — 대시보드 데이터
-- `office/src/chat.json` — 톡방 시드(브라우저에서 쌓인 메시지는 `chat.enc.json` 에만 있다)
+- `office/src/chat.json` — 톡방 시드(2026-12-02부터 새 메시지는 중계 서버에만 쌓인다)
 - `office/src/.key` — 빌드용 비밀번호 (커밋 금지)
+
+## 톡방 전송 경로 (2026-12-02~)
+
+- 브라우저는 `chat.enc.json`(시드)과 중계 서버 `chat_list` 를 함께 받아 id 중복을 제거해 보여준다.
+- 새 메시지는 `chat_send` 로 보낸다. GitHub 토큰이 필요 없다.
+- `CHAT_KEY` 는 `office/src/index.html` 에만 두고, 빌드하면 `app.enc.json` 암호문 안에만 들어간다.
+  공개 HTML·JS·저장소 평문에 `CHAT_KEY` 가 나가면 안 된다.
+- `ADMIN_KEY` 는 저장소에 절대 넣지 않는다 (삭제·답변 전용).
+- 시드 메시지를 바꿀 때만 `--with-chat` 로 `chat.enc.json` 을 다시 만든다.
 
 ## 다시 빌드하기
 
