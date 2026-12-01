@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "note": "공부 노트(/study/) 비동기 질문함. 브라우저의 [질문 남기기]가 GitHub Contents API로 이 파일에 바로 커밋한다. 피클이 답할 때는 items[].answer에 {ts, by, text, sources[]}를 넣고 status를 'answered'로 바꾼다. status: pending(답변 대기) / answered(답변 완료).",
+  "note": "공부 노트(/study/) 비동기 질문함. 2026-12-02부터 브라우저의 [질문 남기기]는 Google Apps Script 중계 서버(study_ask/study_list)로 바로 보낸다. 이 파일은 예전 GitHub 커밋 방식으로 쌓인 기록의 보관용이며, qa.js가 중계 서버 목록과 함께 읽어서 보여준다. status: pending(답변 대기) / answered(답변 완료).",
   "updated": "2026-12-01T01:10:00+09:00",
   "items": []
 }

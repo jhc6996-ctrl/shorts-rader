@@ -1,6 +1,6 @@
-/* 공부 노트 💬 질문함 — GitHub 저장소에 쌓는 비동기 질문 큐 (API 비용 0원)
-   · 질문은 study/qa.json 에 커밋되고, 피클이 나중에 answer 를 채우면 답변 말풍선으로 보인다.
-   · 토큰은 /office/ 톡방과 같은 localStorage 키(office.gh.token)를 함께 쓴다. */
+/* 공부 노트 💬 질문함 — 무토큰 중계 서버(Google Apps Script)에 바로 쌓는 비동기 질문 큐 (API 비용 0원)
+   · 질문은 study/qa.json 커밋 없이 중계 서버에 즉시 저장되고, 피클이 나중에 answer 를 채우면 답변 말풍선으로 보인다.
+   · 토큰 입력 없이 등록·조회. 예전 study/qa.json 기록이 있으면 함께 읽어서 보여준다. */
 (function () {
   'use strict';
 
@@ -8,8 +8,8 @@
   var QPATH = 'study/qa.json';
   var RAW_URL = 'https://raw.githubusercontent.com/' + REPO + '/main/' + QPATH;
   var API_URL = 'https://api.github.com/repos/' + REPO + '/contents/' + QPATH;
-  var LS_TOKEN = 'office.gh.token';        /* /office/ 톡방과 공유 */
-  var LS_TOKEN_ALT = 'study.gh.token';
+  var RELAY_URL = 'https://script.google.com/macros/s/AKfycbwTVYhsNb3vf52qNJ2p0jRFViWIyDV7H-Iuihe6AQHE1OIuudoyFzcVAF2kFktJnWxqkg/exec';
+  var STUDY_KEY = '2641724148a1a1a89a9ca827504d5ea6';   /* /study/ 는 공개 페이지 — 스팸 방지용 1차 키 */
   var LS_DRAFT = 'study.qa.draft';
   var LS_NAME = 'study.qa.name';
 
@@ -19,7 +19,7 @@
     skin: { icon: '🧴', name: '피부·외용제' }
   };
 
-  var st = { items: [], loaded: false, loading: false, err: '', open: false, busy: false, ctx: null, lastQ: '' };
+  var st = { items: [], loaded: false, loading: false, err: '', warn: '', open: false, busy: false, ctx: null, lastQ: '' };
   var pinned = { id: '' };
   var el = {};
 
@@ -56,16 +56,7 @@
     return /^https?:\/\//i.test(u) ? u : '';
   }
 
-  /* ---------- token ---------- */
-  function getToken() {
-    try { return localStorage.getItem(LS_TOKEN) || localStorage.getItem(LS_TOKEN_ALT) || ''; } catch (e) { return ''; }
-  }
-  function setToken(t) {
-    try {
-      if (t) { localStorage.setItem(LS_TOKEN, t); localStorage.removeItem(LS_TOKEN_ALT); }
-      else { localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_TOKEN_ALT); }
-    } catch (e) {}
-  }
+  /* ---------- token (더 이상 필요 없음 · 이름만 저장) ---------- */
   function getName() {
     try { return localStorage.getItem(LS_NAME) || 'jh'; } catch (e) { return 'jh'; }
   }
@@ -73,7 +64,57 @@
     try { n ? localStorage.setItem(LS_NAME, n) : localStorage.removeItem(LS_NAME); } catch (e) {}
   }
 
-  /* ---------- 원격 읽기 : 토큰(API) → raw → 같은 폴더 ---------- */
+  /* ---------- 중계 서버 (무토큰) ---------- */
+  function relayQs(params) {
+    return Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k]);
+    }).join('&');
+  }
+  function relayGet(params) {
+    return fetch(RELAY_URL + '?' + relayQs(params) + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('relay ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || 'relay error');
+        return j;
+      });
+  }
+  function relayPost(body) {
+    /* CORS preflight 를 피하려고 text/plain 으로 보낸다 (서버가 본문을 JSON 으로 읽는다) */
+    return fetch(RELAY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('relay ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'relay error');
+      return j;
+    });
+  }
+  function fromRelay(it) {
+    it = it || {};
+    var ans = String(it.answer || '').trim();
+    return {
+      id: it.id || ('q-' + Math.random().toString(36).slice(2)),
+      ts: it.created_at || it.ts || nowIso(),
+      section: it.section || '',
+      author: it.author || '',
+      q: it.question || it.q || '',
+      status: it.status || (ans ? 'answered' : 'pending'),
+      answer: ans ? { text: ans, by: '피클', ts: it.answered_at || it.created_at || '' } : null
+    };
+  }
+  function readRelay() {
+    return relayGet({ action: 'study_list', key: STUDY_KEY }).then(function (j) {
+      return (j.items || []).map(fromRelay);
+    });
+  }
+
+  /* ---------- 기존 기록(study/qa.json) 읽기 : API → raw → 같은 폴더 ---------- */
   function ghHeaders(token, json) {
     var h = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
     if (json) h['Content-Type'] = 'application/json';
@@ -96,12 +137,8 @@
         });
       });
   }
-  function readRemote() {
-    var token = getToken(), tries = [];
-    if (token) {
-      tries.push(function () { return readApiFile(token).then(function (x) { return x.data; }); });
-    }
-    /* 토큰 없이도 GitHub API(공개 읽기)를 먼저 — raw/Pages 는 CDN 캐시가 5~10분 남는다 */
+  function readLegacy() {
+    var tries = [];
     tries.push(function () { return readApiFile('').then(function (x) { return x.data; }); });
     tries.push(function () {
       return fetch(RAW_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
@@ -126,38 +163,47 @@
     }
   }
 
-  /* ---------- 원격 쓰기 : 질문 1건 커밋 ---------- */
-  function commitItem(item, attempt) {
-    attempt = attempt || 0;
-    var token = getToken();
-    if (!token) return Promise.reject(new Error('토큰 없음'));
-    return readApiFile(token).then(function (cur) {
-      var d = cur.data, exists = d.items.some(function (x) { return x && x.id === item.id; });
-      if (!exists) d.items.push(item);
-      d.v = d.v || 1;
-      d.updated = nowIso();
-      var body = {
-        message: 'study: 질문 — ' + String(item.sectionTitle || item.docTitle || item.catName || 'note').slice(0, 60),
-        content: b64(JSON.stringify(d, null, 2) + '\n'),
-        branch: 'main'
-      };
-      if (cur.sha) body.sha = cur.sha;
-      return fetch(API_URL, {
-        method: 'PUT',
-        headers: ghHeaders(token, true),
-        body: JSON.stringify(body)
-      }).then(function (r) {
-        if (r.ok) return d;
-        return r.text().then(function (t) {
-          var e = new Error('GitHub ' + r.status);
-          e.status = r.status; e.detail = t.slice(0, 200);
-          throw e;
-        });
-      });
+  /* ---------- 두 곳을 함께 읽기 (중계 서버 + 기존 기록, id 중복 제거) ---------- */
+  function readRemote() {
+    var errs = [], okCount = 0;
+    var relayP = readRelay().then(function (list) {
+      okCount++;
+      return list;
     }).catch(function (e) {
-      /* 다른 곳에서 동시에 커밋해 sha 가 바뀐 경우 한 번만 다시 */
-      if ((e.status === 409 || e.status === 422) && attempt < 2) return commitItem(item, attempt + 1);
-      throw e;
+      errs.push('중계 ' + ((e && e.message) || 'error'));
+      return [];
+    });
+    var legacyP = readLegacy().then(function (d) {
+      okCount++;
+      return (d && d.items) || [];
+    }).catch(function (e) {
+      errs.push('기존 기록 ' + ((e && e.message) || 'error'));
+      return [];
+    });
+    return Promise.all([relayP, legacyP]).then(function (res) {
+      if (!okCount) throw new Error(errs.join(' / ') || '연결 실패');
+      var out = [], seen = {};
+      res[0].concat(res[1]).forEach(function (it) {
+        if (!it || !it.id || seen[it.id]) return;
+        seen[it.id] = true;
+        out.push(it);
+      });
+      st.warn = errs.length ? errs.join(' / ') : '';
+      return { items: out };
+    });
+  }
+
+  /* ---------- 질문 1건 바로 보내기 (중계 서버) ---------- */
+  function askRelay(item) {
+    var c = st.ctx || computeCtx();
+    return relayPost({
+      action: 'study_ask',
+      key: STUDY_KEY,
+      section: ctxText(c),
+      author: item.author || getName(),
+      question: item.q
+    }).then(function (j) {
+      return j.item ? fromRelay(j.item) : item;
     });
   }
 
@@ -226,12 +272,23 @@
     return h + '</div>';
   }
 
-  function itemHtml(it) {
-    var h = '<div class="qa-item">';
-    h += '<div class="qa-meta"><span class="qa-tag">' + esc(ctxText({
+  function itemTagText(it) {
+    if (it.section) return it.section;
+    return ctxText({
       icon: (CAT[it.cat] || {}).icon, catName: it.catName || (CAT[it.cat] || {}).name || it.cat,
       docTitle: it.docTitle, sectionTitle: it.sectionTitle
-    })) + '</span><span class="qa-time">' + esc(fmtTime(it.ts)) + '</span></div>';
+    });
+  }
+
+  function statusChip(it) {
+    var done = it.status === 'answered' || !!(it.answer && it.answer.text);
+    return '<span class="qa-st ' + (done ? 'done' : 'wait') + '">' +
+      (done ? '✅ 답변 완료' : '⏳ 답변 대기') + '</span>';
+  }
+
+  function itemHtml(it) {
+    var h = '<div class="qa-item">';
+    h += '<div class="qa-meta"><span class="qa-tag">' + esc(itemTagText(it)) + '</span><span class="qa-time">' + esc(fmtTime(it.ts)) + '</span></div>';
     h += '<div class="qa-q">' + nl2br(it.q || '') + '</div>';
     var a = it.answer;
     if (a && (a.text || a.html)) {
@@ -240,9 +297,10 @@
       h += sourcesHtml(a.sources);
       h += '</div>';
     } else {
-      h += '<div class="qa-pend">답변 대기 중 · 복사해서 피클에게 보내면 바로 답을 받아요</div>';
+      h += '<div class="qa-pend">답변 대기 중 · 비서가 확인하고 답을 달면 여기에 나타나요</div>';
     }
-    h += '<div class="qa-itemact"><button class="qa-mini" data-copy="' + esc(it.id) + '">질문 복사</button></div>';
+    h += '<div class="qa-itemact">' + statusChip(it) +
+      '<button class="qa-mini" data-copy="' + esc(it.id) + '">질문 복사</button></div>';
     h += '</div>';
     return h;
   }
@@ -282,7 +340,7 @@
     if (el.sub) {
       el.sub.textContent = st.loaded
         ? '질문 ' + st.items.length + ' · 답변 대기 ' + n + ' · ↻ 새로고침으로 최신 답변 확인'
-        : '질문을 남기면 피클이 답을 달아 드려요 (API 비용 0원)';
+        : '질문을 남기면 비서가 답을 달아 드려요 (토큰 없이 바로 등록)';
     }
   }
 
@@ -341,26 +399,20 @@
     var text = (el.input.value || '').trim();
     if (!text) { msg('질문을 먼저 적어 주세요.', true); if (el.input) el.input.focus(); return; }
     var item = makeItem(text);
-    if (!getToken()) {
-      copyToClipboard(fmtForPickle(item),
-        '복사했어요 → 피클에게 붙여넣어 보내면 답이 여기에 달려요. (토큰을 넣으면 여기서 바로 저장돼요)',
-        '복사가 막혔어요. [토큰]에 GitHub 토큰을 넣으면 바로 저장돼요.');
-      return;
-    }
-    st.busy = true; msg('저장 중…', false);
+    st.busy = true; msg('보내는 중…', false);
     if (el.send) el.send.disabled = true;
-    commitItem(item).then(function (d) {
-      st.items = d.items || [];
+    askRelay(item).then(function (saved) {
+      st.items = st.items.filter(function (x) { return x.id !== saved.id; }).concat([saved]);
       st.loaded = true; st.err = '';
       el.input.value = ''; el.input.style.height = '';
       try { localStorage.removeItem(LS_DRAFT); } catch (e) {}
       renderList(); renderBadge();
-      msg('질문을 저장했어요. 피클이 확인하고 답을 달면 여기 나타나요.');
+      msg('질문을 접수했어요 · 비서가 답을 달면 여기에 표시돼요. ↻ 로 새로고침할 수 있어요.');
       if (el.list) el.list.scrollTop = 0;
     }).catch(function (e) {
       copyToClipboard(fmtForPickle(item),
-        '저장이 안 돼서 대신 복사했어요 (' + (e.message || 'error') + ') → 피클에게 붙여넣어 보내 주세요.',
-        '저장 실패 (' + (e.message || 'error') + ')');
+        '전송이 안 돼서 대신 복사했어요 (' + (e.message || 'error') + ') → 비서에게 붙여넣어 보내 주세요.',
+        '전송 실패 (' + (e.message || 'error') + ')');
     }).then(function () {
       st.busy = false; if (el.send) el.send.disabled = false;
     });
@@ -390,7 +442,6 @@
   function closePanel() {
     st.open = false;
     el.wrap.hidden = true;
-    if (el.tokenBox) el.tokenBox.hidden = true;
     document.body.classList.remove('qa-open');
     if (el.fab) el.fab.setAttribute('aria-expanded', 'false');
     if (el.input && !el.input.value.trim()) { try { localStorage.removeItem(LS_DRAFT); } catch (e) {} }
@@ -411,14 +462,9 @@
     });
   }
 
-  /* ---------- 토큰 박스 ---------- */
-  function tokenBox() {
-    var has = !!getToken();
-    el.tokenInput.value = '';
-    el.tokenInput.placeholder = has ? '토큰이 저장돼 있어요 (새 값으로 바꾸려면 입력)' : 'github_pat_… 또는 ghp_…';
-    el.tokenMsg.textContent = has ? '✅ 토큰 있음 · 질문이 바로 저장돼요' : '토큰이 없어요 · [복사해서 피클에게]로 보낼 수 있어요';
-    el.tokenMsg.className = 'qa-msg';
-    el.name.value = getName();
+  /* ---------- 이름 입력 ---------- */
+  function nameBox() {
+    if (el.name) el.name.value = getName();
   }
 
   /* ---------- init ---------- */
@@ -426,8 +472,6 @@
     el.fab = $('qaFab'); el.badge = $('qaBadge'); el.wrap = $('qaWrap'); el.sheet = $('qaSheet');
     el.list = $('qaList'); el.ctx = $('qaCtx'); el.input = $('qaInput'); el.send = $('qaSend');
     el.copy = $('qaCopy'); el.refresh = $('qaRefresh'); el.close = $('qaClose');
-    el.tokenBtn = $('qaTokenBtn'); el.tokenBox = $('qaTokenBox'); el.tokenInput = $('qaTokenInput');
-    el.tokenSave = $('qaTokenSave'); el.tokenClear = $('qaTokenClear'); el.tokenMsg = $('qaTokenMsg');
     el.name = $('qaName'); el.msg = $('qaMsg'); el.sub = $('qaSub');
     if (!el.fab || !el.wrap) return;
 
@@ -451,28 +495,13 @@
     el.input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); }
     });
-    el.tokenBtn.addEventListener('click', function () {
-      var on = el.tokenBox.hidden;
-      el.tokenBox.hidden = !on;
-      if (on) { tokenBox(); setTimeout(function () { try { el.tokenBox.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 30); }
-    });
-    el.tokenSave.addEventListener('click', function () {
-      var t = (el.tokenInput.value || '').trim();
-      if (t && !/^(ghp_|github_pat_|gho_|ghu_|ghs_)/.test(t)) {
-        el.tokenMsg.textContent = '토큰 형식이 아니에요 (github_pat_… 또는 ghp_…)';
-        el.tokenMsg.className = 'qa-msg err';
-        return;
-      }
-      if (t) setToken(t);
-      setName((el.name.value || '').trim().slice(0, 20));
-      tokenBox();
-      el.tokenMsg.textContent = t ? '저장했어요. 이제 질문을 바로 저장할 수 있어요.' : '이름만 저장했어요.';
-    });
-    el.tokenClear.addEventListener('click', function () {
-      setToken('');
-      tokenBox();
-      el.tokenMsg.textContent = '토큰을 지웠어요. 이제 [복사해서 피클에게]로 보내요.';
-    });
+    if (el.name) {
+      el.name.value = getName();
+      el.name.addEventListener('change', function () {
+        setName((el.name.value || '').trim().slice(0, 20));
+        el.name.value = getName();
+      });
+    }
 
     /* 현재 섹션 추적 */
     var tick = null;

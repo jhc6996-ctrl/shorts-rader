@@ -288,8 +288,14 @@ body.searching .dochead{margin-top:6px}
 .qa-src b{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px}
 .qa-src .row a{border-bottom:none;text-decoration:underline;color:var(--accent-ink)}
 .qa-pend{align-self:flex-start;font-size:11px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:5px 9px}
-.qa-itemact{display:flex;gap:6px}
+.qa-itemact{display:flex;gap:6px;align-items:center}
 .qa-mini{font-size:10.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:7px;padding:3px 8px;background:var(--card)}
+.qa-st{font-size:10.5px;font-weight:700;border-radius:7px;padding:3px 8px}
+.qa-st.wait{color:var(--warn);background:var(--warn-soft)}
+.qa-st.done{color:var(--ok);background:var(--ok-soft)}
+.qa-nameline{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:11px;color:var(--muted)}
+.qa-nameline span{font-weight:700}
+.qa-nameline input{width:76px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;font-family:inherit;background:var(--card);color:var(--ink)}
 .qa-compose{flex:0 1 auto;min-height:0;max-height:70%;overflow-y:auto;-webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;border-top:1px solid var(--line-2);padding:10px 14px 12px;background:var(--card)}
 .qa-ctx{display:flex;gap:6px;font-size:11px;line-height:1.5;color:var(--accent-ink);background:var(--accent-soft);
@@ -398,7 +404,7 @@ body.searching .dochead{margin-top:6px}
     <header class="qa-head">
       <div class="qa-tit">
         <div class="qa-title" id="qaTitle">💬 공부 질문함</div>
-        <div class="qa-sub" id="qaSub">질문을 남기면 피클이 답을 달아 드려요 (API 비용 0원)</div>
+        <div class="qa-sub" id="qaSub">질문을 남기면 비서가 답을 달아 드려요 (토큰 없이 바로 등록)</div>
       </div>
       <div class="qa-hact">
         <button class="qa-ic" id="qaRefresh" type="button" title="새로고침" aria-label="새로고침">↻</button>
@@ -412,22 +418,10 @@ body.searching .dochead{margin-top:6px}
       <div class="qa-actions">
         <button class="qa-btn primary" id="qaSend" type="button">질문 남기기</button>
         <button class="qa-btn" id="qaCopy" type="button">복사해서 피클에게</button>
-        <button class="qa-btn ghost" id="qaTokenBtn" type="button">토큰</button>
-      </div>
-      <div class="qa-tokenbox" id="qaTokenBox" hidden>
-        <label class="qa-field"><span>이름</span><input id="qaName" type="text" autocomplete="off" maxlength="20" placeholder="jh" /></label>
-        <label class="qa-field"><span>GitHub 토큰 (저장소 쓰기 권한)</span><input id="qaTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… 또는 ghp_…" /></label>
-        <div class="qa-actions"><button class="qa-btn" id="qaTokenClear" type="button">토큰 지우기</button><button class="qa-btn primary" id="qaTokenSave" type="button">저장</button></div>
-        <div class="qa-msg" id="qaTokenMsg"></div>
-        <p class="qa-steps">토큰은 한 번만 만들면 돼요 · 이 브라우저(localStorage)에만 저장되고 서버로 따로 보내지 않아요.<br />
-          ① GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token<br />
-          ② Repository access: Only select repositories → <code>shorts-rader</code><br />
-          ③ Permissions → Contents: <b>Read and write</b> → 만든 토큰을 위 칸에 붙여넣기<br />
-          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub에서 토큰 만들기 →</a></p>
-        <p class="qa-note">/office/ 톡방과 같은 토큰을 함께 써요.</p>
+        <label class="qa-nameline"><span>이름</span><input id="qaName" type="text" autocomplete="off" maxlength="20" placeholder="jh" /></label>
       </div>
       <div class="qa-msg" id="qaMsg"></div>
-      <p class="qa-note">질문과 답변은 공개 저장소(<code>study/qa.json</code>)에 쌓여요 · 개인정보는 적지 마세요.</p>
+      <p class="qa-note">질문과 답변은 중계 서버에 바로 쌓여요 · 개인정보는 적지 마세요 · ↻ 새로고침으로 답변 확인</p>
     </div>
   </section>
 </div>
@@ -436,6 +430,6 @@ body.searching .dochead{margin-top:6px}
 <script src="data/face.js?v=20261201203541"></script>
 <script src="data/skin.js?v=20261201203541"></script>
 <script src="app.js?v=20261130210610"></script>
-<script src="qa.js?v=20261201020000"></script>
+<script src="qa.js?v=20261202020000"></script>
 </body>
 </html>
