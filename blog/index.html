@@ -187,7 +187,17 @@
   .t-label em{font-style:normal; font-weight:700; color:#9a978e}
   .t-title{font-size:17px; font-weight:800; line-height:1.45; letter-spacing:-.01em; word-break:keep-all; background:#fbfaf6; border:1px solid var(--line); border-left:3px solid var(--dark); border-radius:0 10px 10px 0; padding:10px 12px}
   #tBody,.t-extra{width:100%; margin-top:2px; padding:13px; border:1px solid var(--border); border-radius:12px; background:#fdfdfc; color:var(--text); font-family:inherit; font-size:13.5px; line-height:1.8; resize:none; overflow:auto; max-height:72vh}
-  .post-tabs{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0}
+  .post-tabs{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 0}
+  .post-tab-wrap{display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:999px; background:var(--surface); overflow:hidden}
+  .post-tab-wrap.active{border-color:var(--dark); background:var(--dark)}
+  .post-tab-wrap .post-tab{border:0; border-radius:0; background:transparent}
+  .post-tab-wrap .post-tab.active{background:transparent; color:#fff}
+  .post-tab-wrap .tab-x{border:0; border-left:1px solid var(--line); background:transparent; color:#9a978e; font-size:13px; font-weight:800; line-height:1; padding:0 9px; height:100%; min-height:26px; cursor:pointer}
+  .post-tab-wrap .tab-x:hover{color:#b91c1c; background:#fef2f2}
+  .post-tab-wrap.active .tab-x{color:#d4d4d8; border-left-color:#3f3f46}
+  .post-tab-wrap.active .tab-x:hover{color:#fff; background:#7f1d1d}
+  .tab-restore{border:1px dashed var(--border); background:transparent; color:#9a978e; font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; cursor:pointer}
+  .tab-restore:hover{border-color:var(--dark); color:var(--text)}
   .t-tags{display:flex; flex-wrap:wrap; gap:5px}
   .t-tags span{font-size:12px; font-weight:700; color:#6d28d9; background:#f4f0ff; border-radius:999px; padding:4px 9px}
   .t-side{min-width:0}
@@ -341,9 +351,10 @@
         <div class="counters" id="counters"></div>
         <div class="lint" id="lint"></div>
         <div class="copy-row">
-          <button class="btn primary sm" id="copyAll">본문+태그 전체 복사</button>
-          <button class="btn sm" id="copyTitle">제목 복사</button>
-          <button class="btn sm" id="copyBody">본문만 복사</button>
+          <button class="btn primary sm" id="copyTitle">제목 복사</button>
+          <button class="btn sm" id="copyBody">본문 복사</button>
+          <button class="btn sm" id="copyTags">해시태그 복사</button>
+          <button class="btn sm" id="copyAll">제목+본문+태그 복사</button>
         </div>
       </div>
     </div>
@@ -882,7 +893,30 @@ function lintDraft(body) {
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var STORE_KEY = "mori-blog-picks-v1";
-  var state = { cat: "전체", extra: [], activeId: null, loaded: null, remote: null, post: null };
+  var HIDE_KEY = "mori-blog-hidden-posts-v1";
+  var state = { cat: "전체", extra: [], activeId: null, loaded: null, remote: null, post: null, hidden: [] };
+
+  function loadHidden() {
+    try {
+      var raw = localStorage.getItem(HIDE_KEY);
+      state.hidden = raw ? (JSON.parse(raw) || []) : [];
+      if (!Array.isArray(state.hidden)) state.hidden = [];
+    } catch (e) { state.hidden = []; }
+  }
+  function saveHidden() {
+    try { localStorage.setItem(HIDE_KEY, JSON.stringify(state.hidden)); } catch (e) {}
+  }
+  function hidePost(id) {
+    if (!id || state.hidden.indexOf(id) >= 0) return;
+    state.hidden.push(id);
+    saveHidden();
+    renderPosts(state.posts || []);
+  }
+  function restorePosts() {
+    state.hidden = [];
+    saveHidden();
+    renderPosts(state.posts || []);
+  }
 
   PICKS.forEach(function (p) { p._seed = true; });
 
@@ -1113,6 +1147,13 @@ function lintDraft(body) {
     return blocks.join("\n\n").trim();
   }
 
+  function tagsOnly() {
+    var blocks = $("outBody").value.split(/\n{2,}/);
+    var out = [];
+    while (blocks.length && /^#/.test(blocks[blocks.length - 1].trim())) out.unshift(blocks.pop().trim());
+    return out.join("\n").trim();
+  }
+
   // events
   $("catBar").addEventListener("click", function (e) {
     var btn = e.target.closest(".chip");
@@ -1155,12 +1196,25 @@ function lintDraft(body) {
   });
   $("copyTitle").addEventListener("click", function () { copyText($("outTitle").value.trim(), "제목을 복사했어요"); });
   $("copyBody").addEventListener("click", function () { copyText(bodyOnly(), "본문을 복사했어요"); });
+  $("copyTags").addEventListener("click", function () { copyText(tagsOnly(), "해시태그를 복사했어요"); });
 
   $("today").addEventListener("click", function (e) {
     var tab = e.target.closest("[data-post]");
     if (tab) {
       state.postId = tab.getAttribute("data-post");
       renderPosts(state.posts || []);
+      return;
+    }
+    var restore = e.target.closest("#restorePosts");
+    if (restore) {
+      restorePosts();
+      toast("지운 원고를 다시 불러왔어요");
+      return;
+    }
+    var del = e.target.closest("[data-del]");
+    if (del) {
+      hidePost(del.getAttribute("data-del"));
+      toast("목록에서 지웠어요 · 복구 버튼으로 되돌릴 수 있어요");
       return;
     }
     var btn = e.target.closest("[data-copy]");
@@ -1231,12 +1285,26 @@ function lintDraft(body) {
       return;
     }
     state.posts = posts;
-    var p = posts.filter(function (x) { return x.id === state.postId; })[0] || posts[0];
+    var visible = posts.filter(function (x) { return state.hidden.indexOf(x.id) < 0; });
+    if (!visible.length) {
+      box.innerHTML = '<div class="t-empty">원고를 모두 지웠어요. ' +
+        '<div class="copy-row" style="justify-content:center"><button class="btn sm" id="restorePosts">삭제한 글 복구 (' + state.hidden.length + ')</button></div></div>';
+      $("tMeta").textContent = "지운 원고 " + state.hidden.length + "건 · 이 브라우저에만 적용";
+      return;
+    }
+    var p = visible.filter(function (x) { return x.id === state.postId; })[0] || visible[0];
     state.postId = p.id;
     state.post = p;
-    var tabs = posts.length < 2 ? "" : '<div class="post-tabs">' + posts.map(function (o) {
-      return '<button class="chip post-tab' + (o.id === p.id ? ' active' : '') + '" data-post="' + esc(o.id) + '">' + esc((o.date || "") + " · " + String(o.title || "").slice(0, 20)) + '</button>';
-    }).join("") + '</div>';
+    var showTabs = posts.length > 1 || state.hidden.length > 0;
+    var tabs = !showTabs ? "" : '<div class="post-tabs">' + visible.map(function (o) {
+      var on = o.id === p.id;
+      return '<span class="post-tab-wrap' + (on ? ' active' : '') + '">' +
+        '<button class="chip post-tab' + (on ? ' active' : '') + '" data-post="' + esc(o.id) + '">' + esc((o.date || "") + " · " + String(o.title || "").slice(0, 20)) + '</button>' +
+        '<button class="tab-x" data-del="' + esc(o.id) + '" title="목록에서 지우기" aria-label="이 원고 목록에서 지우기">×</button>' +
+        '</span>';
+    }).join("") +
+      (state.hidden.length ? '<button class="tab-restore" id="restorePosts">삭제한 글 복구 (' + state.hidden.length + ')</button>' : "") +
+      '</div>';
     var subdocs = (p.subdocs || []).map(function (d, i) {
       return '<div class="t-block">' +
         '<div class="t-label">' + esc(d.label || ("추가 초안 " + (i + 1))) + (d.note ? '<em>' + esc(d.note) + '</em>' : '') + '</div>' +
@@ -1324,6 +1392,7 @@ function lintDraft(body) {
   }
 
   loadExtra();
+  loadHidden();
   $("dataCount").textContent = allPicks().length + "건";
   renderCards();
   refresh();
