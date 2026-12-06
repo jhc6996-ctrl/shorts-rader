@@ -28,6 +28,19 @@
     }
     h1 { margin: 0; font-size: 21px; font-weight: 800; }
     .sub { font-size: 12px; color: var(--muted); }
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+    .tab {
+      padding: 7px 13px; border: 1px solid var(--border); border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--surface);
+      text-decoration: none; white-space: nowrap;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .draft-notice {
+      display: none; margin-bottom: 10px; padding: 9px 12px; border-radius: 11px;
+      background: #f0f7ef; border: 1px solid #cfe3cb; color: #24502a;
+      font-size: 12.5px; font-weight: 700; line-height: 1.5;
+    }
+    .draft-notice.show { display: block; }
     .panel {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 16px;
@@ -110,7 +123,13 @@
       <a href="../" class="btn" style="text-decoration:none;">← 릴스·쇼츠 레이더</a>
     </header>
 
+    <nav class="subtabs">
+      <a class="tab active" href="./index.html">🎨 컷 조판기</a>
+      <a class="tab" href="./draft.html">✍️ 초안 만들기</a>
+    </nav>
+
     <div class="panel">
+      <div class="draft-notice" id="draftNotice">✍️ 초안 페이지에서 넘어온 대본이에요. 아래 컷을 확인하고 표정·위치만 다듬으면 돼요.</div>
       <div class="row" style="margin-top:0; margin-bottom:10px;">
         <span style="font-size:13px; font-weight:800;">캐릭터 세트:</span>
         <button class="btn active-set" id="setRawBtn">🤪 거친 B급 10종</button>
@@ -256,7 +275,12 @@
 
     function parseBulk() {
       const raw = document.getElementById("bulkScript").value.trim();
-      const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      if (!raw) { cuts = []; renderAll(); return; }
+      // 빈 줄로 나뉜 대본이면 빈 줄 = 컷 경계, 아니면 줄바꿈 1줄 = 1컷
+      const blocks = /\n[ \t]*\n/.test(raw)
+        ? raw.split(/\n[ \t]*\n+/).map(s => s.trim()).filter(Boolean)
+        : raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const lines = blocks;
       cuts = lines.map((line, idx) => ({
         speech: line,
         pose: pickPose(line, idx),
@@ -765,6 +789,28 @@
     };
 
     parseBulk();
+    loadDraftFromDraftPage();
+
+    // ✍️ 초안 만들기(draft.html)에서 넘어온 대본 받기
+    function loadDraftFromDraftPage() {
+      const params = new URLSearchParams(location.search);
+      if (params.get("from") !== "draft") return;
+      let payload = null;
+      try { payload = JSON.parse(localStorage.getItem("instatoon_draft") || "null"); } catch (_) {}
+      try { localStorage.removeItem("instatoon_draft"); } catch (_) {}
+      try { history.replaceState(null, "", location.pathname); } catch (_) {}
+      if (!payload || !payload.script || !String(payload.script).trim()) return;
+
+      document.getElementById("bulkScript").value = String(payload.script).trim();
+      const notice = document.getElementById("draftNotice");
+      if (notice) {
+        const n = payload.script.split(/\n[ \t]*\n+/).filter(s => s.trim()).length;
+        notice.textContent = `✍️ 초안 페이지에서 넘어온 대본이에요 (${n}컷). 표정·위치만 다듬으면 돼요.`;
+        notice.classList.add("show");
+      }
+      parseBulk();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   </script>
 </body>
 </html>
