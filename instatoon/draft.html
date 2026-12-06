@@ -317,6 +317,19 @@
     const lines = (text) => text.split(/\n+/).map((s) => s.trim()).filter(Boolean);
     const clean = (text) => (text || "").replace(/[.。!?~]+$/, "").trim();
 
+    // 받침 유무에 맞는 조사 (은/는, 이/가, 을/를)
+    const DIGIT_BATCHIM = [true, true, false, true, false, false, true, true, true, false];
+    function josa(word, withBatchim, withoutBatchim) {
+      const w = (word || "").trim();
+      const ch = w.slice(-1);
+      const code = ch.charCodeAt(0);
+      let has;
+      if (code >= 0xac00 && code <= 0xd7a3) has = (code - 0xac00) % 28 !== 0;
+      else if (/[0-9]/.test(ch)) has = DIGIT_BATCHIM[Number(ch)];
+      else return withoutBatchim;
+      return has ? withBatchim : withoutBatchim;
+    }
+
     function shortSubject(topic) {
       const base = clean(topic).split(/[,·–—:()]/)[0].trim();
       return (base || "피부 관리").slice(0, 22);
@@ -348,19 +361,22 @@
       const facts = lines($("facts").value);
       const closing = $("closing").value.trim();
       const s = shortSubject(topic);
-      const m0 = clean(mis[0]) || `${s}는 그냥 하면 된다`;
+      const m0 = clean(mis[0]) || `${s}${josa(s, "은", "는")} 금방 좋아진다`;
       const fallback = {
         expert: [
-          `${s}는 '얼마나'보다 '어떤 종류인지'가 먼저예요.`,
-          `같은 고민도 원인을 모르면 돈만 쓰고 돌아옵니다.`
+          `${s}${josa(s, "은", "는")} '얼마나'보다 '어떤 종류인지'가 먼저예요.`,
+          `같은 고민도 원인을 모르면 돈만 쓰고 돌아옵니다.`,
+          `진료실에서도 반은 그렇게 하다가 결국 다시 오세요.`
         ],
         soda: [
-          `${s}, 많이 한다고 좋아지는 게 아니에요.`,
-          `중요한 건 횟수가 아니라 내 케이스에 맞는지예요.`
+          `${s}${josa(s, "은", "는")} 많이 한다고 좋아지는 게 아니에요.`,
+          `중요한 건 횟수가 아니라 내 케이스에 맞는지예요.`,
+          `같은 이름의 시술도 장비·강도에 따라 결과가 갈려요.`
         ],
         office: [
           `그래서 진료실에서 늘 차트부터 다시 봅니다.`,
-          `환자분들이 놓치는 건 대부분 '순서'예요.`
+          `환자분들이 놓치는 건 대부분 '순서'예요.`,
+          `비슷한 고민으로 오시는 분들은 대개 첫 단계에서 막혀요.`
         ]
       }[tone];
 
@@ -379,7 +395,7 @@
       // 3~5컷: 팩트를 채우고 모자라면 톤별 기본 문장으로
       const mid = facts.slice(0, 3);
       let j = 0;
-      while (mid.length < 3) mid.push(fallback[j++ % fallback.length]);
+      while (mid.length < 3) mid.push(fallback[Math.min(j++, fallback.length - 1)]);
 
       return [titles[activeTitle] || titles[0], second, mid[0], mid[1], mid[2], last];
     }
