@@ -87,6 +87,7 @@
     .tone-chip {
       display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
       text-align: left; border-radius: 12px; padding: 9px 12px; max-width: 100%;
+      flex: 1 1 210px;
     }
     .tone-chip .t { font-size: 13px; font-weight: 800; }
     .tone-chip .d { font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -488,10 +489,18 @@
       });
     }
 
+    function syncAudChips() {
+      const cur = $("audience").value.trim();
+      document.querySelectorAll("#audChips .chip").forEach((b) => {
+        b.classList.toggle("on", b.dataset.aud === cur);
+      });
+    }
+
     function fillForm(data) {
       $("topic").value = data.topic || "";
       $("audience").value = data.audience || DEFAULT_AUDIENCE;
       $("position").value = data.position || DEFAULT_POSITION;
+      syncAudChips();
       setTone(data.tone || "expert");
       $("mis").value = data.mis || "";
       $("facts").value = data.facts || "";
@@ -540,9 +549,11 @@
       const b = e.target.closest(".chip");
       if (!b) return;
       $("audience").value = b.dataset.aud;
-      document.querySelectorAll("#audChips .chip").forEach((c) => c.classList.toggle("on", c === b));
+      syncAudChips();
       saveForm();
     });
+
+    $("audience").addEventListener("input", syncAudChips);
 
     $("toneChips").addEventListener("click", (e) => {
       const b = e.target.closest(".chip");
