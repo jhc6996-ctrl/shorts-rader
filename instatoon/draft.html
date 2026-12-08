@@ -14,6 +14,9 @@
       --accent: #18181b;
       --soft: #fafaf8;
       --warn: #b45309;
+      --warn-bg: #fff3e0;
+      --ok-bg: #f0f7ef;
+      --ok: #24502a;
     }
     * { box-sizing: border-box; }
     body {
@@ -34,12 +37,11 @@
     .btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      cursor: pointer; font-family: inherit; text-decoration: none;
     }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn:active { transform: translateY(1px); }
 
-    /* 서브탭: 컷 조판기 ↔ 초안 만들기 */
     .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
     .tab {
       padding: 7px 13px; border: 1px solid var(--border); border-radius: 999px;
@@ -58,11 +60,12 @@
       width: 19px; height: 19px; border-radius: 999px; background: var(--accent); color: #fff;
       font-size: 11px; margin-right: 6px; vertical-align: 1px;
     }
+    .panel-title small { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 4px; }
 
     .field { display: block; margin-bottom: 12px; }
     .field:last-child { margin-bottom: 0; }
     .lbl {
-      display: flex; align-items: baseline; gap: 6px;
+      display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
       font-size: 12.5px; font-weight: 800; margin-bottom: 5px;
     }
     .lbl small { font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -84,73 +87,98 @@
     }
     .chip.on { background: #18181b; color: #fff; border-color: #18181b; }
 
-    .tone-chip {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-      text-align: left; border-radius: 12px; padding: 9px 12px; max-width: 100%;
-      flex: 1 1 210px;
+    /* 프리셋 */
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+    .preset {
+      text-align: left; display: flex; flex-direction: column; gap: 3px;
+      padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 14px;
+      background: #fffdf7; color: var(--text); font-family: inherit; cursor: pointer;
     }
-    .tone-chip .t { font-size: 13px; font-weight: 800; }
-    .tone-chip .d { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .tone-chip.on .d { color: #d4d4d8; }
+    .preset .p-top { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+    .preset .p-title { font-size: 13px; font-weight: 800; }
+    .preset .p-sub { font-size: 11.5px; color: var(--muted); }
+    .preset .p-meta { font-size: 10.5px; font-weight: 700; color: #8a8578; margin-top: 2px; }
+    .preset.on { border-color: #18181b; box-shadow: 0 0 0 3px rgba(24, 24, 27, .07); background: #fff; }
+
+    /* 공식 */
+    .formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
+    .formula {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 13px;
+      background: var(--soft); color: var(--text); font-family: inherit; cursor: pointer;
+    }
+    .formula .f-tag { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+    .formula .f-name { font-size: 13px; font-weight: 800; }
+    .formula .f-flow { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+    .formula.on { background: #18181b; border-color: #18181b; }
+    .formula.on .f-tag { color: #a1a1aa; }
+    .formula.on .f-name { color: #fff; }
+    .formula.on .f-flow { color: #d4d4d8; }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
     .row .grow { flex: 1 1 200px; }
 
-    .sample-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .sample {
-      flex: 1 1 240px; text-align: left; padding: 10px 12px; border-radius: 12px;
-      border: 1px dashed #cfcabc; background: #fffdf7; cursor: pointer; font-family: inherit;
-      color: var(--text);
+    /* 표지 후보 */
+    .cover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; }
+    .cover-card {
+      text-align: left; display: flex; flex-direction: column; gap: 3px;
+      padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--soft); cursor: pointer; font-family: inherit; color: var(--text);
     }
-    .sample b { display: block; font-size: 12.5px; }
-    .sample span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-    /* 결과 영역 */
-    .titles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
-    .title-card {
-      text-align: left; padding: 10px 11px; border: 1.5px solid var(--border);
-      border-radius: 12px; background: var(--soft); cursor: pointer; font-family: inherit;
-      color: var(--text); display: flex; flex-direction: column; gap: 3px;
-    }
-    .title-card .type { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
-    .title-card .txt { font-size: 13px; font-weight: 800; line-height: 1.35; }
-    .title-card .act { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .title-card.on { border-color: #18181b; background: #fff; }
-    .title-card.on .act::after { content: " · 1컷에 적용됨"; color: #18181b; }
+    .cover-card .ctype { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .01em; }
+    .cover-card .ctxt { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+    .cover-card .cmeta { font-size: 10.5px; font-weight: 700; color: #8a8578; }
+    .cover-card .cmeta.over { color: var(--warn); }
+    .cover-card.on { border-color: #18181b; background: #fff; }
+    .cover-card.on .ctype::after { content: " · 1컷에 적용됨"; color: #18181b; }
+    .cover-card.notion { background: #fffdf7; }
 
     .stats {
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-      font-size: 11.5px; color: var(--muted); font-weight: 700; margin: 14px 0 6px;
+      font-size: 11.5px; color: var(--muted); font-weight: 700; margin: 14px 0 8px;
     }
-    .stats .pill {
-      background: #f1f0ea; border-radius: 999px; padding: 3px 9px; color: #3f3f46;
+    .stats .pill { background: #f1f0ea; border-radius: 999px; padding: 3px 9px; color: #3f3f46; }
+    .stats .pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .stats .pill.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .subhead {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12.5px; font-weight: 800; margin-bottom: 6px;
     }
-    .stats .pill.warn { background: #fff3e0; color: var(--warn); }
-    textarea.script { min-height: 320px; font-size: 13.5px; line-height: 1.75; background: #fff; }
+    .subhead .cnt { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .subhead .btn { margin-left: auto; padding: 5px 10px; font-size: 11.5px; }
+    textarea.script { min-height: 340px; font-size: 13.5px; line-height: 1.75; background: #fff; }
+    textarea.caption { min-height: 340px; background: #fcfcfa; }
     .cutstats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
     .cutstat {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px;
       background: #f4f4f2; color: #52525b;
     }
-    .cutstat.long { background: #fff3e0; color: var(--warn); }
-    .hint { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 10px; }
+    .cutstat.long { background: var(--warn-bg); color: var(--warn); }
+    .cutstat.cover { background: #eef2ff; color: #3730a3; }
+    .hint { font-size: 11.5px; color: var(--muted); line-height: 1.65; margin-top: 10px; }
     .hint b { color: var(--text); }
+    .ref-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: var(--muted); line-height: 1.75; }
+    .ref-list b { color: var(--text); }
 
     .toast {
       position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
       background: #18181b; color: #fff; padding: 10px 16px; border-radius: 999px;
       font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
       transition: opacity .18s, transform .18s; z-index: 50;
+      max-width: calc(100vw - 32px); text-align: center;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    @media (max-width: 860px) { .dual { grid-template-columns: 1fr; } }
     @media (max-width: 640px) {
       h1 { font-size: 19px; }
       input[type="text"], textarea, textarea.script { font-size: 16px; }
-      .tone-chip { width: 100%; }
       .btn { padding: 10px 14px; font-size: 14px; }
       .chip { padding: 8px 12px; font-size: 13px; }
       #sendBtn { flex: 1 1 100%; text-align: center; }
+      textarea.script { min-height: 260px; }
     }
   </style>
 </head>
@@ -159,9 +187,9 @@
     <header>
       <div>
         <h1>✍️ 인스타툰 초안 만들기</h1>
-        <div class="sub">주제만 넣으면 6컷 대본 + 표지 제목 3종 · 만든 대본은 컷 조판기로 바로</div>
+        <div class="sub">3대 레퍼런스(된다·코크·마녀) + 표지 50개 실측 → 6~12컷 대본 · 캡션 · 표지 후보 5종</div>
       </div>
-      <a href="../" class="btn" style="text-decoration:none;">← 릴스·쇼츠 레이더</a>
+      <a href="../" class="btn">← 릴스·쇼츠 레이더</a>
     </header>
 
     <nav class="subtabs">
@@ -169,99 +197,140 @@
       <a class="tab active" href="./draft.html">✍️ 초안 만들기</a>
     </nav>
 
-    <!-- 1. 입력 -->
+    <!-- 0. 프리셋 -->
     <div class="panel">
-      <div class="panel-title"><span class="n">1</span>무엇을, 누구에게, 어떤 톤으로</div>
-
-      <label class="field">
-        <span class="lbl">주제 / 시술명 <small>한 줄이면 충분해요</small></span>
-        <input type="text" id="topic" placeholder="예) 색소 레이저 7개월 기다린 썰 / 모공 축소, 화장품으로 될까?" />
-      </label>
-
-      <label class="field">
-        <span class="lbl">타겟 독자</span>
-        <input type="text" id="audience" value="28~38세 피부·시술 관심 여성" />
-        <div class="chips" id="audChips">
-          <button class="chip" type="button" data-aud="피부 고민 직장인">피부 고민 직장인</button>
-          <button class="chip" type="button" data-aud="육아맘">육아맘</button>
-          <button class="chip" type="button" data-aud="시술 입문자">시술 입문자</button>
-        </div>
-      </label>
-
-      <label class="field">
-        <span class="lbl">내 포지션</span>
-        <input type="text" id="position" value="피부·미용 현직 원장 (전문가 포지션)" />
-      </label>
-
-      <div class="field">
-        <span class="lbl">톤 &amp; 전개 스타일</span>
-        <div class="chips" id="toneChips">
-          <button class="chip tone-chip on" type="button" data-tone="expert">
-            <span class="t">전문가 + 현실 딴지</span>
-            <span class="d">1컷 훅 · 2컷 웃긴 상황극 · 3~5컷 팩트 · 6컷 저장 CTA</span>
-          </button>
-          <button class="chip tone-chip" type="button" data-tone="soda">
-            <span class="t">사이다 팩트폭격</span>
-            <span class="d">흔한 오해 깨기 중심</span>
-          </button>
-          <button class="chip tone-chip" type="button" data-tone="office">
-            <span class="t">원내 썰·비하인드</span>
-            <span class="d">진료실 실제 경험담 기반</span>
-          </button>
-        </div>
+      <div class="panel-title"><span class="n">0</span>노션 대본 바로 불러오기<small>클릭 한 번 → 컷 · 표지 · 캡션까지</small></div>
+      <div class="preset-grid" id="presetGrid"></div>
+      <div class="hint">
+        노션 <b>🎨 인스타툰 1·2·3편 대본 (색소 정복 시리즈)</b> 기준 대본이에요.
+        불러온 뒤 표현만 다듬고 <b>[🎨 이 초안으로 컷 만들기]</b>를 누르면 조판기로 넘어가요.
       </div>
+    </div>
+
+    <!-- 1. 타겟 & 포지션 -->
+    <div class="panel">
+      <div class="panel-title"><span class="n">1</span>누구에게, 어떤 자리에서 말하나</div>
 
       <label class="field">
-        <span class="lbl">흔한 오해 (2컷) <small>줄바꿈으로 여러 개 · 비워두면 자동</small></span>
+        <span class="lbl">타겟 독자 <small>기본값: 28~38세 자기관리·시술 입문~중급 여성</small></span>
+        <input type="text" id="audience" value="28~38세 자기관리·시술 입문~중급 여성" />
+        <div class="chips" id="audChips"></div>
+      </label>
+
+      <label class="field">
+        <span class="lbl">내 포지션 <small>초반엔 한의사 비공개 · 의사로 오인되지 않게 '관계자'</small></span>
+        <input type="text" id="position" value="육아 중인 피부·미용 관계자 (초반 한의사 비공개 → 추후 육아중 피부원장)" />
+      </label>
+    </div>
+
+    <!-- 2. 스토리 공식 -->
+    <div class="panel">
+      <div class="panel-title"><span class="n">2</span>스토리 공식 3종<small>레퍼런스에서 뽑은 전개 방식</small></div>
+      <div class="formulas" id="formulaList"></div>
+      <div class="hint" id="formulaHint"></div>
+    </div>
+
+    <!-- 3. 소재 & 훅 -->
+    <div class="panel">
+      <div class="panel-title"><span class="n">3</span>소재 &amp; 훅<small>비어 있으면 기본 문장으로 채워요</small></div>
+
+      <label class="field">
+        <span class="lbl">시리즈 라벨 <small>예) 색소 정복기 ① · 진료실 밖 이야기 ①</small></span>
+        <input type="text" id="label" placeholder="예) 색소 정복기 ①" />
+      </label>
+
+      <label class="field">
+        <span class="lbl">주제 / 시술명 <small>표지·캡션에 그대로 들어가요</small></span>
+        <input type="text" id="topic" placeholder="예) 색소 레이저 · 토닝 10회 / 모공 축소, 화장품으로 될까?" />
+      </label>
+
+      <label class="field">
+        <span class="lbl">경위·출처 훅 <small>예) 진료실에서 하루 5번 듣는 질문 · 라방 댓글 요청</small></span>
+        <input type="text" id="origin" placeholder="예) 진료실에서 하루 다섯 번은 듣는 질문" />
+      </label>
+
+      <label class="field">
+        <span class="lbl">대리인 / 자조 훅 <small>예) 실제 사례자 A님(익명·동의) · 전문의 병원 7개월 대기한 내 경험</small></span>
+        <input type="text" id="agent" placeholder="예) 실제 사례자 A님(익명·동의)" />
+      </label>
+
+      <label class="field">
+        <span class="lbl">흔한 오해 <small>줄바꿈 = 항목 · 최대 3개가 컷으로 나뉘어요</small></span>
         <textarea id="mis" rows="3" placeholder="예) 색소는 토닝 10회면 빠진다&#10;유명한 병원 예약만 하면 해결된다"></textarea>
       </label>
 
       <label class="field">
-        <span class="lbl">핵심 팩트 2~3줄 (3~5컷) <small>한 줄 = 한 컷 · 비워두면 자동</small></span>
-        <textarea id="facts" rows="4" placeholder="예) 공장형은 실장 상담·결제가 먼저, 원장님은 누운 뒤 2분&#10;내 색소 종류를 먼저 확인하면 1~2회로 끝나는 경우가 많다"></textarea>
+        <span class="lbl">원리·팩트 &amp; 생활 비유 <small>한 줄에 "원리 → 처방"으로 쓰면 컷 2개로 나뉘어요</small></span>
+        <textarea id="facts" rows="4" placeholder="예) 실장 상담은 결제가 먼저, 원장님은 누운 뒤 2분 → 원장님 얼굴 보고 내 색소를 짚어달라고 하기"></textarea>
       </label>
 
       <label class="field">
-        <span class="lbl">마무리 한 줄 (6컷) <small>비워두면 자동</small></span>
-        <input type="text" id="closing" placeholder="예) 병원 가기 전 딱 하나, 내 색소 이름부터 물어보세요." />
+        <span class="lbl">금지 목록 <small>"이건 하지 마세요" 컷 · 최대 3개</small></span>
+        <textarea id="bans" rows="3" placeholder="예) 실장님 말만 듣고 10회 패키지부터 결제&#10;원장님 얼굴 한 번 못 보고 시술대에 눕기"></textarea>
       </label>
 
-      <div class="sample-row">
-        <button class="sample" type="button" id="sample1">
-          <b>샘플 ① 색소 레이저 7개월 대기 썰</b>
-          <span>1편 확정 주제 · 토닝 10회 → 7개월 대기 병원까지</span>
-        </button>
-        <button class="sample" type="button" id="sample2">
-          <b>샘플 ② 리프팅·탄력, 집에서 되나요?</b>
-          <span>사이다 팩트폭격 · 홈케어 vs 시술</span>
-        </button>
-      </div>
+      <label class="field">
+        <span class="lbl">댓글 유도 질문 <small>답이 사람마다 다른 질문이어야 댓글이 길어져요</small></span>
+        <input type="text" id="question" placeholder="예) 여러분은 색소 때문에 몇 번이나 돌아다녔나요?" />
+      </label>
+
+      <label class="field">
+        <span class="lbl">다음 화 예고 <small>선택 · 클리프행어는 편당 1번만</small></span>
+        <input type="text" id="next" placeholder="예) [색소 정복기 ②] 내 얼굴 색소 구별법 (기미 vs 잡티)" />
+      </label>
 
       <div class="row">
-        <button class="btn primary grow" type="button" id="genBtn">✨ 6컷 초안 생성</button>
+        <button class="btn primary grow" type="button" id="genBtn">✨ 초안 생성 (대본 + 캡션)</button>
         <button class="btn" type="button" id="clearBtn">입력 비우기</button>
       </div>
     </div>
 
-    <!-- 2. 결과 -->
+    <!-- 4. 결과 -->
     <div class="panel" id="resultPanel" style="display:none;">
-      <div class="panel-title"><span class="n">2</span>생성된 초안 <small style="font-weight:600;color:var(--muted);">— 고치고 바로 컷으로</small></div>
-
-      <div class="titles" id="titleList"></div>
+      <div class="panel-title"><span class="n">4</span>표지(1컷) 후보<small>클릭하면 1컷이 바로 바뀌어요</small></div>
+      <div class="cover-grid" id="coverList"></div>
+      <div class="hint" id="coverNote"></div>
 
       <div class="stats" id="stats"></div>
-      <textarea id="script" class="script" spellcheck="false"></textarea>
-      <div class="cutstats" id="cutStats"></div>
+
+      <div class="dual">
+        <div>
+          <div class="subhead">
+            🎬 만화 대본 <span class="cnt" id="cutCountLbl"></span>
+            <button class="btn" type="button" id="copyScriptBtn">📋 복사</button>
+          </div>
+          <textarea id="script" class="script" spellcheck="false"></textarea>
+          <div class="cutstats" id="cutStats"></div>
+        </div>
+        <div>
+          <div class="subhead">
+            📝 인스타 캡션 초안 <span class="cnt" id="captionCountLbl"></span>
+            <button class="btn" type="button" id="copyCaptionBtn">📋 복사</button>
+          </div>
+          <textarea id="caption" class="script caption" spellcheck="false"></textarea>
+          <div class="cutstats" id="captionStats"></div>
+        </div>
+      </div>
 
       <div class="row">
-        <button class="btn" type="button" id="copyBtn">📋 대본 복사</button>
         <button class="btn primary" type="button" id="sendBtn">🎨 이 초안으로 컷 만들기 →</button>
-        <button class="btn" type="button" id="regenBtn">↻ 다시 생성</button>
+        <button class="btn" type="button" id="regenBtn">↻ 필드로 다시 생성</button>
       </div>
       <div class="hint">
-        빈 줄로 컷이 나뉘고, <b>한 줄 = 한 컷</b>이에요. 제목 후보를 누르면 1컷이 바뀝니다.
-        <b>[이 초안으로 컷 만들기]</b>를 누르면 대본이 조판기로 넘어가 캐릭터 컷이 바로 만들어져요.
+        빈 줄로 컷이 나뉘고 <b>한 줄 = 한 컷</b>이에요. 만화에는 <b>감정·결론 한 줄</b>만,
+        가격·기간·주의사항·질문·해시태그는 <b>캡션</b>으로 보냅니다.
       </div>
+    </div>
+
+    <!-- 5. 근거 -->
+    <div class="panel">
+      <div class="panel-title">📚 이 화면의 근거<small>노션 분석 2건</small></div>
+      <ul class="ref-list">
+        <li><b>된다툰</b> = 표지에 약속 + 경위 1컷 + 대리인 장치 + 아이템마다 (고민→공감→원리→증거) 반복, <b>코크툰</b> = 숫자·권위·반문 + 정보 밀도, <b>마녀툰</b> = "A에서 B가 된 썰" + 화수 + 클리프행어 1번.</li>
+        <li>세 계정 공통: 4:5 표지 1장에 약속 / 1컷 안에 "왜 이 얘기인지" / <b>만화엔 감정, 캡션엔 정보</b> / 답이 하나로 정해지지 않는 질문 / 시리즈 이름.</li>
+        <li>표지 50개 결론: 조회수 상위는 <b>업계 안쪽 + 손실 회피</b>, 문구는 <b>6~15자 한 줄</b>, 숫자는 <b>1개만</b>, 표정 1개 + 여백.</li>
+        <li>금지: 거짓 변신("저 이걸로 이렇게 됐어요") · 타 계정 갈라치기 · 동의 없는 전후 사진 · 최상급·보장 표현(의료광고법).</li>
+      </ul>
     </div>
   </div>
 
@@ -272,193 +341,632 @@
     const DRAFT_KEY = "instatoon_draft";
     const FORM_KEY = "instatoon_draft_form";
 
-    const DEFAULT_AUDIENCE = "28~38세 피부·시술 관심 여성";
-    const DEFAULT_POSITION = "피부·미용 현직 원장 (전문가 포지션)";
+    const DEFAULT_AUDIENCE = "28~38세 자기관리·시술 입문~중급 여성";
+    const DEFAULT_POSITION = "육아 중인 피부·미용 관계자 (초반 한의사 비공개 → 추후 육아중 피부원장)";
+    const MARKS = ["①", "②", "③", "④", "⑤", "⑥"];
 
-    const TITLE_TYPES = ["🔍 호기심형", "🔢 숫자·기간형", "🔄 팩트반전형"];
+    const AUD_CHIPS = [
+      { label: "기본", value: DEFAULT_AUDIENCE },
+      { label: "피부 고민 직장인", value: "28~38세 피부 고민 직장인" },
+      { label: "출산·육아맘", value: "출산·육아 후 색소·탄력이 고민인 28~38세" },
+      { label: "시술 입문자", value: "시술 입문~중급 28~38세 여성" }
+    ];
 
-    const SAMPLES = {
-      s1: {
-        topic: "색소 레이저, 7개월 기다려 맞고도 안 빠진 썰",
-        audience: "피부 고민 직장인",
-        position: "피부·미용 현직 원장 (전문가 포지션)",
-        tone: "expert",
-        mis: "색소는 토닝 10회면 빠진다\n유명한 전문의 병원 예약만 하면 해결된다",
-        facts: "공장형은 실장 상담·결제가 먼저, 원장님은 누운 뒤 2분\n7개월 기다린 병원에서 “건드리면 더 까매져요”로 그냥 귀가\n내 색소 종류부터 확인하면 1~2회로 끝나는 경우가 많다",
-        closing: "병원 가기 전 딱 하나, 내 색소 이름부터 물어보세요.",
-        titles: [
-          "왜 나만 피부과 다녀도 색소가 안 빠질까?",
-          "색소 레이저 7개월 기다려 맞았는데 1도 안 빠진 이유",
-          "토닝 10회가 답이 아니었어요 (색소 종류부터 다름)"
+    const FORMULAS = {
+      A: {
+        tag: "공식 A · 기본",
+        name: "전문직 관찰 리스트형",
+        range: [10, 14],
+        flow: "표지 → 경위 → 대리인 → 항목별(오해→원리→처방) → 금지 목록 → 질문·저장",
+        desc: "진료실에서 반복되는 질문을 항목으로 쪼개는 가장 안정적인 형태. 항목당 3컷 리듬을 반복해요."
+      },
+      B: {
+        tag: "공식 B · 짧게",
+        name: "자조 훅",
+        range: [3, 5],
+        flow: "약점·못 해본 것 인정 → 공감 수다 → 핵심 한 줄 → 댓글 질문",
+        desc: "'전문직인데 정작 나는 못 해본 것'부터. 약점을 먼저 인정하면 광고가 아니라 수다로 읽혀요."
+      },
+      C: {
+        tag: "공식 C · 연재",
+        name: "실화 연재",
+        range: [8, 10],
+        flow: "-1화- → 경위 → 오답 나열 → 실제 서사 → 각색 고지 → 다음 편 예고",
+        desc: "화수로 쪼개 팬덤을 만드는 방식. 클리프행어는 편당 1번만, 예고 반복은 피로해져요."
+      }
+    };
+
+    const MED_WORDS = [
+      "최고", "최상", "완치", "부작용 없음", "부작용없음", "100%", "무조건", "보장",
+      "완벽", "최저가", "1위", "유일", "특효", "영구적", "재발 없", "재발없",
+      "부작용이 없다", "안전하다", "즉시 효과"
+    ];
+
+    const PRESETS = {
+      p1: {
+        key: "p1",
+        name: "모리·Jh 1편",
+        title: "색소 정복기 ① (7개월 대기 썰)",
+        label: "색소 정복기 ①",
+        topic: "색소 레이저 · 토닝 10회",
+        audience: DEFAULT_AUDIENCE,
+        position: DEFAULT_POSITION,
+        formula: "A",
+        origin: "진료실에서 하루에도 몇 번씩 듣는 질문, \"색소는 토닝 10회면 빠지나요?\"",
+        agent: "공장형에서 토닝 10회 끊고, 7개월 대기 전문의 병원까지 가본 제 경험 (익명·각색)",
+        mis: ["색소는 토닝 10회면 빠진다", "유명한 전문의 병원 예약만 하면 해결된다"],
+        facts: [
+          "실장 상담은 결제가 먼저, 원장님은 누운 뒤 2분 → 원장님 얼굴 보고 내 색소를 짚어달라고 하세요",
+          "7개월 기다린 병원도 \"건드리면 더 까매져요\"로 끝 → 기다림보다 내 색소 종류가 먼저예요"
+        ],
+        bans: ["실장님 말만 듣고 10회 패키지부터 결제", "원장님 얼굴 한 번 못 보고 시술대에 눕기"],
+        question: "여러분은 색소 때문에 몇 번이나 돌아다녔나요?",
+        next: "[색소 정복기 ②] 내 얼굴 색소 구별법 (기미 vs 잡티)",
+        tags: ["#인스타툰", "#색소정복기", "#토닝", "#기미", "#잡티", "#피부과"],
+        script: [
+          "[색소 정복기 ①] 왜 나만 피부과 다녀도 색소가 안 빠질까?",
+          "\"색소라 토닝 10회 끊으셔야 해요^^\" (결제부터, 빛의 속도)",
+          "\"원장님 상담은요?\" → \"누워 계시면 오실 거예요^^\"",
+          "지잉- 탁탁. 2분 컷 끝. \"방금 누구셨지?\"",
+          "10회 끝난 뒤 거울 — 1도 안 빠짐 (그 10번 동안 원장님 얼굴 0번)",
+          "\"7개월 기다리는 유명한 전문의 병원도 가봤거든요?\"",
+          "당일 4시간 대기 → 1분 만에 \"건드리면 더 까매져요\" 강제 귀가",
+          "싼 데는 묻지마 토닝, 비싼 데는 리스크 피해서 패스… 그렇게 돌고 돌았음",
+          "업계 들어와 공부해 보니 — 내 색소에 맞는 레이저면 1~2회로 끝날 일이었음",
+          "병원 가기 전 딱 1개! 원장님이 직접 내 색소 짚어주면 ⭕ / 실장님 말만 듣고 10회 결제 ❌",
+          "다음 편: [색소 정복기 ②] 내 얼굴 색소 구별법 (기미 vs 잡티)",
+          "여러분은 색소 때문에 몇 번이나 돌아다녔나요? 댓글로 알려주세요 · 저장해두고 상담 전에 다시 보기"
+        ],
+        covers: [
+          { key: "notion", type: "노션 확정 표지", text: "왜 나만 피부과 다녀도 색소가 안 빠질까?" },
+          { key: "t1", type: "① 금기·폭로 + 업계 라벨", star: true, text: "토닝 10회, 다 의미 없어요" },
+          { key: "t2", type: "② 증상 질문형", text: "색소, 왜 안 빠질까?" },
+          { key: "t3", type: "③ 숫자·비용형", text: "10회 값이면 1회가 낫습니다" },
+          { key: "t4", type: "④ 전후·반전형", text: "10회 채우고 알게 된 것" },
+          { key: "t5", type: "⑤ 리스트·즉시쓸모형", text: "색소, 이 3가지는 빼세요" }
         ]
       },
-      s2: {
-        topic: "리프팅·탄력, 집에서 되나요?",
-        audience: "시술 입문자",
-        position: "피부·미용 현직 원장 (전문가 포지션)",
-        tone: "soda",
-        mis: "크림 바르고 마사지하면 탄력이 오른다\n가정용 RF 기기 사면 리프팅 끝",
-        facts: "홈케어는 표피 수분·일시적 붓기 빼기까지가 한계\n탄력의 핵심은 진피 콜라겐 — 열 자극이 닿아야 다시 붙는다\n가정용 기기는 출력·깊이가 제한돼 매일 해도 누적이 안 쌓인다",
-        closing: "집에서 되는 건 '유지', 당기는 건 '시술'이에요.",
-        titles: [
-          "리프팅, 집에서 크림·마사지로 될까요?",
-          "3개월 홈케어 vs 1회 시술, 뭐가 다를까",
-          "홈케어로 탄력 올린다는 말, 반은 맞고 반은 틀려요"
+      p2: {
+        key: "p2",
+        name: "모리·Jh 2편",
+        title: "색소 정복기 ② (기미 vs 잡티)",
+        label: "색소 정복기 ②",
+        topic: "내 얼굴 색소 구별법 · 기미 vs 잡티",
+        audience: DEFAULT_AUDIENCE,
+        position: DEFAULT_POSITION,
+        formula: "A",
+        origin: "1편 댓글에서 제일 많이 나온 질문, \"내 색소는 기미인가요, 잡티인가요?\"",
+        agent: "공부하고 나서 제 얼굴 색소부터 다시 봤더니 기미가 아니라 옅은 검버섯이었어요 (20대도 생깁니다)",
+        mis: ["색소는 다 기미다", "토닝 10회면 어떤 색소든 빠진다"],
+        facts: [
+          "경계 흐릿·넓게 퍼짐 → 기미 / 또렷한 점·자국 → 잡티·주근깨 / 볼록 갈색 → 검버섯",
+          "표피 색소는 타겟팅하면 1~2회, 진피 색소는 고출력 파장 → 내 색소가 표피인지 진피인지부터 확인하세요"
+        ],
+        bans: ["색소 종류 모른 채 10회 패키지부터 결제", "기미인데 고출력 레이저부터 맞기"],
+        question: "제일 헷갈리는 색소 고민 남겨주세요!",
+        next: "[색소 정복기 ③] 세게 맞으면 색소가 더 까매지는 이유",
+        tags: ["#인스타툰", "#색소정복기", "#기미", "#잡티", "#검버섯", "#색소레이저"],
+        script: [
+          "[색소 정복기 ②] 내 얼굴 색소, 기미일까 잡티일까?",
+          "공부하고 나서 내 얼굴 색소부터 다시 봤는데 — 기미가 아니라 옅은 검버섯 계열이었음",
+          "1회 만에 정리. 20대도 검버섯 생깁니다 (다들 기미로 오인)",
+          "경계 흐릿·넓게 퍼짐 → 기미 / 또렷한 점·자국 → 잡티·주근깨 / 볼록 갈색 → 검버섯",
+          "기미는 약하게 여러 번, 저출력 토닝 (세게 때리면 더 올라옴 ❌)",
+          "잡티·주근깨·검버섯은 표피라 타겟팅하면 1~2회에 빠짐",
+          "오타·진피 색소는 깊은 층이라 고출력 파장 필수",
+          "색소 종류 모른 채 10회 패키지 결제 ❌ / 내 색소 이름부터 확인 ⭕",
+          "다 같은 색소가 아닙니다! 다음 편엔 기미가 오히려 번지는 이유 들고 올게요",
+          "제일 헷갈리는 색소 고민 남겨주세요! (저장해두고 상담 전에 다시 보기)"
+        ],
+        covers: [
+          { key: "notion", type: "노션 확정 표지", text: "내 얼굴 색소, 기미일까 잡티일까?" },
+          { key: "t1", type: "① 금기·폭로 + 업계 라벨", star: true, text: "그 색소, 기미가 아닙니다" },
+          { key: "t2", type: "② 증상 질문형", text: "기미일까, 잡티일까?" },
+          { key: "t3", type: "③ 숫자·비용형", text: "1회로 끝난 색소 이야기" },
+          { key: "t4", type: "④ 전후·반전형", text: "색소 다시 보고 알게 된 것" },
+          { key: "t5", type: "⑤ 리스트·즉시쓸모형", text: "색소 구별, 3개만" }
+        ]
+      },
+      p3: {
+        key: "p3",
+        name: "모리·Jh 3편",
+        title: "색소 정복기 ③ (세게 쏘면 더 까매지는 이유)",
+        label: "색소 정복기 ③",
+        topic: "레이저 세게 쏘면 색소가 더 까매지는 이유 · PIH",
+        audience: DEFAULT_AUDIENCE,
+        position: DEFAULT_POSITION,
+        formula: "A",
+        origin: "시술 받고 오히려 진해졌다는 댓글이 제일 많아서",
+        agent: "3주 뒤 거울 본 제 얼굴, 전보다 더 짙고 넓게 올라옴 (익명·각색)",
+        mis: ["딱지 떨어지면 다 없어진다", "센 레이저로 한 번에 끝낸다"],
+        facts: [
+          "잡티는 톡 치면 빠지지만 기미는 벌집 건드리듯 세게 쏘면 멜라닌이 더 올라옴 → 추가 레이저 멈추고 2주 장벽 진정",
+          "출산·육아 후 얇아진 장벽 + 자외선 방치 → 2~4주 뒤 PIH, 자외선 차단이 레이저 반값"
+        ],
+        bans: ["진해졌는데 더 센 레이저 추가로 맞기", "시술 후 2주 선크림 빼먹기"],
+        question: "시술 받고 오히려 진해졌던 적 있으면 댓글로 남겨주세요!",
+        next: "[색소 정복기 ④] 출산 후 갑자기 올라온 기미, 크림으로 빠질까?",
+        tags: ["#인스타툰", "#색소정복기", "#PIH", "#기미", "#색소침착", "#피부과"],
+        script: [
+          "[색소 정복기 ③] 레이저 세게 쐈는데 색소가 더 까매졌어요",
+          "\"원장님, 딱지 지고 나면 싹 없어지겠죠?\" (들뜬 표정으로 등원)",
+          "3주 뒤 거울 — 전보다 더 짙고 넓게 올라옴 (\"내 얼굴이 날 억까해...\")",
+          "이유는 딱 하나, 색소마다 불나기 쉬운 놈이 있거든요",
+          "잡티는 딱지 떼듯 톡 치면 빠지는데, 기미는 벌집 건드리듯 세게 쏘면 멜라닌을 더 뿜어냄",
+          "① 기미 위에 고출력 레이저 → 열 자극에 속멜라닌 폭발 ❌",
+          "② 출산·육아 후 얇아진 장벽 + 자외선 방치 → 2~4주 뒤 PIH 직행 ❌",
+          "진해졌다면 추가 레이저 STOP → 2주 장벽 진정 + 자외선 차단이 레이저 반값",
+          "레이저는 센 게 아니라 내 색소 성질에 맞는 출력이 정답",
+          "다음 편: [색소 정복기 ④] 출산 후 기미, 크림으로 빠질까? · 시술 후 진해졌던 적 있으면 댓글!"
+        ],
+        covers: [
+          { key: "notion", type: "노션 확정 표지", text: "레이저 세게 쐈는데 색소가 더 까매졌어요" },
+          { key: "t1", type: "① 금기·폭로 + 업계 라벨", star: true, text: "세게 쏘면 더 까매집니다" },
+          { key: "t2", type: "② 증상 질문형", text: "맞았는데 왜 더 진해질까?" },
+          { key: "t3", type: "③ 숫자·비용형", text: "3주 뒤 더 까매진 이유" },
+          { key: "t4", type: "④ 전후·반전형", text: "세게 맞고 나서 알게 된 것" },
+          { key: "t5", type: "⑤ 리스트·즉시쓸모형", text: "레이저, 이 3개는 빼세요" }
         ]
       }
     };
 
-    let tone = "expert";
-    let titles = [];
-    let activeTitle = 0;
-    let curatedTopic = null;   // 샘플 제목을 쓸 때의 주제
-    let curatedTitles = null;
+    let formula = "A";
+    let presetKey = null;
+    let presetTags = null;
+    let coverList = [];
+    let activeCover = 0;
 
     /* ── 유틸 ── */
-    const lines = (text) => text.split(/\n+/).map((s) => s.trim()).filter(Boolean);
-    const clean = (text) => (text || "").replace(/[.。!?~]+$/, "").trim();
-
-    // 받침 유무에 맞는 조사 (은/는, 이/가, 을/를)
-    const DIGIT_BATCHIM = [true, true, false, true, false, false, true, true, true, false];
-    function josa(word, withBatchim, withoutBatchim) {
-      const w = (word || "").trim();
-      const ch = w.slice(-1);
-      const code = ch.charCodeAt(0);
-      let has;
-      if (code >= 0xac00 && code <= 0xd7a3) has = (code - 0xac00) % 28 !== 0;
-      else if (/[0-9]/.test(ch)) has = DIGIT_BATCHIM[Number(ch)];
-      else return withoutBatchim;
-      return has ? withBatchim : withoutBatchim;
-    }
-
-    function shortSubject(topic) {
-      const base = clean(topic).split(/[,·–—:()]/)[0].trim();
-      return (base || "피부 관리").slice(0, 22);
-    }
+    const lines = (text) => (text || "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
+    const stripEnd = (text) => (text || "").replace(/[.。]+$/, "").trim();
+    const noSpace = (text) => (text || "").replace(/\s/g, "");
 
     function toast(msg) {
       const el = $("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1600);
-    }
-
-    /* ── 표지 제목 후보 ── */
-    function autoTitles(topic) {
-      const s = shortSubject(topic);
-      const num = (topic.match(/\d+\s*(?:개월|년|회|번|주|일)/) || [])[0];
-      return [
-        `${s}, 왜 나만 안 될까?`,
-        num ? `${num} 걸려서 알게 된 ${s}의 진실` : `3개월·10회 해보고 알게 된 ${s}의 진실`,
-        `${s}, 사실 '양' 문제가 아니에요`
-      ];
-    }
-
-    /* ── 6컷 대본 생성 ── */
-    function buildCuts() {
-      const topic = $("topic").value.trim();
-      const mis = lines($("mis").value);
-      const facts = lines($("facts").value);
-      const closing = $("closing").value.trim();
-      const s = shortSubject(topic);
-      const m0 = clean(mis[0]) || `${s}${josa(s, "은", "는")} 금방 좋아진다`;
-      const fallback = {
-        expert: [
-          `${s}${josa(s, "은", "는")} '얼마나'보다 '어떤 종류인지'가 먼저예요.`,
-          `같은 고민도 원인을 모르면 돈만 쓰고 돌아옵니다.`,
-          `진료실에서도 반은 그렇게 하다가 결국 다시 오세요.`
-        ],
-        soda: [
-          `${s}${josa(s, "은", "는")} 많이 한다고 좋아지는 게 아니에요.`,
-          `중요한 건 횟수가 아니라 내 케이스에 맞는지예요.`,
-          `같은 이름의 시술도 장비·강도에 따라 결과가 갈려요.`
-        ],
-        office: [
-          `그래서 진료실에서 늘 차트부터 다시 봅니다.`,
-          `환자분들이 놓치는 건 대부분 '순서'예요.`,
-          `비슷한 고민으로 오시는 분들은 대개 첫 단계에서 막혀요.`
-        ]
-      }[tone];
-
-      const second = {
-        expert: `“${m0}” 이렇게들 생각하시죠. 그렇게 하고 돌아온 분들, 진료실에서 수두룩해요.`,
-        soda: `일단 “${m0}” 여기서부터 틀렸어요.`,
-        office: `진료실에서 제일 많이 듣는 말이에요. “${m0}”`
-      }[tone];
-
-      const last = {
-        expert: `${closing || "결국 순서가 중요해요."} 저장해두면 다음 상담이 빨라져요.`,
-        soda: `한 줄 요약 → ${closing || `${s}, 횟수보다 종류예요.`} 저장해두세요.`,
-        office: `${closing || "다음에 오실 땐 이 얘기부터 해보세요."} 저장해두면 상담이 훨씬 빨라져요.`
-      }[tone];
-
-      // 3~5컷: 팩트를 채우고 모자라면 톤별 기본 문장으로
-      const mid = facts.slice(0, 3);
-      let j = 0;
-      while (mid.length < 3) mid.push(fallback[Math.min(j++, fallback.length - 1)]);
-
-      return [titles[activeTitle] || titles[0], second, mid[0], mid[1], mid[2], last];
+      el._t = setTimeout(() => el.classList.remove("show"), 1700);
     }
 
     function splitScript(text) {
-      const raw = text.trim();
+      const raw = (text || "").trim();
       if (!raw) return [];
       return /\n[ \t]*\n/.test(raw)
         ? raw.split(/\n[ \t]*\n+/).map((b) => b.trim()).filter(Boolean)
         : raw.split(/\n+/).map((b) => b.trim()).filter(Boolean);
     }
 
-    /* ── 화면 ── */
-    function renderTitles() {
-      const box = $("titleList");
+    function normLabel() {
+      return ($("label").value || "").replace(/^\s*\[|\]\s*$/g, "").trim();
+    }
+    function labelTag() {
+      const l = normLabel();
+      return l ? "[" + l + "]" : "";
+    }
+
+    function shortKey(topic) {
+      let s = (topic || "").split(/[,.(]/)[0].split(/\s+·\s+/)[0].trim();
+      s = s.replace(/\s*\d+\s*(개월|년|회|번|주|일|시간|만원|원|%)/g, "").trim();
+      s = s.replace(/\s*(이야기|썰|정리|총정리|후기|진실|구별법)$/, "").trim();
+      if (s.length > 10) {
+        const cut = s.slice(0, 10);
+        const sp = cut.lastIndexOf(" ");
+        s = sp > 2 ? cut.slice(0, sp) : cut;
+      }
+      return s.trim() || "내 피부";
+    }
+
+    function numberOf(text) {
+      const m = (text || "").match(/(\d+)\s*(개월|년|회|번|주|일|시간|만원|원|%)/);
+      return m ? m[1] + m[2] : "";
+    }
+
+    const DIGIT_BATCHIM = [true, true, false, true, false, false, true, true, true, false];
+    function josa(word, withBatchim, withoutBatchim) {
+      const w = (word || "").trim();
+      const ch = w.slice(-1);
+      const code = ch.charCodeAt(0);
+      if (code >= 0xac00 && code <= 0xd7a3) return ((code - 0xac00) % 28 !== 0) ? withBatchim : withoutBatchim;
+      if (/[0-9]/.test(ch)) return DIGIT_BATCHIM[Number(ch)] ? withBatchim : withoutBatchim;
+      return withoutBatchim;
+    }
+
+    function parseFact(line) {
+      const parts = line.split(/\s*(?:→|->|=>)\s*/);
+      if (parts.length === 2) return { principle: parts[0].trim(), fix: parts[1].trim() };
+      return { principle: line.trim(), fix: "" };
+    }
+
+    function parseFields() {
+      const mis = lines($("mis").value);
+      const facts = lines($("facts").value).map(parseFact);
+      const bans = lines($("bans").value);
+      return { mis, facts, bans };
+    }
+
+    function findBanned(text) {
+      const found = [];
+      const body = text || "";
+      MED_WORDS.forEach((w) => { if (body.indexOf(w) !== -1 && found.indexOf(w) === -1) found.push(w); });
+      return found;
+    }
+
+    /* ── 표지 후보 ── */
+    function autoCovers() {
+      const key = shortKey($("topic").value);
+      const n = numberOf($("topic").value);
+      return [
+        { key: "t1", type: "① 금기·폭로 + 업계 라벨", star: true,
+          text: n ? key + " " + n + ", 다 의미 없어요" : key + ", 그거 다 의미 없어요" },
+        { key: "t2", type: "② 증상 질문형",
+          text: key + ", 왜 나만 안 될까?" },
+        { key: "t3", type: "③ 숫자·비용형",
+          text: n ? n + " 값이면 이게 낫습니다" : "3회 값이면 1회가 낫습니다" },
+        { key: "t4", type: "④ 전후·반전형",
+          text: n ? n + " 하고 나서 알게 된 것" : key + " 하고 나서 알게 된 것" },
+        { key: "t5", type: "⑤ 리스트·즉시쓸모형",
+          text: key + ", 이 3개는 빼세요" }
+      ];
+    }
+
+    function coverLine(idx) {
+      const c = coverList[idx] || coverList[0];
+      const tag = labelTag();
+      const ep = (formula === "C" && !presetKey) ? " -1화-" : "";
+      return (tag ? tag + " " : "") + (c ? c.text : "") + ep;
+    }
+
+    /* ── 대본 생성 ── */
+    function buildScript() {
+      const { mis, facts, bans } = parseFields();
+      const topic = $("topic").value.trim();
+      const origin = $("origin").value.trim();
+      const agent = $("agent").value.trim();
+      const q = $("question").value.trim();
+      const next = $("next").value.trim();
+      const key = shortKey(topic);
+      const cover = coverLine(activeCover);
+      const out = [cover];
+
+      if (formula === "A") {
+        out.push(origin || "진료실에서 하루에도 몇 번씩 듣는 질문이에요 — \"" + key + "\"");
+        out.push(agent || "오늘은 실제 사례 A님(익명·동의)의 기록으로 볼게요");
+        const cnt = Math.min(Math.max(mis.length, facts.length), 3);
+        for (let i = 0; i < cnt; i++) {
+          if (mis[i]) out.push("\"" + stripEnd(mis[i]) + "\"");
+          const f = facts[i];
+          if (f && f.principle) out.push(f.principle);
+          if (f && f.fix) out.push(f.fix);
+        }
+        if (cnt === 0) {
+          out.push("\"" + key + josa(key, "은", "는") + " 많이 하면 좋아진다\"");
+          out.push("같은 고민도 원인을 모르면 돈만 쓰고 돌아옵니다");
+          out.push("내 " + key + josa(key, "이", "가") + " 어떤 종류인지부터 확인하세요");
+          out.push("\"유명한 병원만 가면 해결된다\"");
+          out.push("병원마다 잘하는 색소·장비가 다릅니다");
+          out.push("상담 때 내 케이스에 맞는지 물어보세요");
+        }
+        if (bans.length) {
+          out.push("이건 하지 마세요 — " + bans.slice(0, 3).map((b, i) => MARKS[i] + b).join(" "));
+        } else {
+          out.push("이건 하지 마세요 — " + MARKS[0] + "이름만 듣고 패키지부터 결제 " + MARKS[1] + "원장님 진단 없이 시술대에 눕기");
+        }
+        if (bans.length > 3) {
+          out.push("이것도 하지 마세요 — " + bans.slice(3, 6).map((b, i) => MARKS[i] + b).join(" "));
+        }
+        if (q) out.push(q + " 댓글로 알려주세요");
+        if (next) out.push("다음 편: " + next);
+        out.push("저장해두고 상담 전에 다시 보세요");
+      } else if (formula === "B") {
+        out.push(agent || "전문직인데 정작 저는 이거 아직 못 해봤어요");
+        const first = facts[0]
+          ? (facts[0].principle || facts[0].fix)
+          : (mis[0] ? "\"" + stripEnd(mis[0]) + "\"" : key + ", 사실 순서 문제예요");
+        out.push(first);
+        const second = facts[1] ? (facts[1].principle || facts[1].fix) : "";
+        if (second) out.push(second);
+        out.push(q ? q + " 댓글로 알려주세요" : "여러분은 어느 쪽이었나요? 댓글로 알려주세요");
+      } else {
+        out.push(origin || "요즘 진료실에서 이 질문을 하루에 몇 번씩 받아요 — \"" + key + "\"");
+        if (mis.length) {
+          out.push("처음엔 다 이렇게들 해요 — " + mis.slice(0, 3).map((m, i) => MARKS[i] + stripEnd(m)).join(" "));
+        }
+        out.push(agent || "그래서 제 기록을 그대로 남겨보려고요 (익명·각색)");
+        facts.slice(0, 4).forEach((f) => { if (f.principle) out.push(f.principle); });
+        out.push("특정되지 않도록 실화를 바탕으로 각색했습니다");
+        const tail = [];
+        if (next) tail.push("다음 편: " + next);
+        if (q) tail.push(q);
+        out.push(tail.length ? tail.join(" · ") : "다음 편에서 이어서 볼게요");
+      }
+      return out;
+    }
+
+    /* ── 캡션 생성 ── */
+    function tagLine() {
+      if (presetTags && presetTags.length) return presetTags.join(" ");
+      const label = normLabel().replace(/\s/g, "").replace(/[①-⑩]/g, "");
+      const words = ($("topic").value || "")
+        .split(/[\s,·/()]+/)
+        .map((w) => w.replace(/[?!.~"'…]+/g, "").trim())
+        .filter((w) => w.length >= 2 && /[가-힣A-Za-z]/.test(w) && !/(이야기|썰|정리|진실|이유|까|요|니다|세요)$/.test(w))
+        .slice(0, 4);
+      const tags = ["#인스타툰", "#정보툰"];
+      if (label) tags.push("#" + label);
+      words.forEach((w) => tags.push("#" + w));
+      return Array.from(new Set(tags)).join(" ");
+    }
+
+    function buildCaption() {
+      const { mis, facts, bans } = parseFields();
+      const label = normLabel();
+      const topic = $("topic").value.trim();
+      const q = $("question").value.trim();
+      const next = $("next").value.trim();
+      const key = shortKey(topic);
+      const checks = [];
+      const cnt = Math.min(Math.max(mis.length, facts.length), 3);
+      for (let i = 0; i < cnt; i++) {
+        const m = mis[i];
+        const f = facts[i];
+        if (m && f && f.principle) checks.push(m + " → " + f.principle);
+        else if (m) checks.push(m);
+      }
+      bans.slice(0, 2).forEach((b) => checks.push("하지 말 것: " + b));
+      const keyPhrase = key.length <= 8
+        ? "내 " + key + josa(key, "이", "가") + " 어떤 건지 확인"
+        : "내 피부 상태 설명 듣기";
+      checks.push("상담 체크: 원장님 직접 진단 → " + keyPhrase + " → 패키지 결제 전 한 번 더");
+
+      const L = [];
+      L.push("광고❌ | " + (label ? label + " · " : "") + (topic || key) + " 정리");
+      L.push("");
+      L.push("만화에 다 못 담은 조건만 캡션에 적어둘게요.");
+      L.push("");
+      L.push("✔️ " + checks.join("\n✔️ "));
+      L.push("");
+      L.push("📌 저장해두고" + (next ? " 다음 편과 같이" : "") + " 상담 전에 다시 보세요.");
+      L.push("");
+      L.push("⚠️ 광고 아님 · 일반 정보입니다. 같은 시술도 피부 상태·병력에 따라 결과가 다르고 개인차가 있어요. 진단과 치료 방침은 의료진 상담 후 결정하세요.");
+      L.push("");
+      L.push("💬 " + (q || "궁금한 점은 댓글로 남겨주세요!"));
+      L.push("");
+      if (label) L.push("🔖 " + label);
+      L.push(tagLine());
+      return L.join("\n");
+    }
+
+    /* ── 화면: 칩·공식·프리셋 ── */
+    const audChipEls = [];
+    function renderAudChips() {
+      const box = $("audChips");
       box.innerHTML = "";
-      titles.forEach((t, i) => {
+      audChipEls.length = 0;
+      AUD_CHIPS.forEach((c) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "title-card" + (i === activeTitle ? " on" : "");
-        b.innerHTML = `<span class="type"></span><span class="txt"></span><span class="act">1컷에 넣기</span>`;
-        b.querySelector(".type").textContent = TITLE_TYPES[i] || "제목 후보";
-        b.querySelector(".txt").textContent = t;
+        b.className = "chip";
+        b.textContent = c.label;
+        b.dataset.value = c.value;
         b.onclick = () => {
-          activeTitle = i;
-          const cuts = splitScript($("script").value);
-          cuts[0] = t;
-          $("script").value = cuts.join("\n\n");
-          renderTitles();
-          updateStats();
+          $("audience").value = c.value;
+          syncAudChips();
+          saveForm();
         };
+        audChipEls.push(b);
+        box.appendChild(b);
+      });
+      syncAudChips();
+    }
+
+    function syncAudChips() {
+      const cur = $("audience").value.trim();
+      audChipEls.forEach((b) => b.classList.toggle("on", b.dataset.value === cur));
+    }
+
+    const formulaEls = {};
+    function renderFormulas() {
+      const box = $("formulaList");
+      box.innerHTML = "";
+      Object.keys(FORMULAS).forEach((k) => {
+        const f = FORMULAS[k];
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "formula";
+        b.innerHTML = '<span class="f-tag"></span><span class="f-name"></span><span class="f-flow"></span>';
+        b.querySelector(".f-tag").textContent = f.tag + " · " + f.range[0] + "~" + f.range[1] + "컷";
+        b.querySelector(".f-name").textContent = f.name;
+        b.querySelector(".f-flow").textContent = f.flow;
+        b.onclick = () => {
+          formula = k;
+          syncFormulas();
+          saveForm();
+          if ($("script").value.trim()) toast("공식이 바뀌었어요 · [✨ 초안 생성]을 누르면 다시 만들어요");
+        };
+        formulaEls[k] = b;
+        box.appendChild(b);
+      });
+      syncFormulas();
+    }
+
+    function syncFormulas() {
+      Object.keys(formulaEls).forEach((k) => formulaEls[k].classList.toggle("on", k === formula));
+      const f = FORMULAS[formula];
+      $("formulaHint").textContent = f.desc;
+    }
+
+    function renderPresets() {
+      const box = $("presetGrid");
+      box.innerHTML = "";
+      Object.keys(PRESETS).forEach((k) => {
+        const p = PRESETS[k];
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset" + (presetKey === k ? " on" : "");
+        b.innerHTML = '<span class="p-top"></span><span class="p-title"></span><span class="p-sub"></span><span class="p-meta"></span>';
+        b.querySelector(".p-top").textContent = p.name;
+        b.querySelector(".p-title").textContent = p.title;
+        b.querySelector(".p-sub").textContent = p.covers[0].text;
+        b.querySelector(".p-meta").textContent = p.script.length + "컷 · 공식 " + p.formula + " · 캡션 포함";
+        b.onclick = () => loadPreset(k);
         box.appendChild(b);
       });
     }
 
+    /* ── 화면: 표지·배지 ── */
+    function renderCovers() {
+      const box = $("coverList");
+      box.innerHTML = "";
+      coverList.forEach((c, i) => {
+        const len = noSpace(c.text).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cover-card" + (i === activeCover ? " on" : "") + (c.key === "notion" ? " notion" : "");
+        b.innerHTML = '<span class="ctype"></span><span class="ctxt"></span><span class="cmeta"></span>';
+        b.querySelector(".ctype").textContent = (c.star ? "★추천 · " : "") + c.type;
+        b.querySelector(".ctxt").textContent = c.text;
+        const meta = b.querySelector(".cmeta");
+        meta.textContent = len > 15 ? len + "자 · 15자 초과" : len + "자 · 15자 이내";
+        if (len > 15) meta.classList.add("over");
+        b.onclick = () => applyCover(i);
+        box.appendChild(b);
+      });
+      const note = $("coverNote");
+      if (note) {
+        note.innerHTML = "표지 규칙: 상단 <b>시리즈 라벨</b> + 메인 문구 <b>15자 이내</b> + 숫자 <b>1개</b> · "
+          + "\"이미 잘못하고 있는 사람 / 손실 회피 / 업계 안쪽\" 중 하나를 건드려야 해요.";
+      }
+    }
+
+    function applyCover(i) {
+      activeCover = i;
+      const cuts = splitScript($("script").value);
+      const line = coverLine(i);
+      if (cuts.length) cuts[0] = line;
+      else cuts.push(line);
+      $("script").value = cuts.join("\n\n");
+      renderCovers();
+      updateStats();
+      saveForm();
+    }
+
+    function coverTitleOf(cuts) {
+      if (!cuts.length) return "";
+      return cuts[0].replace(/^\[[^\]]*\]\s*/, "").replace(/\s*-\d+화-\s*$/, "").trim();
+    }
+
     function updateStats() {
       const cuts = splitScript($("script").value);
-      const lens = cuts.map((c) => c.replace(/\s/g, "").length);
+      const lens = cuts.map((c) => noSpace(c).length);
       const total = lens.reduce((a, b) => a + b, 0);
-      const long = lens.filter((n) => n > 55).length;
-      $("stats").innerHTML = "";
+      const longCnt = lens.filter((n) => n > 55).length;
+      const coverLen = noSpace(coverTitleOf(cuts)).length;
+      const caption = $("caption").value;
+      const bad = findBanned($("script").value + "\n" + caption);
+      const range = FORMULAS[formula].range;
+
       const pills = [
-        [`컷 ${cuts.length}개`, false],
-        [`${total}자 (공백 제외)`, false],
-        [`컷당 평균 ${cuts.length ? Math.round(total / cuts.length) : 0}자`, false]
+        { text: "컷 " + cuts.length + "개", kind: "" },
+        { text: "공백 제외 " + total + "자", kind: "" },
+        { text: "컷당 평균 " + (cuts.length ? Math.round(total / cuts.length) : 0) + "자", kind: "" },
+        { text: "권장 " + range[0] + "~" + range[1] + "컷", kind: (cuts.length < range[0] || cuts.length > range[1]) ? "warn" : "" },
+        { text: coverLen > 15 ? "표지 " + coverLen + "자 · 15자 초과" : "표지 " + coverLen + "자", kind: coverLen > 15 ? "warn" : "ok" },
+        { text: longCnt ? longCnt + "컷이 55자 초과" : "컷당 55자 이내", kind: longCnt ? "warn" : "ok" },
+        { text: bad.length ? "의료광고법 주의어 " + bad.length + "건: " + bad.join(", ") : "의료광고법 주의어 없음", kind: bad.length ? "warn" : "ok" }
       ];
-      if (long) pills.push([`${long}컷이 길어요 (55자 초과)`, true]);
-      pills.forEach(([text, warn]) => {
+      const sbox = $("stats");
+      sbox.innerHTML = "";
+      pills.forEach((p) => {
         const span = document.createElement("span");
-        span.className = "pill" + (warn ? " warn" : "");
-        span.textContent = text;
-        $("stats").appendChild(span);
+        span.className = "pill" + (p.kind ? " " + p.kind : "");
+        span.textContent = p.text;
+        sbox.appendChild(span);
       });
 
-      const box = $("cutStats");
-      box.innerHTML = "";
+      const cbox = $("cutStats");
+      cbox.innerHTML = "";
       lens.forEach((n, i) => {
         const span = document.createElement("span");
-        span.className = "cutstat" + (n > 55 ? " long" : "");
-        span.textContent = `${i + 1}컷 ${n}자`;
-        box.appendChild(span);
+        span.className = "cutstat" + (n > 55 ? " long" : "") + (i === 0 ? " cover" : "");
+        span.textContent = (i + 1) + "컷 " + n + "자";
+        cbox.appendChild(span);
       });
+
+      const cl = $("cutCountLbl");
+      if (cl) cl.textContent = cuts.length + "컷 · " + total + "자";
+
+      const captionLines = caption ? caption.split("\n").length : 0;
+      const captionBad = findBanned(caption);
+      const ccl = $("captionCountLbl");
+      if (ccl) ccl.textContent = noSpace(caption).length + "자 · " + captionLines + "줄";
+
+      const capBox = $("captionStats");
+      if (capBox) {
+        capBox.innerHTML = "";
+        const items = [
+          { text: "해시태그 " + (caption.match(/#[^\s#]+/g) || []).length + "개", cls: "" },
+          { text: captionBad.length ? "주의어: " + captionBad.join(", ") : "주의어 없음", cls: captionBad.length ? "long" : "" }
+        ];
+        items.forEach((it) => {
+          const span = document.createElement("span");
+          span.className = "cutstat" + (it.cls ? " " + it.cls : "");
+          span.textContent = it.text;
+          capBox.appendChild(span);
+        });
+      }
+    }
+
+    /* ── 액션 ── */
+    function showResult() {
+      $("resultPanel").style.display = "block";
+    }
+
+    function fillForm(d) {
+      $("label").value = d.label || "";
+      $("topic").value = d.topic || "";
+      $("audience").value = d.audience || DEFAULT_AUDIENCE;
+      $("position").value = d.position || DEFAULT_POSITION;
+      $("origin").value = d.origin || "";
+      $("agent").value = d.agent || "";
+      $("mis").value = d.mis || "";
+      $("facts").value = d.facts || "";
+      $("bans").value = d.bans || "";
+      $("question").value = d.question || "";
+      $("next").value = d.next || "";
+      syncAudChips();
+    }
+
+    function loadPreset(k) {
+      const p = PRESETS[k];
+      presetKey = k;
+      presetTags = p.tags.slice();
+      formula = p.formula;
+      syncFormulas();
+      fillForm({
+        label: p.label,
+        topic: p.topic,
+        audience: p.audience,
+        position: p.position,
+        origin: p.origin,
+        agent: p.agent,
+        mis: p.mis.join("\n"),
+        facts: p.facts.join("\n"),
+        bans: p.bans.join("\n"),
+        question: p.question,
+        next: p.next
+      });
+      coverList = p.covers.map((c) => ({ key: c.key, type: c.type, star: !!c.star, text: c.text }));
+      activeCover = 0;
+      $("script").value = p.script.join("\n\n");
+      $("caption").value = buildCaption();
+      renderPresets();
+      renderCovers();
+      showResult();
+      updateStats();
+      saveForm();
+      toast(p.name + " 대본을 불러왔어요 · " + p.script.length + "컷");
+      $("resultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function generate() {
@@ -468,62 +976,45 @@
         $("topic").focus();
         return;
       }
-      const sameSample = curatedTitles && curatedTopic === topic;
-      titles = sameSample ? curatedTitles.slice() : autoTitles(topic);
-      activeTitle = 0;
-
-      const cuts = buildCuts();
-      $("script").value = cuts.join("\n\n");
-      $("resultPanel").style.display = "block";
-      renderTitles();
+      presetKey = null;
+      presetTags = null;
+      coverList = autoCovers();
+      activeCover = 0;
+      $("script").value = buildScript().join("\n\n");
+      $("caption").value = buildCaption();
+      renderPresets();
+      renderCovers();
+      showResult();
       updateStats();
       saveForm();
       $("resultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    /* ── 폼 채우기 / 저장 ── */
-    function setTone(next) {
-      tone = next;
-      document.querySelectorAll("#toneChips .chip").forEach((b) => {
-        b.classList.toggle("on", b.dataset.tone === next);
-      });
-    }
-
-    function syncAudChips() {
-      const cur = $("audience").value.trim();
-      document.querySelectorAll("#audChips .chip").forEach((b) => {
-        b.classList.toggle("on", b.dataset.aud === cur);
-      });
-    }
-
-    function fillForm(data) {
-      $("topic").value = data.topic || "";
-      $("audience").value = data.audience || DEFAULT_AUDIENCE;
-      $("position").value = data.position || DEFAULT_POSITION;
-      syncAudChips();
-      setTone(data.tone || "expert");
-      $("mis").value = data.mis || "";
-      $("facts").value = data.facts || "";
-      $("closing").value = data.closing || "";
-      curatedTopic = data.titles ? data.topic : null;
-      curatedTitles = data.titles ? data.titles.slice() : null;
-    }
-
+    /* ── 저장 ── */
     let formTimer = null;
     function saveForm() {
       clearTimeout(formTimer);
       formTimer = setTimeout(() => {
         try {
           localStorage.setItem(FORM_KEY, JSON.stringify({
+            presetKey: presetKey,
+            tags: presetTags,
+            formula: formula,
+            label: $("label").value,
             topic: $("topic").value,
             audience: $("audience").value,
             position: $("position").value,
-            tone,
+            origin: $("origin").value,
+            agent: $("agent").value,
             mis: $("mis").value,
             facts: $("facts").value,
-            closing: $("closing").value,
+            bans: $("bans").value,
+            question: $("question").value,
+            next: $("next").value,
             script: $("script").value,
-            titles: curatedTitles
+            caption: $("caption").value,
+            coverIdx: activeCover,
+            covers: coverList.map((c) => ({ key: c.key, type: c.type, star: !!c.star, text: c.text }))
           }));
         } catch (_) {}
       }, 300);
@@ -534,79 +1025,89 @@
       try { saved = JSON.parse(localStorage.getItem(FORM_KEY) || "null"); } catch (_) {}
       if (!saved) return;
       fillForm(saved);
-      if (saved.script && saved.script.trim()) {
+      if (saved.formula && FORMULAS[saved.formula]) formula = saved.formula;
+      syncFormulas();
+      presetKey = saved.presetKey || null;
+      presetTags = Array.isArray(saved.tags) ? saved.tags : null;
+      coverList = Array.isArray(saved.covers) && saved.covers.length ? saved.covers : [];
+      activeCover = typeof saved.coverIdx === "number" ? saved.coverIdx : 0;
+      if (activeCover >= coverList.length) activeCover = 0;
+      renderPresets();
+      if (saved.script && String(saved.script).trim()) {
         $("script").value = saved.script;
-        titles = autoTitles(saved.topic || "");
-        if (curatedTitles && curatedTopic === (saved.topic || "")) titles = curatedTitles.slice();
-        $("resultPanel").style.display = "block";
-        renderTitles();
+        $("caption").value = saved.caption || "";
+        if (!coverList.length) coverList = autoCovers();
+        renderCovers();
+        showResult();
         updateStats();
       }
     }
 
+    /* ── 복사 ── */
+    function copyText(text, okMsg) {
+      if (!String(text || "").trim()) { toast("복사할 내용이 없어요"); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => toast(okMsg),
+          () => fallbackCopy(text, okMsg)
+        );
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(okMsg); }
+      catch (_) { toast("복사가 막혀 있어요 · 길게 눌러 복사해 주세요"); }
+      document.body.removeChild(ta);
+    }
+
     /* ── 이벤트 ── */
-    $("audChips").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip");
-      if (!b) return;
-      $("audience").value = b.dataset.aud;
-      syncAudChips();
-      saveForm();
-    });
-
-    $("audience").addEventListener("input", syncAudChips);
-
-    $("toneChips").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip");
-      if (!b) return;
-      setTone(b.dataset.tone);
-      if ($("script").value.trim()) generate();
-      else saveForm();
-    });
-
-    $("topic").addEventListener("input", () => { curatedTitles = null; curatedTopic = null; saveForm(); });
-    ["audience", "position", "mis", "facts", "closing"].forEach((id) => {
-      $(id).addEventListener("input", saveForm);
+    ["label", "topic", "audience", "position", "origin", "agent", "mis", "facts", "bans", "question", "next"].forEach((id) => {
+      $(id).addEventListener("input", () => {
+        if (id === "audience") syncAudChips();
+        saveForm();
+      });
     });
 
     $("genBtn").onclick = generate;
     $("regenBtn").onclick = generate;
 
-    $("sample1").onclick = () => { fillForm(SAMPLES.s1); generate(); toast("샘플 ①을 불러왔어요"); };
-    $("sample2").onclick = () => { fillForm(SAMPLES.s2); generate(); toast("샘플 ②를 불러왔어요"); };
-
     $("clearBtn").onclick = () => {
       fillForm({});
       $("script").value = "";
+      $("caption").value = "";
       $("resultPanel").style.display = "none";
-      curatedTitles = null; curatedTopic = null;
-      titles = []; 
+      presetKey = null;
+      presetTags = null;
+      coverList = [];
+      activeCover = 0;
+      renderPresets();
       try { localStorage.removeItem(FORM_KEY); } catch (_) {}
       $("topic").focus();
     };
 
-    $("script").addEventListener("input", updateStats);
+    $("script").addEventListener("input", () => { updateStats(); saveForm(); });
+    $("caption").addEventListener("input", () => { updateStats(); saveForm(); });
 
-    $("copyBtn").onclick = async () => {
-      const text = $("script").value;
-      if (!text.trim()) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        toast("대본을 복사했어요");
-      } catch (_) {
-        $("script").select();
-        document.execCommand("copy");
-        toast("대본을 복사했어요");
-      }
-    };
+    $("copyScriptBtn").onclick = () => copyText($("script").value, "대본을 복사했어요");
+    $("copyCaptionBtn").onclick = () => copyText($("caption").value, "캡션을 복사했어요");
 
     $("sendBtn").onclick = () => {
       const script = $("script").value.trim();
       if (!script) { toast("먼저 대본을 만들어 주세요"); return; }
+      const bad = findBanned(script + "\n" + $("caption").value);
+      if (bad.length && !confirm("의료광고법 주의어가 있어요: " + bad.join(", ") + "\n그래도 이 초안으로 넘길까요?")) {
+        return;
+      }
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify({
-          script,
+          script: script,
           topic: $("topic").value.trim(),
-          tone,
+          tone: formula,
           savedAt: Date.now()
         }));
       } catch (_) {
@@ -616,12 +1117,11 @@
       location.href = "./index.html?from=draft";
     };
 
+    renderAudChips();
+    renderFormulas();
+    renderPresets();
     restoreForm();
-    updateStatsIfNeeded();
-
-    function updateStatsIfNeeded() {
-      if ($("script").value.trim()) updateStats();
-    }
+    if ($("script").value.trim()) updateStats();
   </script>
 </body>
 </html>
