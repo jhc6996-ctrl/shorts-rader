@@ -268,7 +268,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261211a';
+  var VERSION = '20261211b';
   var data = null;
   var cur = 0;          // 현재 회차 index
   var view = 'bible';   // bible | reader
@@ -284,6 +284,7 @@
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\u0001/g, '<br>');
     return s;
   }
 
