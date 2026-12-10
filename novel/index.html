@@ -268,7 +268,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261211b';
+  var VERSION = '20261211c';
   var data = null;
   var cur = 0;          // 현재 회차 index
   var view = 'bible';   // bible | reader
@@ -541,6 +541,14 @@
   }
   $('fsUp').addEventListener('click', function () { readSize = Math.min(23, readSize + 1); applyFs(); });
   $('fsDown').addEventListener('click', function () { readSize = Math.max(14, readSize - 1); applyFs(); });
+
+  window.addEventListener('hashchange', function () {
+    var mm = /^#ch-(\d+)$/.exec(location.hash || '');
+    if (!mm || !data) return;
+    setView('reader', true);
+    showChapter(parseInt(mm[1], 10) - 1, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   document.addEventListener('keydown', function (e) {
     if (view !== 'reader' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
