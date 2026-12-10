@@ -114,6 +114,25 @@
   </style>
 </head>
 <body>
+<style>
+  .sr-nav{display:flex; gap:6px; overflow-x:auto; padding:8px 14px; background:var(--paper,var(--bg,#fff));
+    border-bottom:1px solid var(--line,var(--border,#e5e6e2)); font-size:12.5px; line-height:1; scrollbar-width:none}
+  .sr-nav::-webkit-scrollbar{display:none}
+  .sr-nav a{flex:0 0 auto; white-space:nowrap; text-decoration:none; color:var(--ink-soft,#4b5563);
+    background:rgba(0,0,0,.045); border-radius:999px; padding:7px 11px}
+  .sr-nav a:hover{background:rgba(0,0,0,.09)}
+  .sr-nav a.on{background:var(--teal,#0d7377); color:#fff; font-weight:700}
+</style>
+<nav class="sr-nav" aria-label="사이트 메뉴">
+  <a href="../">📡 레이더</a>
+  <a href="../blog/">✍️ 블로그</a>
+  <a href="../study/">📚 공부</a>
+  <a class="on" href="../instatoon/">🎨 인스타툰</a>
+  <a href="../carousel/">🎠 캐러셀</a>
+  <a href="../novel/">📖 로판</a>
+  <a href="../office/">🔒 오피스</a>
+</nav>
+
   <div class="wrap">
     <header>
       <div>
