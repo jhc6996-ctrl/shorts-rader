@@ -268,7 +268,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261211c';
+  var VERSION = '20261211d';
   var data = null;
   var cur = 0;          // 현재 회차 index
   var view = 'bible';   // bible | reader
@@ -443,7 +443,7 @@
   }
 
   function renderList() {
-    $('listGroup').textContent = '1부 · 말 못 하는 아이와 멸문 위기의 공작가';
+    $('listGroup').textContent = '1부 · 멸문 위기의 공작가 (1~20화)';
     $('chItems').innerHTML = data.chapters.map(function (c) {
       return '<button type="button" data-i="' + (c.no - 1) + '">' +
         '<span class="row"><span class="no">' + c.no + '화</span><span class="ttl">' + c.title + '</span></span>' +
