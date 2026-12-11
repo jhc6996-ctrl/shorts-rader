@@ -971,7 +971,7 @@
   function renderBible() {
     var m = data.meta;
     $('stats').innerHTML = [
-      ['3부 완결', '제1화~제' + m.chapterCount + '화'],
+      ['4부 완결', '제1화~제' + m.chapterCount + '화'],
       [fmt(m.totalChars) + '자', '전체 원고 합계 (공백 포함)'],
       [m.plan, '전체 연재 구성'],
       ['남주 4명', '아드리안 · 세이렌 · 데미안 · 에이든']
@@ -1006,7 +1006,7 @@
   }
 
   function renderList() {
-    $('listGroup').textContent = '1~3부 · 아르벨라 공작가 (1~' + data.chapters.length + '화)';
+    $('listGroup').textContent = '1~4부 · 아르벨라 공작가와 제국 아카데미 (1~' + data.chapters.length + '화)';
     $('chItems').innerHTML = data.chapters.map(function (c) {
       return '<button type="button" data-i="' + (c.no - 1) + '">' +
         '<span class="row"><span class="no">' + c.no + '화</span><span class="ttl">' + c.title + '</span><span class="hlc"></span></span>' +
