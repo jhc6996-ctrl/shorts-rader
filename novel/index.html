@@ -919,12 +919,16 @@
         });
     });
 
-    /* iOS: 부드러운 scrollIntoView·focus 가 키보드와 부딪혀 무한 스크롤을 만든다. 필요한 만큼만, 즉시 맞춰 둔다 */
+    /* iOS: 부드러운 scrollIntoView·focus 가 키보드와 부딪혀 무한 스크롤을 만든다.
+       터치 기기에서는 자동 포커스를 하지 않고(사용자가 직접 눌러서 연다), PC에서만 포커스를 준다 */
     var cr = card.getBoundingClientRect();
     if (cr.top < 12 || cr.bottom > window.innerHeight) {
       try { card.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     }
-    setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }, 60);
+    var touchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if (!touchDevice) {
+      setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }, 60);
+    }
   }
 
   $('hlMake').addEventListener('click', function () {
