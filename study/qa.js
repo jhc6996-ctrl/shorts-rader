@@ -110,7 +110,10 @@
   }
   function readRelay() {
     return relayGet({ action: 'study_list', key: STUDY_KEY }).then(function (j) {
-      return (j.items || []).map(fromRelay);
+      /* 로판 리더(/novel/)의 형광펜 메모(section = novel:epNN)는 공부 노트 질문함에 섞지 않는다 */
+      return (j.items || []).filter(function (it) {
+        return !(it && String(it.section || '').indexOf('novel:') === 0);
+      }).map(fromRelay);
     });
   }
 
