@@ -971,8 +971,8 @@
   function renderBible() {
     var m = data.meta;
     $('stats').innerHTML = [
-      ['1부 완결', '제1화~제' + m.chapterCount + '화'],
-      [fmt(m.totalChars) + '자', '1부 원고 합계 (공백 포함)'],
+      ['3부 완결', '제1화~제' + m.chapterCount + '화'],
+      [fmt(m.totalChars) + '자', '전체 원고 합계 (공백 포함)'],
       [m.plan, '전체 연재 구성'],
       ['남주 4명', '아드리안 · 세이렌 · 데미안 · 에이든']
     ].map(function (s) {
@@ -1006,7 +1006,7 @@
   }
 
   function renderList() {
-    $('listGroup').textContent = '1부 · 멸문 위기의 공작가 (1~20화)';
+    $('listGroup').textContent = '1~3부 · 아르벨라 공작가 (1~' + data.chapters.length + '화)';
     $('chItems').innerHTML = data.chapters.map(function (c) {
       return '<button type="button" data-i="' + (c.no - 1) + '">' +
         '<span class="row"><span class="no">' + c.no + '화</span><span class="ttl">' + c.title + '</span><span class="hlc"></span></span>' +
@@ -1025,6 +1025,14 @@
     });
   }
 
+  function partTitle(no) {
+    var ps = data.meta.parts || [];
+    for (var i = 0; i < ps.length; i++) {
+      if (no >= ps[i].from && no <= ps[i].to) return ps[i].title;
+    }
+    return data.meta.part1 || '';
+  }
+
   function showChapter(i, noScroll) {
     if (!data) return;
     i = Math.max(0, Math.min(data.chapters.length - 1, i));
@@ -1035,7 +1043,7 @@
     $('chMeta').innerHTML = '<span>제' + c.no + '화 / ' + data.chapters.length + '화</span>' +
       '<span class="dot"></span><span>' + fmt(c.chars) + '자 (공백 포함)</span>' +
       '<span class="dot"></span><span>약 ' + c.minutes + '분</span>' +
-      '<span class="dot"></span><span>' + data.meta.part1 + '</span>' +
+      '<span class="dot"></span><span>' + partTitle(c.no) + '</span>' +
       '<span class="dot"></span><span class="hl-hint">문장 선택 → 🖍️</span>';
     $('chBody').innerHTML = paragraphs(c.body);
     hideBar();
@@ -1049,7 +1057,7 @@
     $('prevBtn').disabled = !prev;
     $('nextBtn').disabled = !next;
     $('prevLab').textContent = prev ? prev.no + '화 · ' + prev.title : '첫 화입니다';
-    $('nextLab').textContent = next ? next.no + '화 · ' + next.title : '1부 마지막 화';
+    $('nextLab').textContent = next ? next.no + '화 · ' + next.title : '마지막 화';
 
     if (!noScroll) window.scrollTo({ top: Math.max(0, document.querySelector('.tabs').offsetTop - 8), behavior: 'smooth' });
     if (view === 'reader') history.replaceState(null, '', '#ch-' + c.no);
