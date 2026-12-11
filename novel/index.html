@@ -1120,66 +1120,6 @@
     if (e.key === 'ArrowRight') showChapter(cur + 1);
   });
 
-  /* ---------------- 임시 자가 점검 (?hltest=1) ---------------- */
-  function hlSelfTest() {
-    if (!/[?&]hltest=1/.test(location.search)) return;
-    var log = [], pre = null;
-    function P(k, v) { log.push(k + '=' + v); if (pre) pre.textContent = log.join('\n'); }
-    var tries = 0;
-    var wait = setInterval(function () {
-      if (!data) { if (++tries > 50) clearInterval(wait); return; }
-      clearInterval(wait);
-      pre = document.createElement('pre');
-      pre.id = 'hltestOut';
-      pre.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;background:#fff;color:#000;font-size:11px;padding:8px;max-width:100%;white-space:pre-wrap;border:1px solid #000';
-      document.body.appendChild(pre);
-      var realFetch = window.fetch;
-      window.fetch = function (u, o) {
-        if (o && o.method === 'POST') {
-          window.__hlPost = o.body;
-          var pay = {};
-          try { pay = JSON.parse(o.body); } catch (e) {}
-          var it = { id: 'q_selftest', section: pay.section, author: pay.author, question: pay.question, answer: '', status: 'pending', created_at: new Date().toISOString() };
-          return Promise.resolve(new Response(JSON.stringify({ ok: true, item: it }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
-        }
-        if (String(u).indexOf('study_list') >= 0) return Promise.resolve(new Response(JSON.stringify({ ok: true, items: [] }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
-        return realFetch.apply(window, arguments);
-      };
-      try {
-        setView('reader', true);
-        showChapter(0, true);
-        var p = document.querySelector('#chBody p[data-p="2"]');
-        P('pFound', !!p);
-        if (!p) { P('END', 'no paragraph'); return; }
-        var tn = p.firstChild, len = Math.min(14, (tn.nodeValue || '').length);
-        var r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, len);
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        onSelChange();
-        P('barOn', $('hlBar').classList.contains('on'));
-        P('cap', selCap ? JSON.stringify({ pi: selCap.paraIndex, s: selCap.start, e: selCap.end, q: selCap.quote }) : 'null');
-        $('hlMake').click();
-        var card = document.querySelector('.hl-note.editing');
-        P('editor', !!card);
-        P('marks', document.querySelectorAll('#chBody mark.hl-mark').length);
-        P('focusTag', document.activeElement.tagName);
-        P('scrollY', Math.round(window.scrollY));
-        if (!card) { P('END', 'no editor'); return; }
-        card.querySelector('textarea').value = '자가점검 메모';
-        card.querySelector('[data-save]').click();
-        setTimeout(function () {
-          P('postLen', (window.__hlPost || '').length);
-          P('postBody', (window.__hlPost || '').slice(0, 420));
-          P('noteCards', document.querySelectorAll('#chBody .hl-note').length);
-          P('pendingCards', document.querySelectorAll('#chBody .hl-note:not(.done)').length);
-          P('badge', $('hlBadge').textContent);
-          P('firstHlc', (document.querySelector('#chItems .hlc') || {}).textContent);
-          P('scrollY2', Math.round(window.scrollY));
-          P('END', 'ok');
-        }, 900);
-      } catch (e) { P('ERROR', (e && e.message) || e); }
-    }, 200);
-  }
-
   /* ---------------- 부팅 ---------------- */
   fetch('data.json?v=' + VERSION, { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -1218,7 +1158,6 @@
       $('readerLoading').textContent = '데이터를 불러오지 못했습니다 (' + err.message + ').';
     });
 
-  hlSelfTest();
 })();
 </script>
 </body>
