@@ -170,7 +170,7 @@
   .hl-note .hl-ans summary::-webkit-details-marker{display:none}
   .hl-note .hl-ans .body{margin-top:5px; white-space:pre-wrap}
   .hl-note textarea{width:100%; min-height:58px; margin-top:6px; padding:9px 10px; border-radius:9px; border:1px solid var(--wine-line);
-    font:inherit; font-size:15px; line-height:1.5; resize:vertical; background:#fff; color:var(--ink)}
+    font:inherit; font-size:16px; line-height:1.5; resize:vertical; background:#fff; color:var(--ink)}
   .hl-note textarea:focus{outline:2px solid var(--wine-line); outline-offset:1px}
   .hl-chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
   .hl-note .hl-chip{appearance:none; border:1px solid var(--wine-line); background:#fff; color:var(--wine);
@@ -785,9 +785,14 @@
   }
 
   /* ---------------- 선택 → 형광펜 메모 ---------------- */
+  /* 입력 중(키보드 올라온 상태)에는 선택 감지를 멈춰 스크롤 튐을 막는다 */
+  function typingNow() {
+    var a = document.activeElement;
+    return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable));
+  }
   function captureSelection() {
     var body = $('chBody');
-    if (!body || !data) return null;
+    if (!body || !data || typingNow()) return null;
     var s = window.getSelection ? window.getSelection() : null;
     if (!s || s.isCollapsed || !s.rangeCount) return null;
     var r = s.getRangeAt(0);
@@ -828,6 +833,7 @@
     if (b) b.classList.remove('on');
   }
   function onSelChange() {
+    if (typingNow()) return;
     var cap = captureSelection();
     if (!cap) { var b = $('hlBar'); if (b) b.classList.remove('on'); return; }   /* 선택이 풀려도 바로 걷지 않는다 — iOS에서 누르기 전에 사라지는 걸 막는다 */
     showBar(cap);
@@ -913,8 +919,12 @@
         });
     });
 
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }, 80);
+    /* iOS: 부드러운 scrollIntoView·focus 가 키보드와 부딪혀 무한 스크롤을 만든다. 필요한 만큼만, 즉시 맞춰 둔다 */
+    var cr = card.getBoundingClientRect();
+    if (cr.top < 12 || cr.bottom > window.innerHeight) {
+      try { card.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+    setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }, 60);
   }
 
   $('hlMake').addEventListener('click', function () {
@@ -942,11 +952,12 @@
     paintBadge(currentNo());
   });
   document.addEventListener('selectionchange', function () {
+    if (typingNow()) return;
     clearTimeout(selTimer);
     selTimer = setTimeout(onSelChange, 140);
   });
-  document.addEventListener('mouseup', function () { setTimeout(onSelChange, 30); });
-  document.addEventListener('touchend', function () { setTimeout(onSelChange, 60); });
+  document.addEventListener('mouseup', function () { if (typingNow()) return; setTimeout(onSelChange, 30); });
+  document.addEventListener('touchend', function () { if (typingNow()) return; setTimeout(onSelChange, 60); });
   document.addEventListener('mousedown', function (e) {
     var b = $('hlBar');
     if (b && !b.contains(e.target)) hideBar();
