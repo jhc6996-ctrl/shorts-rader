@@ -1390,7 +1390,7 @@ function lintDraft(body) {
     if (window.AbortController) {
       ctrl = new AbortController();
       opts.signal = ctrl.signal;
-      timer = setTimeout(function () { ctrl.abort(); }, 4000);
+      timer = setTimeout(function () { ctrl.abort(); }, 12000);
     }
     window.fetch("data.json?v=" + Date.now(), opts)
       .then(function (r) { return r.ok ? r.json() : null; })
