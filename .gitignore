@@ -1,0 +1,8 @@
+# Jh Office 평문 소스 — 암호화된 office/app.enc.json, office/chat.enc.json 만 배포한다
+office/src/
+
+# 사이트 잠금 평문 소스 — tools/lock_site.py 가 *.enc.json + 잠금 페이지로 빌드한다 (커밋 금지)
+site-src/
+
+# 로컬 전용 산출물
+*.tmp

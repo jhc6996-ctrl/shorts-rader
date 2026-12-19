@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<!-- site-lock-gate v1 — tools/lock_site.py 가 생성. 직접 고치지 말고 tools/site_lock_gate.html 템플릿을 고친다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MORI RADAR · 잠금</title>
+<meta name="description" content="MORI RADAR — 비밀번호로 여는 비공개 페이지." />
+<meta name="theme-color" content="#FBF5EC" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="format-detection" content="telephone=no" />
+
+<style>
+  :root{
+    --paper:#FBF5EC;
+    --card:#FFFDF9;
+    --ink:#2B2118;
+    --ink-soft:#6E5C4B;
+    --muted:#A2907C;
+    --line:rgba(43,33,24,.10);
+    --gold:#B0895A;
+    --ok:#4E9B84;
+    --due:#DE4B3A;
+    --shadow:0 14px 34px rgba(114,82,44,.13), 0 2px 8px rgba(114,82,44,.07);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+      "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 8% -8%, #FFFAF2 0%, rgba(255,250,242,0) 60%),
+      radial-gradient(90% 50% at 100% 0%, #FDF1DE 0%, rgba(253,241,222,0) 62%),
+      var(--paper);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    padding:0 0 calc(24px + env(safe-area-inset-bottom));
+  }
+  .gate{
+    width:calc(100% - 36px);
+    max-width:380px;
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:28px 22px 20px;
+    text-align:center;
+    margin:auto;
+  }
+  @media (max-width:420px){ .gate{ width:calc(100% - 32px); } }
+  .lock{
+    width:64px;height:64px;
+    margin:0 auto 16px;
+    display:grid;place-items:center;
+    font-size:28px;
+    border-radius:22px;
+    background:linear-gradient(160deg,#FFF7EA,#F7E7D0);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 6px 16px rgba(114,82,44,.10);
+  }
+  h1{
+    margin:0;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-.035em;
+  }
+  .sub{
+    margin:6px 0 20px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    letter-spacing:-.01em;
+  }
+  form{ display:block; }
+  .pw{
+    width:100%;
+    min-height:50px;
+    padding:13px 15px;
+    font-family:inherit;
+    font-size:16px;
+    letter-spacing:.02em;
+    color:var(--ink);
+    background:#FCF7EF;
+    border:1px solid #EFE3D2;
+    border-radius:15px;
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .pw:focus{ border-color:#D9BE93; background:#fff; }
+  .pw::placeholder{ color:#BBAE9C; letter-spacing:0; }
+  .go{
+    width:100%;
+    min-height:50px;
+    margin-top:10px;
+    padding:13px 16px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:#FFF6E9;
+    background:linear-gradient(160deg,#392C21,#241A12);
+    border:none;
+    border-radius:15px;
+    box-shadow:0 8px 18px rgba(43,33,24,.22);
+    cursor:pointer;
+  }
+  .go:active{ transform:scale(.985); }
+  .go[disabled]{ opacity:.6; }
+  .msg{
+    min-height:18px;
+    margin:12px 0 0;
+    font-size:11.5px;
+    line-height:1.55;
+    color:#8A6238;
+    letter-spacing:-.01em;
+  }
+  .msg.bad{ color:#B23A2C; }
+  .msg.ok{ color:var(--ok); }
+  .fine{
+    margin:16px 0 0;
+    padding-top:14px;
+    border-top:1px solid rgba(43,33,24,.06);
+    font-size:10px;
+    line-height:1.7;
+    color:#B9A894;
+    letter-spacing:-.01em;
+  }
+  .fine b{ color:#A2907C; font-weight:700; }
+  .spinner{
+    display:inline-block;
+    width:14px;height:14px;
+    margin-right:6px;
+    vertical-align:-2px;
+    border:2px solid rgba(255,246,233,.35);
+    border-top-color:#FFF6E9;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce){ .spinner{ animation:none; } }
+
+  .sr-nav{display:flex; gap:6px; overflow-x:auto; padding:8px 14px; background:var(--paper);
+    border-bottom:1px solid var(--line); font-size:12.5px; line-height:1; scrollbar-width:none}
+  .sr-nav::-webkit-scrollbar{display:none}
+  .sr-nav a{flex:0 0 auto; white-space:nowrap; text-decoration:none; color:var(--ink-soft);
+    background:rgba(0,0,0,.045); border-radius:999px; padding:7px 11px}
+  .sr-nav a:hover{background:rgba(0,0,0,.09)}
+  .sr-nav a.on{background:#0d7377; color:#fff; font-weight:700}
+</style>
+</head>
+<body>
+<nav class="sr-nav" aria-label="사이트 메뉴"><a class="on" href="">📡 레이더</a>
+  <a href="blog/">✍️ 블로그</a>
+  <a href="travel-blog/">✈️ 여행블로그</a>
+  <a href="study/">📚 공부</a>
+  <a href="instatoon/">🎨 인스타툰</a>
+  <a href="carousel/">🎠 캐러셀</a>
+  <a href="novel/">📖 로판</a>
+  <a href="events/">🎁 이벤트</a>
+  <a href="diaper/">🍼 육아·생필품</a>
+  <a href="revenue/">💰 수익</a>
+  <a href="office/">🔒 오피스</a></nav>
+
+<main class="gate">
+  <div class="lock" id="lockIcon">🔒</div>
+  <h1>MORI RADAR</h1>
+  <p class="sub" id="subTitle">비밀번호로 여는 비공개 페이지</p>
+
+  <form id="form" autocomplete="on">
+    <input class="pw" id="pw" type="password" name="site-lock-password" inputmode="text"
+      autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" />
+    <button class="go" id="go" type="submit">열기</button>
+  </form>
+
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <p class="fine">
+    <b>AES-256-GCM</b> · PBKDF2-SHA256 · 열쇠는 이 브라우저 안에서만 만들어지고 서버로 보내지 않습니다.<br />
+    한 번 열면 이 탭을 닫을 때까지 다른 메뉴도 그대로 열려요.
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var ENV_FILE = "index.enc.json";
+  var SS_KEY = "sr.lock.key.v1";   /* sessionStorage — 탭을 닫으면 자동 잠금 */
+
+  var envelope = null;
+  var busy = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function b64ToBuf(b64) {
+    var s = atob(String(b64 || ""));
+    var a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a.buffer;
+  }
+  function bufToB64(buf) {
+    var b = new Uint8Array(buf), s = "", chunk = 0x8000;
+    for (var i = 0; i < b.length; i += chunk) {
+      s += String.fromCharCode.apply(null, b.subarray(i, i + chunk));
+    }
+    return btoa(s);
+  }
+
+  function say(text, tone) {
+    var m = $("msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "msg" + (tone ? " " + tone : "");
+  }
+  function setBusy(on, label) {
+    busy = on;
+    var b = $("go");
+    var p = $("pw");
+    if (b) { b.disabled = on; b.innerHTML = on ? '<span class="spinner"></span>' + (label || "여는 중") : "열기"; }
+    if (p) p.disabled = on;
+  }
+
+  function getStoredKey() {
+    try { return sessionStorage.getItem(SS_KEY); } catch (e) { return null; }
+  }
+  function setStoredKey(k) {
+    try { sessionStorage.setItem(SS_KEY, k); } catch (e) {}
+  }
+  function clearStoredKey() {
+    try { sessionStorage.removeItem(SS_KEY); } catch (e) {}
+  }
+
+  function fetchEnvelope(callback) {
+    if (envelope) { callback(null, envelope); return; }
+    fetch(ENV_FILE + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (env) {
+        envelope = env;
+        callback(null, env);
+      })
+      .catch(function (e) { callback(e); });
+  }
+
+  function importKey(keyB64) {
+    return crypto.subtle.importKey("raw", b64ToBuf(keyB64), { name: "AES-GCM" }, false, ["decrypt"]);
+  }
+
+  function deriveKey(password, saltB64, iterations) {
+    var enc = new TextEncoder().encode(password);
+    return crypto.subtle.importKey("raw", enc, "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64ToBuf(saltB64), iterations: iterations, hash: "SHA-256" },
+        base,
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["decrypt"]
+      );
+    });
+  }
+
+  function decrypt(env, key) {
+    return crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: new Uint8Array(b64ToBuf(env.iv)) },
+      key,
+      b64ToBuf(env.ct)
+    ).then(function (buf) {
+      return new TextDecoder().decode(buf);
+    });
+  }
+
+  /* 복호문 안에 든 데이터 파일( data.json 등 )을 실제 네트워크 대신 암호문에서 꺼내 준다.
+     공개 저장소에는 평문 data.json 이 없으므로, 페이지의 fetch("data.json") 를 여기서 가로챈다. */
+  function installAssetFetch(assets) {
+    assets = assets || {};
+    var has = Object.prototype.hasOwnProperty;
+    var basePath = null;
+    try { basePath = new URL("./", location.href).pathname; } catch (e) {}
+
+    function lookup(url) {
+      try {
+        var u = new URL(url, location.href);
+        if (!basePath || u.origin !== location.origin) return null;
+        if (u.pathname.indexOf(basePath) !== 0) return null;
+        var rel = u.pathname.slice(basePath.length);
+        try { rel = decodeURIComponent(rel); } catch (e) {}
+        if (rel.indexOf("./") === 0) rel = rel.slice(2);
+        if (has.call(assets, rel)) return assets[rel];
+      } catch (e) {}
+      return null;
+    }
+
+    var origFetch = window.fetch ? window.fetch.bind(window) : null;
+    window.fetch = function (input, init) {
+      var url = (typeof input === "string") ? input : (input && input.url ? input.url : String(input));
+      var hit = lookup(url);
+      if (hit !== null) {
+        return Promise.resolve(new Response(hit, {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8" }
+        }));
+      }
+      if (origFetch) return origFetch(input, init);
+      return Promise.reject(new Error("fetch is not available"));
+    };
+  }
+
+  function openWith(payloadText) {
+    var payload;
+    try { payload = JSON.parse(payloadText); } catch (e) { fail(e); return; }
+    installAssetFetch(payload.assets);
+    document.open();
+    document.write(payload.html);
+    document.close();
+  }
+
+  function fail(e) {
+    setBusy(false);
+    var msg = String((e && e.message) || e || "");
+    if (/decrypt|operation|요청|OperationError/i.test(msg) || (e && e.name === "OperationError")) {
+      clearStoredKey();
+      say("비밀번호가 맞지 않아요.", "bad");
+      var p = $("pw");
+      if (p) { p.focus(); p.select(); }
+    } else {
+      say("불러오지 못했어요 (" + msg + "). 잠시 뒤 다시 시도해 주세요.", "bad");
+    }
+  }
+
+  function unlockWithPassword() {
+    var p0 = $("pw");
+    var pw = p0 ? p0.value : "";
+    if (!pw) { say("비밀번호를 입력해 주세요.", "bad"); return; }
+    if (busy) return;
+    setBusy(true, "확인 중");
+
+    fetchEnvelope(function (err, env) {
+      if (err) { fail(err); return; }
+      var iterations = env.iter || 210000;
+      deriveKey(pw, env.salt, iterations).then(function (key) {
+        return decrypt(env, key).then(function (payloadText) {
+          return crypto.subtle.exportKey("raw", key).then(function (raw) {
+            setStoredKey(bufToB64(raw));
+            openWith(payloadText);
+          });
+        });
+      }).catch(function (e) { fail(e); });
+    });
+  }
+
+  function autoUnlock(savedKey) {
+    setBusy(true, "여는 중");
+    fetchEnvelope(function (err, env) {
+      if (err) { fail(err); return; }
+      importKey(savedKey).then(function (key) {
+        return decrypt(env, key).then(function (payloadText) {
+          openWith(payloadText);
+        });
+      }).catch(function () {
+        clearStoredKey();
+        setBusy(false);
+        say("저장된 열쇠가 만료됐어요. 비밀번호를 다시 넣어 주세요.", "bad");
+      });
+    });
+  }
+
+  function boot() {
+    var form = $("form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        unlockWithPassword();
+      });
+    }
+    var p = $("pw");
+    if (p) {
+      p.addEventListener("input", function () {
+        var m = $("msg");
+        if (m && m.className.indexOf("bad") >= 0) say("");
+      });
+    }
+
+    if (!(window.crypto && window.crypto.subtle)) {
+      say("이 브라우저에서는 암호화를 열 수 없어요. https 주소로 열어 주세요.", "bad");
+      setBusy(false);
+      return;
+    }
+
+    var saved = getStoredKey();
+    if (saved) {
+      autoUnlock(saved);
+    } else {
+      fetch(ENV_FILE + "?t=" + Date.now(), { cache: "no-store" }).catch(function () {
+        say("암호문을 불러오지 못했어요. 연결을 확인해 주세요.", "bad");
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
