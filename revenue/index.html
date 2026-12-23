@@ -194,7 +194,8 @@
   "use strict";
 
   var ENV_FILE = "index.enc.json";
-  var SS_KEY = "sr.lock.key.v1";   /* sessionStorage — 탭을 닫으면 자동 잠금 */
+  var LS_KEY = "sr.lock.key.v1";   /* localStorage — 30일 기억 */
+  var TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
   var envelope = null;
   var busy = false;
@@ -230,13 +231,24 @@
   }
 
   function getStoredKey() {
-    try { return sessionStorage.getItem(SS_KEY); } catch (e) { return null; }
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.key || !parsed.exp || Date.now() > parsed.exp) {
+        localStorage.removeItem(LS_KEY);
+        return null;
+      }
+      return parsed.key;
+    } catch (e) { return null; }
   }
   function setStoredKey(k) {
-    try { sessionStorage.setItem(SS_KEY, k); } catch (e) {}
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({ key: k, exp: Date.now() + TTL_MS }));
+    } catch (e) {}
   }
   function clearStoredKey() {
-    try { sessionStorage.removeItem(SS_KEY); } catch (e) {}
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
   }
 
   function fetchEnvelope(callback) {
