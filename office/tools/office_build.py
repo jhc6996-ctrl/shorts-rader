@@ -9,7 +9,8 @@
   python3 office/tools/office_build.py --sync-chat    # 라이브 chat.enc.json 을 src/chat.json 으로 백업
   python3 office/tools/office_build.py --verify       # 배포본을 복호화해 내용 확인
 
-비밀번호는 --password, 환경변수 OFFICE_PASSWORD, office/src/.key 파일 순으로 읽는다.
+비밀번호는 --password, 환경변수 OFFICE_LOCK_PASSWORD(사이트 잠금과 같은 금고 비밀번호),
+환경변수 OFFICE_PASSWORD, office/src/.key 파일 순으로 읽는다.
 """
 import argparse
 import base64
@@ -67,6 +68,9 @@ def write_json(path, obj):
 def get_password(args):
     if args.password:
         return args.password
+    # 2026-12-25: 사이트 잠금과 같은 금고 비밀번호를 먼저 읽는다 (office/src/.key 는 커밋되지 않는 로컬 파일).
+    if os.environ.get("OFFICE_LOCK_PASSWORD"):
+        return os.environ["OFFICE_LOCK_PASSWORD"]
     if os.environ.get("OFFICE_PASSWORD"):
         return os.environ["OFFICE_PASSWORD"]
     if os.path.exists(KEY_FILE):
