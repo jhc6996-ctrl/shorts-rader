@@ -85,7 +85,7 @@ PAGES = [
         "page": "instatoon/index.html",
         "title": "인스타툰 스튜디오",
         "sub": "비밀번호로 여는 비공개 페이지",
-        "assets": [],
+        "assets": ["drafts.json", "cutstyle.js"],
     },
     {
         "page": "instatoon/draft.html",
@@ -97,7 +97,7 @@ PAGES = [
         "page": "instatoon/drafts.html",
         "title": "인스타툰 스튜디오",
         "sub": "비밀번호로 여는 비공개 페이지",
-        "assets": ["drafts.json"],
+        "assets": ["drafts.json", "cutstyle.js"],
     },
     {
         "page": "carousel/index.html",
